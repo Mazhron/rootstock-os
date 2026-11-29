@@ -70,9 +70,18 @@ and an UPGRADES entry.
   idle, and reports it to the hooks as an automatic compaction. That is a
   lossy summary nobody asked for, taken while the owner is away, and this
   method's close is the checkpoint and /clear, which lose nothing. All
-  three templates turn it off. The harness's last compaction near the
-  model's limit is not touched: it cannot be refused without failing the
-  request. An owner who wants idle compaction back removes the line.
+  three templates turn it off. In theory this method never needs a
+  compaction at all: Claude checkpoints as the work goes and the owner
+  clears, so a session left that long should already have been
+  checkpointed, and the owner clears it on return instead of letting it
+  be compacted (the kit owner's ruling, 2026-11-29: "we should never
+  actually use a compaction because we should checkpoint and clear for
+  the best results"). The owner is TOLD this in plain words, at install
+  (0 - READ ME FIRST.md, STEP 0 item 8) and at update (UPGRADES.md,
+  v1.69's GRAFT line), before the setting lands. The harness's last
+  compaction near the model's limit is not touched: it cannot be refused
+  without failing the request. An owner who wants idle compaction back
+  removes the line.
 - The settings watcher picks up edits live for directories that had a
   settings file at session start; a brand-new file MAY need /hooks or a
   restart (in the origin project it was picked up live).

@@ -3,7 +3,8 @@
 PURPOSE: The kit's front door (and, for an existing install, the UPDATING
   section: graft only from a verified release): walks a receiving Claude through the install
   in order (ask the CEO first, including whether to take part in the
-  kit's community and under what name, which the install stamp records;
+  kit's community and under what name, which the install stamp records,
+  and telling the CEO what idle compaction is and why the kit turns it off;
   then the wiki, reporting and session rituals, the delegation company,
   the skills and hooks, the companions, the optional boards) by POINTING
   at each method file's bootstrap section, so the operating system lands
@@ -77,6 +78,31 @@ recorded in the install stamp (see MISSING PREREQUISITES).
    up later is the next file's entries merged into .claude/settings.json,
    the hook scripts those entries name copied into tools/hooks/, and
    the steps it adds, never a reinstall. No preference: standard.
+8. IDLE COMPACTION, EXPLAINED AND OFF (kit v1.69). This item is an
+   explanation with a default (off), not one more open question; the
+   CEO may still say keep it. Say it to the CEO in plain words before
+   STEP 4 merges the settings file: "Claude Code has a feature called
+   idle compaction. When a long session (about 200,000 tokens or more)
+   sits idle, the harness replaces the conversation with a summary on
+   its own, without being asked.
+   It is on unless a settings line turns it off. Rootstock turns it
+   off: every settings file in this kit carries "idleCompaction": false.
+   The reason is that with Rootstock a compaction should never be
+   needed. Claude checkpoints as the work goes, which writes down
+   everything worth keeping, and you clear the session and start fresh
+   from the standup. If you will be away that long, Claude should
+   already have checkpointed and you should clear, not leave the
+   session to be compacted. A checkpoint and a clear lose nothing; a
+   compaction is a summary and loses detail. If you want idle
+   compaction back, say so and the line is left out." The kit owner's
+   ruling, 2026-11-29: "in theory, we should never actually use a
+   compaction because we should checkpoint and clear for the best
+   results". A CEO who wants it kept on: leave the line out of
+   .claude/settings.json at the STEP 4 merge and change nothing else.
+   The harness's other compaction, the one near the model's limit, is
+   not touched, and overnight mode (kit v1.68) stays the one switch a
+   CEO turns on by hand for a long unattended run (HOOKS_METHOD.md,
+   the harness contract; skills/overnight/SKILL.md).
 
 THE BROWNFIELD RULE (an existing project): inventory first, ADOPT what
 already plays each role under its own name, PROPOSE the install as a plan,
@@ -147,7 +173,9 @@ ten scripts settings.standard.json names; Lean takes none - a SAFETY
 hook whose script sits in tools/hooks/ unwired is read as broken wiring
 by the format lint and the Stop tick), merge the level's settings
 file (settings.lean.json, settings.standard.json or settings.json, STEP
-0 item 7) into .claude/settings.json, fill the bash guard's PROJECT RULES from the
+0 item 7) into .claude/settings.json (its first key turns idle compaction
+off: STEP 0 item 8 is said to the CEO before this merge), fill the bash
+guard's PROJECT RULES from the
 STEP 0 laws, run every --selftest, pipe-test one real call
 (HOOKS_METHOD.md's tiers say what each guard refuses and why; only the
 CEO edits safety wiring). Then the loops that measure the loop, each in
@@ -204,6 +232,17 @@ Update only from a VERIFIED release: the update checker pins to the kit's
 release tag and verifies `SHA256SUMS` before it lists a single graft (the
 tag's signature is yours to confirm in the repo's tags view). An
 UNVERIFIED line means stop and tell the kit's owner; graft nothing.
+
+Some grafts are EXPLAINED to the CEO before anything changes. The first
+is v1.69's: an install older than v1.69 may have idle compaction on
+without its CEO knowing the feature exists. The entry's GRAFT line holds
+the words (the same reasons as STEP 0 item 8): what idle compaction is,
+that Rootstock turns it off, and why a checkpoint and a clear make a
+compaction unnecessary. Say them first. The update policy still decides
+what follows: under `ask` or `relevant` the explanation ends in a
+question with off as the recommended answer, and the setting changes
+only on a yes; under `auto` it is turned off and the CEO is told that it
+was and how to undo it.
 
 See also: UPGRADES.md (the graft protocol); CONTRIBUTING.md (the format
   law); WIKI_METHOD.md, REPORTING_METHOD.md, SUBAGENT_METHOD.md, SKILLS.md,

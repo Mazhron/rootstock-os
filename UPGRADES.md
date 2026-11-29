@@ -3256,7 +3256,7 @@ passed"; `python tools/compact_gate.py --overnight status` prints
 README: README.md (the version line; ten skills with /overnight;
 seventeen hooks; 46 reference tools).
 
-### v1.69 - 2026-11-29 - The settings templates turn idle compaction off, and the link checker finds a kit file by its bare name inside the kit repo
+### v1.69 - 2026-11-29 - The settings templates turn idle compaction off and the install and the update say why, and the link checker finds a kit file by its bare name inside the kit repo
 WHAT: (1) IDLE COMPACTION OFF IN THE THREE TEMPLATES. The harness has two
 automatic compactions. One fires near the model's limit. The other, idle
 compaction, is on by default: it compacts a session of about 200,000
@@ -3270,13 +3270,28 @@ compaction ledger of the kit repo's own local install, at about 255k and
 302k tokens, fit an idle compaction nobody had asked for and do not fit
 the limit. His words, 2026-11-29: "Everything I was building was set
 against any form of auto compaction and I was apparently working with it
-unbeknownst to me." The choice to ship it off was left to the manager and
-is the manager's. So hooks/settings.json, hooks/settings.standard.json and
+unbeknownst to me." The choice to ship it off was left to the manager,
+and the owner then agreed: "I agree with you that it should come turned
+off." So hooks/settings.json, hooks/settings.standard.json and
 hooks/settings.lean.json each carry "idleCompaction": false as their
 first key. The
 compaction near the limit is not touched, in any mode: refusing it fails
 the request. Overnight mode (v1.68) is unchanged; its gate decides what
 happens to an automatic compaction only while its owner has it on.
+THE EXPLANATION, AT INSTALL AND AT UPDATE. A setting that lands silently
+repeats the fault it fixes: an owner working with a feature he was never
+told about. The owner's ruling, 2026-11-29: "When someone installs
+rootstock, or if someone updates an old version to the new, this should
+be explained to them. In such, it should also be explained that, in
+theory, we should never actually use a compaction because we should
+checkpoint and clear for the best results if they are away for that
+long, in theory, Claude should have checkpointed and the user should be
+clearing, not using the idle compaction." So the front door gains STEP 0
+item 8, an explanation with off as its default, STEP 4 points at it where
+the settings file is merged, the door's UPDATING section says a graft can
+be explained before it lands and that the update policy still decides
+what follows, HOOKS_METHOD.md carries the reason, and this entry's GRAFT
+line holds the words for an existing install.
 NOT PROVED HERE: that the setting stops an idle compaction was read in
 the documentation, not measured. The proof is a session of 200k or more
 left idle with no new "auto" line in docs/history/compact_runs.txt.
@@ -3308,20 +3323,39 @@ is nowhere stays DEAD in both).
 CARRIES: hooks/settings.json, hooks/settings.standard.json and
 hooks/settings.lean.json (the first key of each); HOOKS_METHOD.md (the
 bullet on the template's first key, under the harness contract);
+0 - READ ME FIRST.md (STEP 0 item 8, one clause in STEP 4, one paragraph
+in UPDATING AN EXISTING INSTALL and one clause in its PURPOSE line);
 reference tools/check_wiki_links.py (KIT_ROOTS, the one line in
 build_basename_map, five selftest cases, the header's paragraph THE KIT'S
 OWN FOLDERS and its PURPOSE line); knowledge/lessons/harness.md (one new
 entry, "The preservation guard refused an edit that deleted nothing", and
 one TRIED bullet under "An append-only tracker is read at its tail");
 LESSONS.md and knowledge/MANIFEST.md (regenerated); this entry.
-GRAFT: (1) ask the owner once, in plain words: "The harness compacts a
-long session that sits idle, on its own. Rootstock turns that off so the
-checkpoint and /clear stay the only close. Turn it off here too?" On a
+GRAFT: (1) LOOK, EXPLAIN, THEN ASK. Look first: if the project's
+.claude/settings.json already carries an idleCompaction key, someone has
+chosen; say what the key does and change nothing. Otherwise, before
+touching the settings file, say this to the owner in plain words: "Claude
+Code has a feature called idle compaction. When a long session (about
+200,000 tokens or more) sits idle, the harness replaces the conversation
+with a summary on its own, without being asked. It is on by default, and
+nothing in this project's settings file turns it off. Rootstock's own
+settings now turn it off. The reason is that with Rootstock a compaction
+should never be needed. Claude checkpoints as the work goes, which writes
+down everything worth keeping, and you clear the session and start fresh
+from the standup. If you will be away that long, Claude should already
+have checkpointed and you should clear, not leave the session to be
+compacted. A checkpoint and a clear lose nothing; a compaction is a
+summary and loses detail. I recommend turning it off here. May I?" On a
 yes, add "idleCompaction": false at the top level of the project's
-.claude/settings.json (every install level), then validate the file with
+.claude/settings.json (every install level) and validate the file with
 `python -m json.tool .claude/settings.json`. On a no, change nothing: the
-project keeps the harness default. An owner who has it off and wants it
-back removes the line. (2) The link checker: nothing to merge. An
+project keeps the harness default. Under an update policy of `auto` the
+same explanation is given, the line is added, and the closing question
+becomes "I have turned it off here; say so if you would rather keep it."
+An owner who has it off and wants it back removes the line. The owner's
+"it should come turned off" was said of the templates a new install
+takes; an existing install's setting changes under that install's own
+update policy, never past it. (2) The link checker: nothing to merge. An
 installed project sees no change in what its checker reports. A project
 that carries tools/check_wiki_links.py with no local edits may copy the
 new file over it and run the selftest; one with local edits can leave it
