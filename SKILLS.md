@@ -59,7 +59,9 @@ the skills operationalize).
   gate, the floor from which the harness may ask, and the ledger's window
   line; every automatic compaction is then refused until a task is
   finished and a handoff is written. Off puts all three back and reads
-  the night's evidence. Only the owner turns it on; with it off the kit
+  the night's evidence. The manager OFFERS it, unasked, when the owner
+  talks about work while they sleep or work without their input (kit
+  v1.70; an offer is a sentence, never the switch). Only the owner turns it on; with it off the kit
   changes no harness default.
 - **/preserve** - THE PRESERVATION LAW's front (Mazhron 2026-09-11: the
   law lived in prose plus three loose scripts). Takes a target and offers

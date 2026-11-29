@@ -5,7 +5,7 @@
 **Keep the context small, make clearing the chat lossless, let cheap
 sub-agents do the reading.**
 
-Kit version: **v1.69** (2026-11-29). The graft log `UPGRADES.md` is the
+Kit version: **v1.70** (2026-11-29). The graft log `UPGRADES.md` is the
 single source of truth; this line is checked against it on every release.
 
 Rootstock is a folder of method files, scripts, skills and hooks you hand
@@ -67,7 +67,7 @@ Moving up is copying the hook scripts the next level wires into
 `tools/hooks/`, merging the next file's entries and running the
 front-door steps it adds; nothing is reinstalled. Copy before you merge:
 a wired hook whose script is missing refuses every tool call. The install stamp in your CLAUDE.md, a line like
-`Rootstock vX.Y installed <date> | updates: ask | community: no | level: standard`,
+`Rootstock vX.Y installed <date> | updates: on | community: no | level: standard`,
 records the level.
 
 ## Quick start (clone, open, one sentence)
@@ -187,7 +187,11 @@ Updates are grafts, never file copies: `UPGRADES.md` lists each newer
 concept and how it lands on your own files; the update checker pins to a
 signed tag and verifies `SHA256SUMS` first. Say **update rootstock** to
 start one; the check itself is a fetch from this repo about every two
-days and sends nothing about your project. Contributions go through
+days and sends nothing about your project. The search is on by default
+(kit v1.70, every level): your standup lists every newer version and
+every new community item, Claude explains each one, and nothing is
+installed without your yes (unless you choose `updates: auto`
+yourself). `updates: never` in the stamp turns the search off. Contributions go through
 `community/` (see `CONTRIBUTING.md`); nothing of yours leaves your
 machine without your yes. The kit was grown by **Mazhron (Travis Rhoda)** with Claude in
 [Everwood](https://github.com/Mazhron/Everwood); a developer's own review

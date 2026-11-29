@@ -66,7 +66,10 @@ PURPOSE: Prints the post pull standup digest: the last exchange mined from
   above it, and any carrying the repo name), the day file's WHERE WE LEFT
   OFF, the usage budget
   line, THE LOOP (each run_all group's age), ledger trend proposals, version
-  and recent commits, THE CORE (check_claude_md.py's OK/WARN line, run as a
+  and recent commits, ROOTSTOCK UPDATES (since kit v1.70: runs the
+  rootstock_update_check.py --brief that sits beside this script, 45 s cap,
+  output cut to head 45 + tail 14 lines when over 60, skipped silently when the file is absent; it only
+  reports), THE CORE (check_claude_md.py's OK/WARN line, run as a
   subprocess so the owner sees the core's size every session), WS notes
   from docs/index/notes.md, ledger tails, the open roadmap index (since kit
   v1.67 each line ends with the days since the item was last touched and
@@ -80,7 +83,7 @@ PURPOSE: Prints the post pull standup digest: the last exchange mined from
 INTENT: the CEO 2026-09-02: 'this goes along with my rules of creating a
   script for everything.'
 
-Search keys: standup, pull digest, session start, catch-up, the budget,
+Search keys: standup, pull digest, rootstock updates section, update search on, session start, catch-up, the budget,
 weighted spend, digest diet, loss test, quiet ledgers, eighth trim, stale
 verdict, commit cap, cap split. See also: TOKEN_IDEAS.md ideas 7 + 20; docs/history/
 ledgers; NEXT_STEPS.md; tools/usage_report.py (the daily line).
@@ -755,6 +758,52 @@ def diet_exchange_copy(lines, replayed):
     return kept, dropped
 
 
+def cap_lines(text, limit=60):
+    """-> the update section's lines, capped at the head AND the tail (pure):
+    all of them when there are at most `limit`, else the first 45, one
+    `... N more line(s)` line, then the last 14, so the POLICY line and the
+    pointer line the checker ends with are never cut."""
+    lines = text.splitlines()
+    if len(lines) <= limit:
+        return lines
+    head, tail = 45, 14
+    cut = len(lines) - head - tail
+    return (lines[:head]
+            + ["  ... %d more line(s): python tools/rootstock_update_check.py --force" % cut]
+            + lines[-tail:])
+
+
+def print_rootstock_updates():
+    """ROOTSTOCK UPDATES (kit v1.70): run the update checker (--brief) that
+    sits in this script's own folder and print its report, capped head and
+    tail. Prints nothing when the checker is not there; never raises (any
+    failure is one skipped line); the checker only reports."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    script = os.path.join(here, "rootstock_update_check.py")
+    if not os.path.isfile(script):
+        return
+    try:
+        res = subprocess.run([sys.executable, script, "--brief"], cwd=ROOT,
+                             capture_output=True, encoding="utf-8",
+                             errors="replace", timeout=45)
+        if res.returncode != 0:
+            raise RuntimeError("exit %d" % res.returncode)
+        out = res.stdout.strip()
+        lines = out.splitlines()
+        print("== ROOTSTOCK UPDATES (the search is on by default since kit v1.70; "
+              "the stamp's updates word turns it off: never)")
+        if len(lines) == 1 and (lines[0].startswith("ROOTSTOCK CHECK: last checked")
+                                or "policy is 'never'" in lines[0]):
+            print("  " + lines[0])
+            return
+        for ln in cap_lines(out):
+            print("  " + ln)
+    except subprocess.TimeoutExpired:
+        print("== ROOTSTOCK UPDATES (check skipped: timed out after 45 s)")
+    except Exception as e:  # noqa: BLE001 - the digest never crashes on a check
+        print("== ROOTSTOCK UPDATES (check skipped: %s)" % e)
+
+
 def selftest():
     fails = []
 
@@ -956,6 +1005,14 @@ def selftest():
     check("roadmap_age True adds the heading words and the age with STALE, through the print path",
           "STALE past 14" in rb_on[0] and rb_on[1].endswith(" | 19 d STALE"))
     check("an item with no date gets no suffix", "NS-3" not in ns_ages and roadmap_suffix("NS-3", ns_ages) == "")
+    cap_in = "\n".join("l%d" % i for i in range(100))
+    cap_out = cap_lines(cap_in)
+    check("cap_lines: at most 60 lines are all kept",
+          cap_lines("\n".join("l%d" % i for i in range(60))) == ["l%d" % i for i in range(60)])
+    check("cap_lines: over 60 keeps the first 45, a 41-more line, the last 14",
+          len(cap_out) == 60 and cap_out[:45] == ["l%d" % i for i in range(45)]
+          and cap_out[45].startswith("  ... 41 more line(s)")
+          and cap_out[46:] == ["l%d" % i for i in range(86, 100)])
     print("standup selftest: %d failed" % len(fails))
     return 1 if fails else 0
 
@@ -1040,6 +1097,8 @@ def main():
                 print("  " + commit_line(ln))
     else:
         print("  (no git history - not a git repo, or git unavailable)")
+
+    print_rootstock_updates()
 
     # THE POINTER CORE (2026-09-14): the notes live in docs/index/notes.md now;
     # the core's size is said out loud here so the owner sees it every session.

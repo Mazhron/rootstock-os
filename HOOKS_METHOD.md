@@ -76,9 +76,9 @@ and an UPGRADES entry.
   checkpointed, and the owner clears it on return instead of letting it
   be compacted (the kit owner's ruling, 2026-11-29: "we should never
   actually use a compaction because we should checkpoint and clear for
-  the best results"). The owner is TOLD this in plain words, at install
-  (0 - READ ME FIRST.md, STEP 0 item 8) and at update (UPGRADES.md,
-  v1.69's GRAFT line), before the setting lands. The harness's last
+  the best results"). The owner is told this in plain words at install
+  (0 - READ ME FIRST.md, STEP 0 item 8), and at update is told and then
+  asked (UPGRADES.md, v1.69's GRAFT line), before the setting lands. The harness's last
   compaction near the model's limit is not touched: it cannot be refused
   without failing the request. An owner who wants idle compaction back
   removes the line.

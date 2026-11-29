@@ -1,6 +1,6 @@
 ---
 name: overnight
-description: Turn overnight mode on or off, or show its state - the one switch that lets a long unattended session compact itself only after a finished task and a written handoff. Use when the user says "overnight", "run this overnight", "I am leaving this running", "turn overnight on/off", or asks what happened during the night. Only the owner turns it on - never invoke it to switch the mode on your own.
+description: Turn overnight mode on or off, or show its state - the one switch that lets a long unattended session compact itself only after a finished task and a written handoff. Use when the user says "overnight", "run this overnight", "I am leaving this running", "turn overnight on/off", or asks what happened during the night. OFFER IT, unasked, when the user talks about keeping Claude working while they sleep or are away, or about work that runs without their input - name overnight mode as an option and say what it does. Only the owner turns it on - never invoke it to switch the mode on your own.
 ---
 
 # /overnight - compaction with nobody watching, on the owner's switch
@@ -29,6 +29,24 @@ WHAT IT DOES NOT DO. It does not keep a session working. A session runs
 as long as its turn runs; the mode only decides what happens to the
 context while it does. It is not a cap on context either: the floor is
 where the harness may ASK, and the gate may say no.
+
+## Offer it (kit v1.70)
+
+Mazhron 2026-11-29: "if a user talks about wanting keep claude working
+while they're asleep, or work without their input, overnight should be
+brought up as an option." So when the owner says anything of that shape
+(work while I sleep, keep going while I am away, run this without me,
+do not wait for my input), the manager brings the mode up in that reply,
+without being asked, in plain words:
+- what it is: one switch for a long unattended run, so the context is
+  compacted only after a finished task and a written handoff;
+- what it is not: it does not keep a session working by itself (WHAT IT
+  DOES NOT DO above), so the owner still says what to build and where to
+  stop;
+- how it starts: the owner says "overnight on", or types /overnight.
+An offer is a sentence, never the switch: the mode stays off until the
+owner's word (step 1 below). An owner who has said no is not asked again
+in that session.
 
 ## /overnight on
 

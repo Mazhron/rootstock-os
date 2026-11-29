@@ -1,8 +1,8 @@
 # Lessons - harness (the one-right-way book, the harness slice)
 THE SOURCE: a lesson is written in this file, under its own `## ` heading. This header, the manifest and the pointer index are refreshed by `python "reference tools/split_knowledge.py"`; no entry is ever rewritten.
 
-PURPOSE: The harness slice of the one-right-way book, 71 entries whose Tags
-  name balance, budget, checkpoint, communication and 46 more:
+PURPOSE: The harness slice of the one-right-way book, 72 entries whose Tags
+  name asks, balance, budget, checkpoint and 50 more:
   each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO
   INSTEAD, in the words of the session that learned it, so a project in
   this domain reads only what applies to it.
@@ -11,7 +11,7 @@ INTENT: Mazhron 2026-10-13 (NS-38 phase 2, the knowledge split): a
   else; the manifest is the search key across files, the Tags and Keys
   lines the search keys inside this one. This domain: Claude Code and the process around it: hooks, ledgers, delegation, git, the kit.
 
-Search keys: lessons harness, balance, budget, checkpoint, communication, context gauge, cost, cross-workstation, delegation, the one right way, knowledge split.
+Search keys: lessons harness, asks, balance, budget, checkpoint, communication, context gauge, cost, cross-workstation, the one right way, knowledge split.
 See also: knowledge/MANIFEST.md (every knowledge file, one row each);
   LESSONS.md (the lesson law, the entry shape, the pointer index);
   WORKFLOW_METHOD.md (the steps; a lesson is the judgment).
@@ -2606,3 +2606,36 @@ same; what the guard has to read is smaller.
   anchor.
 
 See also: hooks/preserve_guard.py; HOOKS_METHOD.md (Tier 2d).
+
+## A graft that changes a setting obeys the install's own update policy (the v1.69 draft turned idle compaction off unless the owner objected, 2026-11-29)
+Tags: lessons, grafts, updates, settings, asks | An update that changes a setting in someone's project is asked under that project's update policy; a statement with a way out is not an ask, and a ruling about what a new install takes is not a ruling about existing installs
+Keys: graft, update policy, ask, auto, on, setting, existing install, opt out, statement is not an ask, idle compaction, template, flag pass, independent reviewer
+
+THE ONE RIGHT WAY: a graft that changes a setting in an existing install
+runs in this order: LOOK (is it already set, in any settings file the
+project keeps), EXPLAIN in plain words what the setting is and why the
+kit wants it changed, then ASK with the recommended answer first and
+change it only on a yes. Under an update policy of auto it is changed and
+the owner is told how to undo it. The install's own policy is the limit;
+a graft never goes past it.
+
+- TRIED (2026-11-29): the first v1.69 GRAFT line had the updating Claude
+  explain idle compaction and then turn it off "unless you would rather
+  keep it". FAILED BECAUSE: under a policy that waits for the owner, a
+  statement with a way out is not an ask (see "An ask is a question with
+  a recommended answer"), and the owner's words "it should come turned
+  off" were said of the templates a new install takes, not of a setting
+  in a project that already runs. The writer had widened the ruling. DO
+  INSTEAD: look, explain, ask, and name the policy that decides.
+- TRIED (same draft): "It has been on in this project, because nothing
+  turned it off." FAILED BECAUSE: it is a guess about every receiving
+  project, stated as fact; this clone's own setting sat in a local
+  settings file the sentence never looked at. DO INSTEAD: the graft
+  tells the updating Claude to look first and words the sentence from
+  what it found.
+- NUANCE: the writer did not find either fault. An independent, read
+  only flag pass did, by testing the entry's premises against the record
+  and against the owner's exact words. A graft entry is flagged before it
+  is released, every time.
+
+See also: UPGRADES.md v1.69 and v1.70; WORKFLOWS.md "Audit a kit thing's purpose (flag it)"; the lesson "An ask is a question with a recommended answer".
