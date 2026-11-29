@@ -33,7 +33,7 @@ tools/format_lint.py (the header the SAYS line comes from); skills/flag
 ## The tally (generated - never hand-edit this block)
 
 <!-- tally:start -->
-Updated 2026-11-26 22:16 | items 113 | GREEN 98 | YELLOW 15 | RED 0 | unflagged 0 | stale 0
+Updated 2026-11-27 00:49 | items 113 | GREEN 99 | YELLOW 14 | RED 0 | unflagged 0 | stale 0
 
 | item | flag | state | by | when |
 |---|---|---|---|---|
@@ -47,8 +47,8 @@ Updated 2026-11-26 22:16 | items 113 | GREEN 98 | YELLOW 15 | RED 0 | unflagged 
 | .github/workflows/contribution-lint.yml | YELLOW | ok | fable | 2026-10-13 14:13 |
 | 0 - READ ME FIRST.md | GREEN | ok | sonnet-flag-1126b | 2026-11-26 22:15 |
 | CLICKER_DESIGN_NOTES.md | GREEN | ok | sonnet-fmt4 | 2026-09-13 11:50 |
-| CONTRIBUTING.md | GREEN | ok | fable (author, v1.63) | 2026-11-15 15:07 |
-| GODOT_FIELD_NOTES.md | GREEN | ok | sonnet-fmt4 | 2026-09-13 11:50 |
+| CONTRIBUTING.md | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
+| GODOT_FIELD_NOTES.md | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
 | HOOKS_METHOD.md | GREEN | ok | sonnet-flag-1116b | 2026-11-16 01:14 |
 | INTENT_METHOD.md | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:47 |
 | LESSONS.md | GREEN | ok | fable-WS1-manager | 2026-11-16 01:00 |
@@ -58,7 +58,7 @@ Updated 2026-11-26 22:16 | items 113 | GREEN 98 | YELLOW 15 | RED 0 | unflagged 
 | SECURITY_METHOD.md | GREEN | ok | sonnet-flag-1126 | 2026-11-26 11:32 |
 | SKILLS.md | GREEN | ok | sonnet-flag-1116b | 2026-11-16 01:14 |
 | SUBAGENT_METHOD.md | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
-| UPGRADES.md | GREEN | ok | sonnet-flag-1126b | 2026-11-26 22:15 |
+| UPGRADES.md | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:49 |
 | WIKI_METHOD.md | GREEN | ok | sonnet-flag-1126 | 2026-11-26 11:32 |
 | WORKED_EXAMPLE.md | GREEN | ok | fable | 2026-10-15 22:06 |
 | WORKFLOW_METHOD.md | YELLOW | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
@@ -70,7 +70,7 @@ Updated 2026-11-26 22:16 | items 113 | GREEN 98 | YELLOW 15 | RED 0 | unflagged 
 | community/code/README.md | GREEN | ok | fable | 2026-10-13 14:13 |
 | community/inbox/README.md | YELLOW | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | hooks/README.txt | GREEN | ok | sonnet-flag-1116b | 2026-11-16 01:14 |
-| hooks/_hooklib.py | GREEN | ok | fable | 2026-11-15 10:18 |
+| hooks/_hooklib.py | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
 | hooks/bash_guard.py | GREEN | ok | fable | 2026-11-06 14:27 |
 | hooks/brief_guard.py | GREEN | ok | fable | 2026-11-06 14:27 |
 | hooks/delegation_auditor.py | GREEN | ok | fable | 2026-10-01 16:55 |
@@ -82,8 +82,8 @@ Updated 2026-11-26 22:16 | items 113 | GREEN 98 | YELLOW 15 | RED 0 | unflagged 
 | hooks/lesson_guard.py | GREEN | ok | fable | 2026-11-06 14:27 |
 | hooks/pre_compact.py | GREEN | ok | fable | 2026-09-30 11:57 |
 | hooks/preserve_guard.py | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:48 |
-| hooks/prompt_gauge.py | GREEN | ok | sonnet-flag-1116c | 2026-11-16 01:17 |
-| hooks/rootstock_modes.json | GREEN | ok | fable | 2026-11-15 10:18 |
+| hooks/prompt_gauge.py | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:49 |
+| hooks/rootstock_modes.json | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
 | hooks/session_end.py | YELLOW | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
 | hooks/session_start.py | GREEN | ok | fable | 2026-11-06 15:00 |
 | hooks/settings.json | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
@@ -99,7 +99,7 @@ Updated 2026-11-26 22:16 | items 113 | GREEN 98 | YELLOW 15 | RED 0 | unflagged 
 | reference tools/backup_push.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/big_reads.py | GREEN | ok | sonnet-fmt2 | 2026-09-13 11:50 |
 | reference tools/check_claude_md.py | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:48 |
-| reference tools/check_wiki_links.py | GREEN | ok | sonnet-flag-1126 | 2026-11-26 11:32 |
+| reference tools/check_wiki_links.py | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
 | reference tools/checkpoint.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/cold_shelf.py | GREEN | ok | sonnet-cd1 | 2026-09-14 15:40 |
 | reference tools/contribution_lint.py | GREEN | ok | sonnet-flag-1013d | 2026-10-13 14:09 |
@@ -124,20 +124,20 @@ Updated 2026-11-26 22:16 | items 113 | GREEN 98 | YELLOW 15 | RED 0 | unflagged 
 | reference tools/readme_audit.py | GREEN | ok | sonnet-fmt3 | 2026-09-13 11:52 |
 | reference tools/readme_lint.py | GREEN | ok | sonnet-flag-1126 | 2026-11-26 11:32 |
 | reference tools/refresh_kit.py | GREEN | ok | sonnet-flag-1116c | 2026-11-16 01:17 |
-| reference tools/release_kit.py | YELLOW | ok | fable (author, v1.64; not read by a second Claude) | 2026-11-15 15:39 |
+| reference tools/release_kit.py | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:49 |
 | reference tools/retire.py | GREEN | ok | sonnet-flag1 | 2026-09-14 00:59 |
 | reference tools/retrieval_eval.py | GREEN | ok | sonnet-flag-1116c | 2026-11-16 01:17 |
 | reference tools/rootstock_update_check.py | GREEN | ok | fable (author, v1.63) | 2026-11-15 15:07 |
-| reference tools/route_index.py | GREEN | ok | sonnet-flag-1116b | 2026-11-16 01:14 |
+| reference tools/route_index.py | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
 | reference tools/run_all.py | GREEN | ok | sonnet-flag-1116b | 2026-11-16 01:15 |
 | reference tools/security_audit.py | GREEN | ok | fable | 2026-09-29 14:23 |
 | reference tools/split_knowledge.py | GREEN | ok | fable | 2026-10-13 13:33 |
-| reference tools/standup.py | GREEN | ok | sonnet-flag-1116c | 2026-11-16 01:17 |
+| reference tools/standup.py | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:49 |
 | reference tools/systems_audit.py | GREEN | ok | sonnet-fmt3 | 2026-09-13 11:52 |
 | reference tools/usage_report.py | GREEN | ok | sonnet-flag-1116b | 2026-11-16 01:15 |
 | reference tools/usage_window.py | GREEN | ok | fable | 2026-09-30 11:57 |
 | reference tools/version_hint.py | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:48 |
-| reference tools/wiki_heat.py | GREEN | ok | fable | 2026-09-14 15:42 |
+| reference tools/wiki_heat.py | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
 | reference tools/workstation_survey.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:57 |
 | rules/wiki.md | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:47 |
 | skills/brief/EMPLOYEE_RULES.md | GREEN | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
@@ -2454,3 +2454,78 @@ FLAG: git diff shows only that sentence, lines 176 to 179, in STEP 5. Earlier fa
 SAYS: The security knowledge base: one growing, numbered list of security practices learned by building real programs, each with its rule, its why, how it is built and how it is checked, carried from project to project so a new program starts with every wall the last one had to learn.
 DOES: The 600 line knowledge base, unchanged but for two repairs: K-3 and K-11. 32 '### K-' headings, 25 PROVEN, 0 RULED, 7 OPEN, no em or en dash.
 FLAG: Re-read after my yellow. (1) K-3 RULE now says 'a wrong e-mail or password is counted against the address', which the sign-in route does (the address count is called for a wrong e-mail or password only); the new HOW sentence says a wrong second-factor code is counted against the account only in the program it grew in, which is what its wrong-code branch does: repaired. (2) K-11 HOW now says refused asks reach the row 'at the next refused ask once ten seconds have passed, and at shutdown', which is what the gate does (flush on the next refused ask after ten seconds, and at close): repaired. (3) K-10 history sentence kept: I agree, the file's rule lets a HOW say what happened in the program it grew in; not a fault. INTENT line first name kept: I agree, it follows the kit's convention. Line count 596 to 600 matches the two edits and nothing else changed in counts or headings. Nothing to fix.
+
+### 2026-11-27 00:47 | CONTRIBUTING.md | GREEN | sonnet-flag-1127 | WS1 | aa967b01
+SAYS: the two guardrails every Rootstock update passes through - THE FORMAT (one header on every thing, checked by script and enforced by a hook) and THE PURPOSE AUDIT (a read-only comparison of what a thing says against what it does, flagged green / yellow / red and filed in FLAGS.md) - and, since kit v1.49, THE COMMUNITY PATH (text into the inbox by pull request behind the contribution lint; since v1.51 code into a never-wired code lane behind three CI checks, and a change to a kit file as a proposal in an issue) - written so a contributor, a maintainer and any Claude apply them the same way.
+DOES: Adds the VERIFY field to the update-entry checklist and says the v1.67 release gates check a GRAFT has a VERIFY line and that CARRIES names every file changed since the last tag.
+FLAG: Header and body agree. The two sentences match release_kit.py's graft_verify_gate and carries_gate (release_kit.py --check printed a CARRIES CHECK line and passed). Minor: it omits that four files (UPGRADES.md, FLAGS.md, SHA256SUMS, README.md) are exempt, not misleading.
+
+### 2026-11-27 00:47 | GODOT_FIELD_NOTES.md | GREEN | sonnet-flag-1127 | WS1 | 3f15c95c
+SAYS: Hard-won engine knowledge from building Everwood (Godot 4.4): rendering and performance costs, simulation architecture patterns, GDScript and API gotchas, and the measurement toolkit, written portably so it carries to future Godot projects.
+DOES: Two See-also lines that named an origin-only topic file now say it is in the origin project and not shipped with the kit.
+FLAG: Pure reference rewording, no behaviour; PURPOSE (portable engine knowledge) still true and the rewording makes it more true.
+
+### 2026-11-27 00:47 | UPGRADES.md | YELLOW | sonnet-flag-1127 | WS1 | 41d35d47
+SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
+DOES: Version line bumped to v1.67 and the v1.67 entry added (six switches, two release gates, idle line, fixture selftests). Checked each numbered claim, CARRIES, GRAFT and VERIFY against the diffs: all confirmed except one overstatement.
+FLAG: Claim (5) says: 'It prints one CARRIES CHECK line on every run.' In release_kit.py gates() the line prints only when carries_gate is on, a UPGRADES entry reaches that point (an earlier refusal returns first) and a previous tag exists or not ('no earlier tag, skipped'); with carries_gate false nothing prints. Fix: say 'on every run with the gate on'. Everything else confirmed: 55 minute idle measured from the last assistant record, ledger idle_warn_runs.txt, six _hooklib keys, 5 fixture selftest cases (3 route_index, 2 prompt_gauge), exempt list, CARRIES names all 10 non-exempt changed files, release_kit --check prints 'unnamed 0', all selftests print 0 failed or PASS.
+
+### 2026-11-27 00:47 | hooks/_hooklib.py | GREEN | sonnet-flag-1127 | WS1 | 7dd39137
+SAYS: Shared plumbing every hook imports: reads the harness's JSON from stdin, emits JSON back for deny, block or context decisions, and resolves the project version; import-only, no side effects on its own.
+DOES: Adds six MODES_DEFAULT keys (idle_warn, heat_scope, roadmap_age, graft_verify_gate, carries_gate, origin_links) with comments.
+FLAG: The added comment says only idle_warn is read by a hook and the other five by reference tools through their own _mode(); grep confirms that (prompt_gauge reads idle_warn; wiki_heat, standup, release_kit, check_wiki_links read the rest). Defaults match rootstock_modes.json. PURPOSE (shared plumbing) unchanged and still true.
+
+### 2026-11-27 00:47 | hooks/prompt_gauge.py | YELLOW | sonnet-flag-1127 | WS1 | 8666ac8e
+SAYS: UserPromptSubmit hook that prints the checkpoint counter line when a task threshold is crossed (8 tasks DUE, 15 dire) and the context-remaining line on EVERY prompt (a DUE order under 80%; above 80% a plain "context gauge: N% remaining" line, relayed in the reply until the /clear - the CEO 2026-10-12: the hook orders the checkpoint, it does not advise one), plus since 2026-09-13 a KIT UNSYNCED line when a portable original is newer than its kit copy, and since 2026-09-20 the LESSONS line naming the LESSONS.md entries whose Keys match the prompt, so the one right way is read before the first tool call, and since 2026-09-28 the ROUTE line naming the WORKFLOWS.md entries and the reference tools whose heading, WHEN line or Search keys the prompt hits, and since 2026-09-30 a live USAGE WINDOW line (tools/usage_window.py) when the rolling five-hour spend is already most of the seven-day peak; since 2026-10-31 the ROUTE has a ladder face (index lines, existing files, the EFFORT line, the index door once per session) and a classic face, chosen by the modes file, both ledgered. What it writes: MATCHED and ROUTE lines in docs/history/lesson_runs.txt (through tools/lesson_log.py), the index door's once-per-session mark in .claude/route_state.json (through tools/route_index.py) and an ADVISED reading in the usage window's own ledger (tools/usage_window.py). Since kit v1.67 an IDLE line follows the gauge line when the transcript's newest record is 55 minutes old or more (the prompt cache lasts about an hour; modes key idle_warn, default true) and each one is ledgered in docs/history/idle_warn_runs.txt.
+DOES: Adds the IDLE line: after the gauge line it prints IDLE when the last assistant record in the transcript's last 64KB is 55 or more minutes old (mode idle_warn, default true) and appends a five field line to docs/history/idle_warn_runs.txt. Also feeds route_index selftests a fixture. Selftest (PYTHONPATH=tools) printed 0 failed.
+FLAG: PURPOSE text (lines 73-76): 'when the transcript's newest record is 55 minutes old or more'. The code (idle_minutes) deliberately ignores every record but type assistant, and the code comment and UPGRADES entry say so, because the submitted prompt is already in the transcript. A reader of PURPOSE would think any newest record counts. Fix: say 'the newest assistant record'. Side effect (ledger write) is owned up to in PURPOSE; failures are swallowed; a transcript whose last 64KB holds no assistant record gives no line, silently.
+
+### 2026-11-27 00:47 | hooks/rootstock_modes.json | GREEN | sonnet-flag-1127 | WS1 | 1232fbb9
+SAYS: (no PURPOSE line)
+DOES: Adds the six new keys at their defaults and a plain-sentence _old_ways entry for each.
+FLAG: JSON cannot carry a PURPOSE line; the file is the registry the header of _hooklib and HOOKS_METHOD describe, and earlier flags were green on that basis. Each _old_ways sentence matches the old code path actually kept (idle silent; heat_scope origin = everwood folders; roadmap bare line; both gates off; origin_links dead). Values equal MODES_DEFAULT.
+
+### 2026-11-27 00:47 | reference tools/check_wiki_links.py | GREEN | sonnet-flag-1127 | WS1 | 855bcc3a
+SAYS: Warn-only link checker for the knowledge wiki: scan repo-root, docs/systems, docs/cold and docs/index markdown for the four cross-reference forms, resolve each against the repo, and report dead links plus See-also hygiene. Inside the kit repo a link the origin's generated book makes to an origin file is reported ORIGIN, not dead (mode key origin_links).
+DOES: Inside the kit repo (UPGRADES.md, 0 - READ ME FIRST.md and a reference tools folder present) unresolved links in LESSONS.md are reported ORIGIN, not dead, unless origin_links is dead; summary and run ledger gain an origin-only count. Selftest printed PASS (10 cases).
+FLAG: PURPOSE was updated to say exactly this and names the mode key. Old path is really the old behaviour: with the switch dead or outside the kit repo, origin_exempt is False and the dead list is untouched. Still warn-only. Only the new run-ledger suffix ' | origin-only N' is not mentioned in PURPOSE, but the module docstring says 'ledger tail'.
+
+### 2026-11-27 00:47 | reference tools/release_kit.py | YELLOW | sonnet-flag-1127 | WS1 | 52012f2a
+SAYS: release the kit from inside its own repo: pull fast-forward only, run the publish gates (the format lint, the README version line, the README parity lint, the verify gate and the carries gate; the purpose audit's tally is printed, its colours never refuse, an audit that fails to run does), write SHA256SUMS from the bytes git will publish, commit and push whatever changed, and make the one signed tag for the kit version. `--check` runs the gates and stops; `--dry-run` also shows what a release would commit and whether the tag would be made. Two gates read the newest UPGRADES.md entry: the verify gate (mode key graft_verify_gate: a GRAFT needs a VERIFY line) and the carries gate (mode key carries_gate: every file changed since the previous tag is named in CARRIES); each key is read from .claude/rootstock_modes.json and false turns that gate off.
+DOES: Adds two refusing gates read from the newest UPGRADES entry (GRAFT needs VERIFY; every file changed since the previous vX.Y tag must be named in CARRIES unless exempt), helpers newest_entry, previous_tag, carries_compare, changed_since, _mode, and about 55 lines of selftest. SELF-REPORT: I read the whole diff (all hunks) and the PURPOSE and THE ORDER docstring, ran --selftest (PASS) and --check (gates passed, CARRIES CHECK: 13 changed since v1.66 | named 10 | exempt 3 | unnamed 0). I did NOT read the unchanged older body (pull, checksums, tag, push paths), so the earlier 'never read by a second Claude' note is cleared only for today's diff.
+FLAG: PURPOSE and body agree on the new gates. Yellow for a loose exemption and loose match. (1) release_kit.py carries_compare: 'if path in exempt or base in exempt' exempts by BASENAME, so any README.md, FLAGS.md or UPGRADES.md in any subfolder (community/README.md, docs/FLAGS.md) is never required in CARRIES; the selftest even asserts docs/FLAGS.md is exempt, so it is intended, but the comment and UPGRADES say only the four root files. (2) 'path in flat or base in flat' is a substring test, so a changed 'x.py' is counted named by any text containing that string (e.g. a CARRIES mention of 'prefix.py' or 'tools/x.pyc'). The gate can pass an unnamed file. Fix: match on word boundaries and exempt full root paths only.
+
+### 2026-11-27 00:47 | reference tools/route_index.py | GREEN | sonnet-flag-1127 | WS1 | 160b9e7f
+SAYS: Match a prompt against the headings and WHEN lines of WORKFLOWS.md, the Search keys of every tools/ and tools/hooks/ script, and (v1.57) the index files' entry lines and the repo's own file names, and print the ROUTE line or block the prompt hook relays, so an existing workflow, script, topic section or file is named before the manager re-derives it, with the index headings as the door when nothing hits. Two writes: the prompt hook's route_record() appends one ROUTE line to the lesson ledger (docs/history/lesson_runs.txt, through tools/lesson_log.py), and the door keeps its once-per-session mark in .claude/route_state.json.
+DOES: match, match_lines and route_block take an optional wf_text; adds SELFTEST_WORKFLOWS (a three entry fixture) and points three selftest cases at it. Selftest printed 0 failed.
+FLAG: Without wf_text the functions behave as before (workflow_entries(None) reads WORKFLOWS.md). The fixture makes the selftest pass in any install, as claimed. The registry-count check was loosened from >=20 to ==3 on the fixture and >=1 on the real file, which is deliberate and stated. PURPOSE unchanged and still true.
+
+### 2026-11-27 00:47 | reference tools/standup.py | YELLOW | sonnet-flag-1127 | WS1 | 55316bf3
+SAYS: Prints the post pull standup digest: the last exchange mined from harness transcripts (the folders named for the repo root or the folder above it, and any carrying the repo name), the day file's WHERE WE LEFT OFF, the usage budget line, THE LOOP (each run_all group's age), ledger trend proposals, version and recent commits, THE CORE (check_claude_md.py's OK/WARN line, run as a subprocess so the owner sees the core's size every session), WS notes from docs/index/notes.md, ledger tails, the open roadmap index, and OPEN QUESTIONS TO THE OWNER. Two of its blocks run a script that writes: the budget line runs tools/usage_report.py --quiet (the usage sheet and its cache are rewritten) and the proposals run tools/ledger_trends.py (one line appended to docs/history/proposal_runs.txt when the proposals changed). The version line reads project.godot until that block is adapted to the project.
+DOES: OPEN ROADMAP lines now end with ' | N d' (days since the newest date in the item's INDEX, proposed or changes line) and ' STALE' at 14 or more days, unless roadmap_age is false; heading gains an explanatory clause; five selftest cases added. Selftest printed 0 failed.
+FLAG: Code matches the UPGRADES description and the old path (bare line, original heading) is kept when the key is false. Yellow for a selftest that cannot test its switch: standup.py selftest check 'roadmap_age False leaves the bare line (no ages computed, no suffix)' only asserts roadmap_suffix('NS-1', {}) == '', which passes whether or not main() honours roadmap_age; the show_age branch in main() is untested. Also PURPOSE (line 64+) says 'the open roadmap index' and does not mention the age or STALE suffix. Fix: rename the check or test the switch, add one clause to PURPOSE.
+
+### 2026-11-27 00:47 | reference tools/wiki_heat.py | GREEN | sonnet-flag-1127 | WS1 | b00b9a86
+SAYS: Mines the harness transcripts for read events against wiki markdown files and sections, reports file and section read counts plus hot and cold sections, and classifies cold sections by why they are cold using git activity in their code areas; it never moves anything.
+DOES: heat_scope key: by default reads this project's own transcript folders through usage_report.transcript_dirs (kept the old 'everwood' name match as scope origin); the parse cache records its scope and a cache of another scope or no scope is empty; adds a first --selftest. Selftest printed 0 failed.
+FLAG: PURPOSE (mines the harness transcripts, never moves anything) is still true; it does not name which transcripts, so it is not made false. The origin branch is the old code unchanged; usage_report.transcript_dirs(base, root) exists with that signature. Minor: the Usage line at the top of the docstring does not list --selftest.
+
+### 2026-11-27 00:49 | UPGRADES.md | GREEN | sonnet-flag-1127 | WS1 | 67ab1630
+SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
+DOES: v1.67 entry point (5) now says the exemption is for root files, a name counts only when it stands whole, and the CARRIES CHECK line prints only for a run that reaches the gate (skipped with no tag; none after an earlier refusal or with the key false).
+FLAG: Re-read against gates() and carries_compare() in release_kit.py: exempt is an exact-path match, whole() is the stands-whole test, and gates() prints nothing when carries_gate is false or an earlier gate returned. The earlier overstatement is closed.
+
+### 2026-11-27 00:49 | hooks/prompt_gauge.py | GREEN | sonnet-flag-1127 | WS1 | 77330787
+SAYS: UserPromptSubmit hook that prints the checkpoint counter line when a task threshold is crossed (8 tasks DUE, 15 dire) and the context-remaining line on EVERY prompt (a DUE order under 80%; above 80% a plain "context gauge: N% remaining" line, relayed in the reply until the /clear - the CEO 2026-10-12: the hook orders the checkpoint, it does not advise one), plus since 2026-09-13 a KIT UNSYNCED line when a portable original is newer than its kit copy, and since 2026-09-20 the LESSONS line naming the LESSONS.md entries whose Keys match the prompt, so the one right way is read before the first tool call, and since 2026-09-28 the ROUTE line naming the WORKFLOWS.md entries and the reference tools whose heading, WHEN line or Search keys the prompt hits, and since 2026-09-30 a live USAGE WINDOW line (tools/usage_window.py) when the rolling five-hour spend is already most of the seven-day peak; since 2026-10-31 the ROUTE has a ladder face (index lines, existing files, the EFFORT line, the index door once per session) and a classic face, chosen by the modes file, both ledgered. What it writes: MATCHED and ROUTE lines in docs/history/lesson_runs.txt (through tools/lesson_log.py), the index door's once-per-session mark in .claude/route_state.json (through tools/route_index.py) and an ADVISED reading in the usage window's own ledger (tools/usage_window.py). Since kit v1.67 an IDLE line follows the gauge line when the newest ASSISTANT record in the transcript's tail (the last reply) is 55 minutes old or more; a tail with no assistant record gives no line (the prompt cache lasts about an hour; modes key idle_warn, default true). Each line printed is ledgered in docs/history/idle_warn_runs.txt.
+DOES: PURPOSE now says the newest ASSISTANT record in the tail is measured and a tail with no assistant record gives no line; ledger named. Selftest prints 0 failed.
+FLAG: Matches idle_minutes(), which skips every record but type assistant and returns None with none. The selftest case 'the gap is measured from the last reply, never from a user record' covers the user-record trap. Closed. Only the IDLE_WARN_MIN code comment still says 'newest record', harmless.
+
+### 2026-11-27 00:49 | reference tools/release_kit.py | GREEN | sonnet-flag-1127 | WS1 | 8748930c
+SAYS: release the kit from inside its own repo: pull fast-forward only, run the publish gates (the format lint, the README version line, the README parity lint, the verify gate and the carries gate; the purpose audit's tally is printed, its colours never refuse, an audit that fails to run does), write SHA256SUMS from the bytes git will publish, commit and push whatever changed, and make the one signed tag for the kit version. `--check` runs the gates and stops; `--dry-run` also shows what a release would commit and whether the tag would be made. Two gates read the newest UPGRADES.md entry: the verify gate (mode key graft_verify_gate: a GRAFT needs a VERIFY line) and the carries gate (mode key carries_gate: every file changed since the previous tag is named in CARRIES); each key is read from .claude/rootstock_modes.json and false turns that gate off.
+DOES: carries_compare now exempts only by exact repo-relative path and counts a name only when whole() (regex (?<![\w.-])NAME(?![\w/-]|\.\w)) finds it; three new selftest cases; selftest prints PASS. I read the diff of this region and the new cases, not the older body.
+FLAG: Tried to break the regex on paper: my_x.py, prefix-x.py, x.py.bak, x.py-old and x.py/ are rejected; 'tools/x.py', 'x.py.' at a sentence end, 'x.py,' 'x.py)' and quoted forms are accepted. Residual edge cases are rare and by design: a CARRIES that writes './x.py' directly (dot before the base) is refused for that name, and the same basename in a different folder still names the file (basename matching is intended). Neither can pass an unnamed file as a longer-name collision. Both earlier yellows are closed.
+
+### 2026-11-27 00:49 | reference tools/standup.py | GREEN | sonnet-flag-1127 | WS1 | ae357507
+SAYS: Prints the post pull standup digest: the last exchange mined from harness transcripts (the folders named for the repo root or the folder above it, and any carrying the repo name), the day file's WHERE WE LEFT OFF, the usage budget line, THE LOOP (each run_all group's age), ledger trend proposals, version and recent commits, THE CORE (check_claude_md.py's OK/WARN line, run as a subprocess so the owner sees the core's size every session), WS notes from docs/index/notes.md, ledger tails, the open roadmap index (since kit v1.67 each line ends with the days since the item was last touched and STALE at 14 or more; modes key roadmap_age, default true), and OPEN QUESTIONS TO THE OWNER. Two of its blocks run a script that writes: the budget line runs tools/usage_report.py --quiet (the usage sheet and its cache are rewritten) and the proposals run tools/ledger_trends.py (one line appended to docs/history/proposal_runs.txt when the proposals changed). The version line reads project.godot until that block is adapted to the project.
+DOES: The OPEN ROADMAP print is the pure roadmap_block(ns_text, today, show_age); main() calls it; the selftest runs it with the switch off (old heading, bare line) and on (suffix and STALE); PURPOSE names the age suffix and key roadmap_age. The tools/ twin carries the same edit (9 differing lines, as before). Selftest prints 0 failed.
+FLAG: The switch is now really tested through the print path and PURPOSE owns up to the suffix. Both earlier yellow points are closed.

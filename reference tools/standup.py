@@ -68,7 +68,9 @@ PURPOSE: Prints the post pull standup digest: the last exchange mined from
   line, THE LOOP (each run_all group's age), ledger trend proposals, version
   and recent commits, THE CORE (check_claude_md.py's OK/WARN line, run as a
   subprocess so the owner sees the core's size every session), WS notes
-  from docs/index/notes.md, ledger tails, the open roadmap index, and OPEN
+  from docs/index/notes.md, ledger tails, the open roadmap index (since kit
+  v1.67 each line ends with the days since the item was last touched and
+  STALE at 14 or more; modes key roadmap_age, default true), and OPEN
   QUESTIONS TO THE OWNER. Two of its blocks run a script that writes: the
   budget line runs tools/usage_report.py --quiet (the usage sheet and its
   cache are rewritten) and the proposals run tools/ledger_trends.py (one
@@ -611,6 +613,73 @@ def all_clear(line):
     return bool(_ALL_CLEAR.search(line)) and not has_verdict(line)
 
 
+def _mode(key, default):
+    """One switch from THE MODES FILE (.claude/rootstock_modes.json). A missing
+    file or key, or a parse error, means the default (the new way)."""
+    try:
+        with open(os.path.join(ROOT, ".claude", "rootstock_modes.json"), encoding="utf-8") as fh:
+            value = json.load(fh).get(key, default)
+        return default if value is None else value
+    except Exception:
+        return default
+
+
+ROADMAP_STALE_DAYS = 14   # an open roadmap item untouched this many days prints STALE
+_NS_ID = re.compile(r"\[(NS-[^\]]+)\]")
+_NS_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def roadmap_ages(text, today):
+    """{item id: whole days from the item's NEWEST date to today}. The newest
+    date is the latest YYYY-MM-DD in the item's INDEX line or in the
+    `- proposed:` and `- changes:` lines of its `## [NS-n]` section (to the
+    next `## `). An item with no date is left out."""
+    newest = {}
+
+    def note(item, chunk):
+        for m in _NS_DATE.findall(chunk):
+            try:
+                d = datetime.date.fromisoformat(m)
+            except ValueError:
+                continue
+            if item not in newest or d > newest[item]:
+                newest[item] = d
+    section = None
+    for ln in text.splitlines():
+        m = _NS_ID.search(ln)
+        if ln.startswith("- [NS-") and m:
+            note(m.group(1), ln)
+        elif ln.startswith("## "):
+            section = m.group(1) if m else None
+        elif section and (ln.startswith("- proposed:") or ln.startswith("- changes:")):
+            note(section, ln)
+    return {k: (today - v).days for k, v in newest.items()}
+
+
+def roadmap_suffix(item, ages):
+    """' | N d' (' | N d STALE' at or past ROADMAP_STALE_DAYS); '' with no date."""
+    if item not in ages:
+        return ""
+    n = ages[item]
+    return " | %d d%s" % (n, " STALE" if n >= ROADMAP_STALE_DAYS else "")
+
+
+def roadmap_block(ns_text, today, show_age):
+    """The OPEN ROADMAP section as a list of lines: the heading, then one
+    line per open item. show_age False is the old way, byte for byte: no
+    ages are computed and no line carries a suffix."""
+    out = ["== OPEN ROADMAP (NEXT_STEPS.md; a long entry prints first clause ... last clause%s)"
+           % ("; N d = days since the item was last touched, STALE past %d" % ROADMAP_STALE_DAYS
+              if show_age else "")]
+    ns_ages = roadmap_ages(ns_text, today) if show_age else {}
+    for ln in ns_text.splitlines(True):
+        if ln.startswith("- [NS-"):
+            m = _NS_ID.search(ln)
+            suffix = roadmap_suffix(m.group(1), ns_ages) if (show_age and m) else ""
+            out.append("  " + roadmap_line(ln, cap=150, head_cap=80, tail_cap=80).rstrip("\n") + suffix)
+    return out
+
+
 def roadmap_line(line, cap=200, head_cap=110, tail_cap=130):
     """THE DIGEST DIET (2026-09-29, the second trim): a roadmap line longer
     than `cap` prints as its first clause and its last clause (the NEXT /
@@ -868,6 +937,25 @@ def selftest():
     # (2026-11-03 PM, the safeguard fix): the mined response is the final segment.
     check("the mined response is the final text segment (2026-11-03 PM)",
           _got is not None and _got[4] == "the trailing note" and _got[2] == "the question")
+    # THE ROADMAP AGE (2026-11-27)
+    ns_today = datetime.date(2026, 11, 27)
+    ns_text = ("## INDEX\n\n- [NS-1] a thing (WS1 2026-11-20)\n- [NS-2] b (WS1 2026-11-01)\n- [NS-3] c (no date)\n\n"
+               "## [NS-2] b\n- proposed: WS1 2026-11-01, x\n- changes: 2026-11-13 WS1, y\n\n## [NS-1] a\n- proposed: WS1 2026-11-20\n")
+    ns_ages = roadmap_ages(ns_text, ns_today)
+    check("roadmap age from the INDEX date alone", ns_ages.get("NS-1") == 7)
+    check("a later changes date wins over the INDEX date", ns_ages.get("NS-2") == 14)
+    check("roadmap STALE exactly at 14 and not at 13",
+          roadmap_suffix("a", {"a": 14}) == " | 14 d STALE" and roadmap_suffix("a", {"a": 13}) == " | 13 d")
+    rb_text = "- [NS-1] an item (WS1 2026-11-01)\n\n## [NS-1] an item\n- proposed: WS1 2026-11-01.\n"
+    rb_day = datetime.date(2026, 11, 20)
+    rb_off = roadmap_block(rb_text, rb_day, False)
+    rb_on = roadmap_block(rb_text, rb_day, True)
+    check("roadmap_age False prints the old heading and the bare line, through the print path",
+          rb_off == ["== OPEN ROADMAP (NEXT_STEPS.md; a long entry prints first clause ... last clause)",
+                     "  - [NS-1] an item (WS1 2026-11-01)"])
+    check("roadmap_age True adds the heading words and the age with STALE, through the print path",
+          "STALE past 14" in rb_on[0] and rb_on[1].endswith(" | 19 d STALE"))
+    check("an item with no date gets no suffix", "NS-3" not in ns_ages and roadmap_suffix("NS-3", ns_ages) == "")
     print("standup selftest: %d failed" % len(fails))
     return 1 if fails else 0
 
@@ -1007,12 +1095,12 @@ def main():
         for ln in wrap_names(kept):
             print(ln)
 
-    print("== OPEN ROADMAP (NEXT_STEPS.md; a long entry prints first clause ... last clause)")
+    show_age = bool(_mode("roadmap_age", True))
     try:
         with open(os.path.join(ROOT, "NEXT_STEPS.md"), encoding="utf-8") as fh:
-            for ln in fh:
-                if ln.startswith("- [NS-"):
-                    print("  " + roadmap_line(ln, cap=150, head_cap=80, tail_cap=80))
+            ns_text = fh.read()
+        for out_line in roadmap_block(ns_text, datetime.date.today(), show_age):
+            print(out_line)
     except OSError:
         print("  (no NEXT_STEPS.md)")
 

@@ -69,6 +69,15 @@ MODES_DEFAULT = {
     "trip_diet_warn": True,      # diet guard: a TRIP DIET note at the third same-shaped call on a new target (2026-11-03) | False = silent
     "trip_diet_refuse": False,   # diet guard: False = the note only (the old way, the default) | True = that third call refused once, repeat passes (v1.62)
     "digest_cap_split": True,    # session_start: past the 10,000-char injection cap, park sections in .claude/standup_tail.txt (v1.61) | False = inject whole, the harness cuts
+    # The six below (v1.67, the first systems audit's answers on trial). Only
+    # idle_warn is read by a hook; the other five are read by reference tools
+    # through their own _mode(), and sit here so the registry stays whole.
+    "idle_warn": True,           # prompt hook: an IDLE line when a prompt follows about 55 idle minutes (v1.67) | False = silent
+    "heat_scope": "project",     # wiki_heat.py: "project" (v1.67, this project's transcripts only) | "origin" (folders named after the origin, the old way)
+    "roadmap_age": True,         # standup.py: an age and a STALE word on each open roadmap line (v1.67) | False = the bare line
+    "graft_verify_gate": True,   # release_kit.py: a GRAFT entry needs a VERIFY line (v1.67) | False = not checked
+    "carries_gate": True,        # release_kit.py: CARRIES is compared with the changed files (v1.67) | False = not checked
+    "origin_links": "exempt",    # check_wiki_links.py, inside the kit repo: "exempt" (v1.67, the origin's book may name origin files) | "dead"
 }
 
 

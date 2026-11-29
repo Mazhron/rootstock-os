@@ -67,6 +67,18 @@ RUNS_TXT = os.path.join(HIST, "wiki_heat_runs.txt")
 CACHE_PATH = os.path.join(HIST, "wiki_heat_cache.json")
 CACHE_VERSION = 1
 
+
+def _mode(key, default):
+    """One switch from THE MODES FILE (.claude/rootstock_modes.json). A missing
+    file or key, or a parse error, means the default (the new way)."""
+    try:
+        with open(os.path.join(ROOT, ".claude", "rootstock_modes.json"), encoding="utf-8") as fh:
+            value = json.load(fh).get(key, default)
+        return default if value is None else value
+    except Exception:
+        return default
+
+
 SENTINEL_EOF = 10**9  # "to EOF" upper bound for an open-ended section read
 
 # WHY COLD (the CEO's ruling 2026-09-10: "be certain that you are learning
@@ -286,18 +298,30 @@ def classify_file(fid, activity, last_read):
     return ("active-unread", len(commits), last_commit)
 
 
-def transcript_dirs():
-    base = os.path.join(os.path.expanduser("~"), ".claude", "projects")
+def heat_scope():
+    """THE MODES FILE key heat_scope: "project" (default, this project's own
+    transcript folders) or "origin" (the old way: any folder named everwood)."""
+    return "origin" if _mode("heat_scope", "project") == "origin" else "project"
+
+
+def transcript_dirs(scope=None, base=None, root=None):
+    scope = scope or heat_scope()
+    base = base or os.path.join(os.path.expanduser("~"), ".claude", "projects")
     if not os.path.isdir(base):
         return []
-    return [os.path.join(base, d) for d in os.listdir(base)
-            if "everwood" in d.lower()
-            and os.path.isdir(os.path.join(base, d))]
+    if scope == "origin":  # the old way, unchanged
+        return [os.path.join(base, d) for d in os.listdir(base)
+                if "everwood" in d.lower()
+                and os.path.isdir(os.path.join(base, d))]
+    # The project rule is usage_report.py's own (its _slug and transcript_dirs);
+    # importing it has no side effect (its main is guarded).
+    import usage_report
+    return usage_report.transcript_dirs(base=base, root=root or ROOT)
 
 
-def find_transcripts():
+def find_transcripts(scope=None):
     paths = []
-    for d in transcript_dirs():
+    for d in transcript_dirs(scope):
         paths.extend(glob.glob(os.path.join(d, "**", "*.jsonl"), recursive=True))
     return sorted(set(paths))
 
@@ -413,26 +437,32 @@ def parse_transcript(path, offset, wiki_index):
     return events, new_offset
 
 
-def load_cache(no_cache):
-    if no_cache or not os.path.isfile(CACHE_PATH):
-        return {"version": CACHE_VERSION, "files": {}}
+def load_cache(no_cache, scope=None, path=None):
+    """A cache written under another scope, or with none recorded, is empty:
+    counts parsed under one scope are never served under the other."""
+    scope = scope or heat_scope()
+    path = path or CACHE_PATH
+    empty = {"version": CACHE_VERSION, "scope": scope, "files": {}}
+    if no_cache or not os.path.isfile(path):
+        return empty
     try:
-        cache = json.load(open(CACHE_PATH, encoding="utf-8"))
+        cache = json.load(open(path, encoding="utf-8"))
     except (ValueError, OSError):
-        return {"version": CACHE_VERSION, "files": {}}
-    if cache.get("version") != CACHE_VERSION:
-        return {"version": CACHE_VERSION, "files": {}}
+        return empty
+    if cache.get("version") != CACHE_VERSION or cache.get("scope") != scope:
+        return empty
     cache.setdefault("files", {})
     return cache
 
 
 def gather_events(wiki_index, no_cache):
     """-> (all_events, transcript_count, cache_to_write)."""
-    cache = load_cache(no_cache)
+    scope = heat_scope()
+    cache = load_cache(no_cache, scope)
     old_files = cache["files"]
     new_files = {}
     all_events = []
-    paths = find_transcripts()
+    paths = find_transcripts(scope)
     for path in paths:
         key = path.replace("\\", "/")
         size = os.path.getsize(path)
@@ -449,7 +479,7 @@ def gather_events(wiki_index, no_cache):
         # next time is simply the current size.
         new_files[key] = {"size": size, "offset": size, "events": events}
         all_events.extend(events)
-    cache_out = {"version": CACHE_VERSION, "files": new_files}
+    cache_out = {"version": CACHE_VERSION, "scope": scope, "files": new_files}
     return all_events, len(paths), cache_out
 
 
@@ -476,7 +506,41 @@ def pad_rows(rows, pad_cols):
     return out
 
 
+def selftest():
+    import tempfile
+    fails = []
+
+    def check(name, ok):
+        print(("PASS  " if ok else "FAIL  ") + name)
+        if not ok:
+            fails.append(name)
+
+    tmp = tempfile.mkdtemp(prefix="wiki_heat_selftest_")
+    fixroot = os.path.join(tmp, "proj", "my-app")
+    base = os.path.join(tmp, "projects")
+    own = os.path.join(base, re.sub(r"[^A-Za-z0-9]", "-", os.path.abspath(fixroot)).lower())
+    other = os.path.join(base, "x-everwood-y")
+    os.makedirs(own)
+    os.makedirs(other)
+    got_p = [os.path.basename(d) for d in transcript_dirs("project", base, fixroot)]
+    got_o = [os.path.basename(d) for d in transcript_dirs("origin", base, fixroot)]
+    check("scope project returns only this project's folder", got_p == [os.path.basename(own)])
+    check("scope origin returns only the everwood folder", got_o == ["x-everwood-y"])
+    cpath = os.path.join(tmp, "cache.json")
+    with open(cpath, "w", encoding="utf-8") as fh:
+        json.dump({"version": CACHE_VERSION, "scope": "origin", "files": {"a": {"size": 1}}}, fh)
+    check("cache served under its own scope", "a" in load_cache(False, "origin", cpath)["files"])
+    check("cache not served under the other scope", load_cache(False, "project", cpath)["files"] == {})
+    with open(cpath, "w", encoding="utf-8") as fh:
+        json.dump({"version": CACHE_VERSION, "files": {"a": {"size": 1}}}, fh)
+    check("cache with no scope is empty", load_cache(False, "project", cpath)["files"] == {})
+    print("wiki_heat selftest: %d failed" % len(fails))
+    return 1 if fails else 0
+
+
 def main():
+    if "--selftest" in sys.argv[1:]:
+        return selftest()
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=30,
                      help="a section with no read in this many days counts cold")

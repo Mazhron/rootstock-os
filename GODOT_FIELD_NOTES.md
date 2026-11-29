@@ -225,7 +225,8 @@ route EVERY bus through the same function, then assert the curve in a
 self-test (the value 10% maps to), because nothing else catches it: the
 bus exists, the stream plays, mute works, and it is still wrong.
 See also: CLICKER_DESIGN_NOTES.md (feedback economics: sound is part of
-the click feel); Everwood docs/systems/ui.md "Music and the Audio section".
+the click feel); Everwood's own UI topic file, "Music and the Audio
+section" (in the origin project, not shipped with the kit).
 
 ## Window mode toggles: a screen-sized windowed window IS fullscreen to Godot on Windows
 Tags: gotchas, lessons | If the OS window exactly covers the screen, Godot/Windows gives it the frameless popup style and reads the mode back as fullscreen; set a window-size override smaller than the screen, and keep the chosen mode as your own state
@@ -257,7 +258,8 @@ its pid never matches); with stdout PIPED the wrapper never shows the game
 window at all (log to a file instead); a from-source run titles its window
 "<name> (DEBUG)"; sample after the game's own log marker, never by wall
 clock (boot time varies 2-4 s).
-See also: Everwood docs/systems/ui.md "Window mode: the Graphics row and F11".
+See also: Everwood's own UI topic file, "Window mode: the Graphics row and
+F11" (in the origin project, not shipped with the kit).
 
 Search keys: godot field notes, engine lessons, rendering performance,
   gdscript gotchas, portable knowledge

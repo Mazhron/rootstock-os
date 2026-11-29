@@ -157,8 +157,11 @@ reference tools/contribution_lint.py; SECURITY.md; .github/ISSUE_TEMPLATE/
 
 - Every new or changed thing carries THE FORMAT header, with INTENT in
   the words of whoever asked for it.
-- The update's UPGRADES.md entry says WHAT / CARRIES / GRAFT / README
-  (see UPGRADES.md's protocol) and bumps the kit version.
+- The update's UPGRADES.md entry says WHAT / CARRIES / GRAFT / VERIFY /
+  README (see UPGRADES.md's protocol) and bumps the kit version. Since
+  v1.67 the release gates check two of these: an entry with a GRAFT needs
+  a VERIFY line (a command and what it prints once the graft took), and
+  every file changed since the last version tag is named in CARRIES.
 - `python tools/format_lint.py` passes; `python tools/readme_lint.py`
   passes if the README changed; every changed thing has a FLAGS.md entry
   from a read-only audit by someone other than its author when possible.

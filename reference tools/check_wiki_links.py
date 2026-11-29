@@ -27,6 +27,14 @@ token that resolves nowhere is tried once more with the words to its left
 joined on, so a file name with spaces ("0 - READ ME FIRST.md", "reference
 tools/x.py") is found; only an exact file counts.
 
+THE ORIGIN'S BOOK (v1.67): inside the kit repo, LESSONS.md is a copy
+generated in the origin project, and its links to files only the origin
+holds are right where they were written. There such a link is reported
+ORIGIN and is not counted dead. In every other project the book is the
+project's own and each link is checked as before. The switch is
+"origin_links" in .claude/rootstock_modes.json: "exempt" (the default) or
+"dead" (the old way, every unresolved link counts).
+
 Also tallies HYGIENE: per docs/systems/*.md file, how many "## " sections
 have no "See also:" line before the next heading (informational only).
 
@@ -37,7 +45,8 @@ docs/history/wiki_link_runs.txt appended to).
 PURPOSE: Warn-only link checker for the knowledge wiki: scan repo-root,
   docs/systems, docs/cold and docs/index markdown for the four cross-reference forms,
   resolve each against the repo, and report dead links plus See-also
-  hygiene.
+  hygiene. Inside the kit repo a link the origin's generated book makes to
+  an origin file is reported ORIGIN, not dead (mode key origin_links).
 INTENT: keeps the wiki's cross-reference web honest as it grows without
   deleting or blocking anything, so dead links surface for the manager to
   fix by hand.
@@ -48,6 +57,7 @@ conventions); tools/run_all.py (check group).
 """
 import argparse
 import datetime
+import json
 import os
 import re
 import sys
@@ -74,6 +84,37 @@ MDLINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 SKIP_ROOT_WALK = {".git", ".godot", "__pycache__"}
 SEARCH_ROOTS = ["docs", "tools", "scripts", "shaders", "data", "scenes", "Future Project MDs",
                  os.path.join(".claude")]
+# THE ORIGIN'S BOOK (v1.67, the CEO 2026-11-27 on the last two dead links of
+# the kit's own clone: "Checker is good"). Root files that reach the kit repo
+# as copies generated in the origin project. Their unresolved links are
+# ORIGIN there, never dead; anywhere else they are checked like any file.
+ORIGIN_BOOKS = ("LESSONS.md",)
+
+
+def _mode(key, default):
+    """One switch from THE MODES FILE (.claude/rootstock_modes.json). A missing
+    file or key, or a parse error, means the default (the new way)."""
+    try:
+        with open(os.path.join(ROOT, ".claude", "rootstock_modes.json"), encoding="utf-8") as fh:
+            value = json.load(fh).get(key, default)
+        return default if value is None else value
+    except Exception:
+        return default
+
+
+def is_kit_repo():
+    """True when ROOT is the kit's own repo: the graft log, the front door and
+    the reference tools folder an install never has under that name."""
+    return (os.path.isfile(os.path.join(ROOT, "UPGRADES.md"))
+            and os.path.isfile(os.path.join(ROOT, "0 - READ ME FIRST.md"))
+            and os.path.isdir(os.path.join(ROOT, "reference tools")))
+
+
+def origin_exempt(rel):
+    """True when rel is the origin's generated book read inside the kit repo
+    with the switch on: its unresolved links are ORIGIN, not dead."""
+    return (rel in ORIGIN_BOOKS and _mode("origin_links", "exempt") == "exempt"
+            and is_kit_repo())
 
 
 def strip_punct(tok):
@@ -322,6 +363,20 @@ def selftest():
             got = widen(text, text.index(token), token, tmp)
             if got != want:
                 fails.append("%r -> %r, wanted %r" % (text, got, want))
+        # THE ORIGIN'S BOOK: exempt only inside the kit repo, only for the
+        # book, only with the switch on.
+        book = [("not the kit repo: the book is checked", origin_exempt("LESSONS.md"), False)]
+        open(os.path.join(tmp, "UPGRADES.md"), "w", encoding="utf-8").close()
+        book.append(("the kit repo: the book is exempt", origin_exempt("LESSONS.md"), True))
+        book.append(("the kit repo: another file is checked", origin_exempt("WORKFLOWS.md"), False))
+        os.makedirs(os.path.join(tmp, ".claude"))
+        with open(os.path.join(tmp, ".claude", "rootstock_modes.json"), "w", encoding="utf-8") as fh:
+            fh.write('{"origin_links": "dead"}')
+        book.append(("the switch on the old way: the book is checked", origin_exempt("LESSONS.md"), False))
+        for name, got, want in book:
+            if got != want:
+                fails.append("%s -> %r, wanted %r" % (name, got, want))
+        cases = cases + book
     ROOT = keep
     for f in fails:
         print("FAIL " + f)
@@ -347,6 +402,7 @@ def main():
 
     total_links = 0
     total_dead = []
+    total_origin = []  # unresolved links of the origin's book, inside the kit repo
     total_basename = 0
     hygiene = []  # (rel, without, total)
 
@@ -356,6 +412,9 @@ def main():
         links, dead, by_base, sec_total, sec_without = scan_file(
             path, bmap, wiki_basenames, is_claude_md)
         total_links += links
+        if dead and origin_exempt(rel):
+            total_origin.extend(dead)
+            dead = []
         total_dead.extend(dead)
         total_basename += by_base
         if sec_total:
@@ -371,6 +430,12 @@ def main():
         out_lines.append("DEAD  %s:%d  -> %s" % (rel, lineno, token))
     if total_dead:
         out_lines.append("")
+    if total_origin:
+        out_lines.append("origin-only: %d (the origin's book names files the kit repo does not hold; "
+                         "not dead)" % len(total_origin))
+        for rel, lineno, token in total_origin:
+            out_lines.append("ORIGIN  %s:%d  -> %s" % (rel, lineno, token))
+        out_lines.append("")
     out_lines.append("SECTIONS WITHOUT SEE-ALSO:")
     any_hygiene = False
     for rel, without, total in hygiene:
@@ -382,6 +447,8 @@ def main():
     out_lines.append("")
     summary = "SUMMARY: %d files, %d links, %d dead, %d by-basename" % (
         len(files), total_links, len(total_dead), total_basename)
+    if total_origin:
+        summary += ", %d origin-only" % len(total_origin)
     out_lines.append(summary)
 
     report = "\n".join(out_lines) + "\n"
@@ -409,6 +476,8 @@ def main():
                 "no-see-also %d | %s\n") % (
         now, ws, len(files), total_links, len(total_dead), total_basename,
         no_seealso_total, first_dead)
+    if total_origin:
+        run_line = run_line.rstrip("\n") + " | origin-only %d\n" % len(total_origin)
     _ledger.append_unless_identical(RUNS, run_line)
 
     if args.strict and total_dead:

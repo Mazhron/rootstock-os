@@ -187,16 +187,18 @@ def _score(prompt, ents, min_score, cap):
     return hits[:cap]
 
 
-def match(prompt):
-    """(workflow hits, tool hits) - each [(score, entry)], best first."""
-    return (_score(prompt, workflow_entries(), WF_MIN_SCORE, WF_CAP),
+def match(prompt, wf_text=None):
+    """(workflow hits, tool hits) - each [(score, entry)], best first.
+    `wf_text` (default None = read WORKFLOWS.md) is a registry text the
+    selftest feeds in."""
+    return (_score(prompt, workflow_entries(wf_text), WF_MIN_SCORE, WF_CAP),
             _score(prompt, tool_entries(), TOOL_MIN_SCORE, TOOL_CAP))
 
 
-def match_lines(prompt):
+def match_lines(prompt, wf_text=None):
     """THE CLASSIC LINE (v1.33, kept byte-for-byte as the old way): the lines
     the prompt hook prints in route=classic mode (empty on a normal prompt)."""
-    wf, tl = match(prompt)
+    wf, tl = match(prompt, wf_text)
     if not wf and not tl:
         return []
     out = ["ROUTE: the scripted way exists - check it before re-deriving (THE SCRIPT RULE):"]
@@ -369,7 +371,7 @@ def _door_shown(session_id, now=None, state_path=ROUTE_STATE, mark=True):
     return shown
 
 
-def route_block(prompt, session_id=None, effort_now=None, door=True):
+def route_block(prompt, session_id=None, effort_now=None, door=True, wf_text=None):
     """THE LADDER (v1.57): -> (lines, counts). Lines empty on a short or
     hit-less prompt that already had its door. counts = {wf, tools, index,
     files, toc}. `door=False` = never touch the state (the --block CLI)."""
@@ -382,7 +384,7 @@ def route_block(prompt, session_id=None, effort_now=None, door=True):
     # words after stopwords and one of them is the whole point.
     if len(ws) < LADDER_MIN_WORDS or not _specific(ws):
         return [], counts
-    wf, tl = match(prompt)
+    wf, tl = match(prompt, wf_text)
     ih = index_hits(prompt)
     fh = file_hits(prompt)
     counts.update(wf=len(wf), tools=len(tl), index=len(ih), files=len(fh))
@@ -447,6 +449,33 @@ _INDEX = """# the master index
 ## Laws
 - docs/index/laws.md - the laws, one stub each
 """
+# A WORKFLOWS-shaped registry in the real entry shape, so the selftest and
+# prompt_gauge's selftest pass in any install, whatever its own WORKFLOWS.md.
+SELFTEST_WORKFLOWS = """## Ship a docs-only batch
+WHEN: a docs-only batch is done: commit, export the changelog and push, no build.
+EFFORT: medium
+STEPS:
+1. `git add` the docs, then commit.
+2. Export the changelog and push.
+VERIFY: `git status -sb` is level with origin.
+See also: CONTRIBUTING.md.
+
+## Refresh an install twin
+WHEN: a kit file changed and its install copy must follow.
+EFFORT: low
+STEPS:
+1. Copy the kit file over its twin.
+VERIFY: the twin's selftest passes.
+See also: README.md.
+
+## Cut a release
+WHEN: the kit is ready to publish as a new version.
+EFFORT: high
+STEPS:
+1. Run the release script.
+VERIFY: the tag verifies.
+See also: UPGRADES.md.
+"""
 _WF = """## Cut and wire new creature or plant art
 WHEN: a new creature, critter or plant sheet lands in Assets.
 EFFORT: medium
@@ -468,7 +497,8 @@ def _selftest():
         fails += not ok
 
     check("a ship prompt names a WORKFLOWS entry", any("WORKFLOWS.md line" in x for x in match_lines(
-        "ship this docs-only batch: commit, export the changelog and push, no build")))
+        "ship this docs-only batch: commit, export the changelog and push, no build",
+        SELFTEST_WORKFLOWS)))
     check("a checkpoint prompt names the checkpoint tool by its Search keys",
           any("tools/checkpoint.py" in x for x in match_lines(
               "reset the checkpoint counter and read the context budget before we clear")))
@@ -476,7 +506,8 @@ def _selftest():
     check("a game-art prompt gets no route line",
           match_lines("the pine tree looks too dark against the winter snow tiles") == [])
     check("the registry and the tools both index",
-          len(workflow_entries()) >= 20 and len(tool_entries()) >= 20)
+          len(workflow_entries(SELFTEST_WORKFLOWS)) == 3 and len(workflow_entries()) >= 1
+          and len(tool_entries()) >= 20)
     # the ladder (v1.57), pure parts
     ents = workflow_entries(_WF)
     check("EFFORT: line parsed per entry", ents[0]["effort"] == "medium" and ents[1]["effort"] == "")
@@ -500,7 +531,7 @@ def _selftest():
     lines, counts = route_block("yes", door=False)
     check("a short prompt gets no block", lines == [] and counts["toc"] == 0)
     lines, counts = route_block(
-        "ship this docs-only batch: commit, export the changelog and push, no build", door=False)
+        "ship this docs-only batch: commit, export the changelog and push, no build", door=False, wf_text=SELFTEST_WORKFLOWS)
     check("a routed prompt gets the ladder block with the WORKFLOWS line",
           lines and lines[0].startswith("ROUTE (the retrieval ladder)") and counts["wf"] >= 1)
     import tempfile

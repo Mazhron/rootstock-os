@@ -3,11 +3,17 @@ should be rootstock-os"). The kit repo releases itself.
 
 PURPOSE: release the kit from inside its own repo: pull fast-forward only,
   run the publish gates (the format lint, the README version line, the
-  README parity lint; the purpose audit's tally is printed, its colours
+  README parity lint, the verify gate and the carries gate; the purpose
+  audit's tally is printed, its colours
   never refuse, an audit that fails to run does), write SHA256SUMS from the bytes git will publish, commit and
   push whatever changed, and make the one signed tag for the kit
   version. `--check` runs the gates and stops; `--dry-run` also shows
-  what a release would commit and whether the tag would be made.
+  what a release would commit and whether the tag would be made. Two gates
+  read the newest UPGRADES.md entry: the verify gate (mode key
+  graft_verify_gate: a GRAFT needs a VERIFY line) and the carries gate (mode
+  key carries_gate: every file changed since the previous tag is named in
+  CARRIES); each key is read from .claude/rootstock_modes.json and false
+  turns that gate off.
 INTENT: the CEO 2026-11-15: "Rootstock was meant to work independently of
   Everwood." Until v1.62 the kit's files were copies made by a script in
   the origin project, so a release could only start there; asked where
@@ -30,7 +36,10 @@ THE ORDER, and why:
      release stops; nothing is discarded.
   2. the gates, all refusals: format_lint.py must PASS (every kit thing
      carries its header, the safety wiring is whole), README.md's "Kit
-     version:" line must equal UPGRADES.md's CURRENT KIT VERSION, and
+     version:" line must equal UPGRADES.md's CURRENT KIT VERSION, the
+     newest entry's GRAFT must carry a VERIFY line (graft_verify_gate),
+     every file changed since the previous vX.Y tag must be named in that
+     entry's CARRIES unless EXEMPT_FROM_CARRIES lists it (carries_gate), and
      readme_lint.py must PASS (counts, the box table, the newest graft
      entry's README: line, the claims table). purpose_audit.py prints the
      flag tally; RED and unflagged are reported, never a refusal - the
@@ -83,6 +92,7 @@ checksums and the signed tag prove).
 import argparse
 import fnmatch
 import hashlib
+import json
 import os
 import re
 import subprocess
@@ -105,6 +115,13 @@ SELF_INSTALL = ("CLAUDE.md", "tools/", "docs/", "WORKFLOWS.md", "WORKSTATION.md"
                 "NEXT_STEPS.md", "INTENT.md", "KNOWLEDGE_INDEX.md", "TOKEN_IDEAS.md", "FUTURE_FEATURES.md",
                 "CHANGELOG.md", ".env")
 SUMS_NAME = "SHA256SUMS"
+# Files the carries gate never asks the entry to name (a path or a basename).
+EXEMPT_FROM_CARRIES = (
+    "UPGRADES.md",    # the entry itself
+    "FLAGS.md",       # the audit tally the gates rewrite
+    "SHA256SUMS",     # written by the release
+    "README.md",      # its version line changes in every release
+)
 SIGN_WORDS = ("gpg", "signing", "failed to sign", "sign ")
 # -----------------------------------------------------------------------
 
@@ -248,6 +265,95 @@ def versions(root):
             find("README.md", r"Kit version:\s*\**v(\d+\.\d+)"))
 
 
+def _mode(root, key, default):
+    """One switch from THE MODES FILE (.claude/rootstock_modes.json). A missing
+    file or key, or a parse error, means the default (the new way)."""
+    try:
+        with open(os.path.join(root, ".claude", "rootstock_modes.json"), encoding="utf-8") as fh:
+            value = json.load(fh).get(key, default)
+        return default if value is None else value
+    except Exception:
+        return default
+
+
+ENTRY_FIELDS = ("WHAT", "CARRIES", "GRAFT", "VERIFY", "README")
+
+
+def newest_entry(root, kit_ver, text=None):
+    """-> {field name: text} for the '### v<kit_ver> ' entry of UPGRADES.md, or
+    None when there is no such entry. A field starts at column zero and runs to
+    the next field or the next '### '. `text` stands in for the file (selftest)."""
+    if text is None:
+        try:
+            with open(os.path.join(root, "UPGRADES.md"), encoding="utf-8") as fh:
+                text = fh.read()
+        except OSError:
+            return None
+    head = "### v%s " % kit_ver
+    fields, cur, found = {}, None, False
+    for line in text.splitlines():
+        if not found:
+            found = line.startswith(head)
+            continue
+        if line.startswith("### "):
+            break
+        m = re.match(r"(%s):" % "|".join(ENTRY_FIELDS), line)
+        if m:
+            cur = m.group(1)
+            fields[cur] = line[m.end():].strip()
+        elif cur:
+            fields[cur] += "\n" + line
+    return fields if found else None
+
+
+def previous_tag(kit_ver, tags):
+    """The highest 'vX.Y' tag numerically below kit_ver, or None."""
+    def key(t):
+        m = re.fullmatch(r"v(\d+)\.(\d+)", t.strip())
+        return (int(m.group(1)), int(m.group(2))) if m else None
+    cur = key("v" + kit_ver)
+    older = [(key(t), t.strip()) for t in tags if key(t) and key(t) < cur]
+    return max(older)[1] if older else None
+
+
+def carries_compare(carries, changed, exempt=EXEMPT_FROM_CARRIES):
+    """-> (named, exempt, unnamed), three lists of paths. A path is exempt only
+    by its exact repo-relative path (a README.md in a subfolder is not the
+    root one). A path is named when the CARRIES text (whitespace runs
+    collapsed) holds its full path or its basename AS A WHOLE NAME: not as
+    the tail of a longer file name (my_x.py does not name x.py) and not as
+    the head of one (x.py.bak, x.py-old). A folder before a basename is
+    allowed, so "tools/x.py" names "reference tools/x.py" by its file name."""
+    flat = " ".join((carries or "").split())
+
+    def whole(name):
+        return re.search(r"(?<![\w.-])" + re.escape(name) + r"(?![\w/-]|\.\w)", flat) is not None
+
+    named, ex, unnamed = [], [], []
+    for path in changed:
+        base = path.rsplit("/", 1)[-1]
+        if path in exempt:
+            ex.append(path)
+        elif whole(path) or whole(base):
+            named.append(path)
+        else:
+            unnamed.append(path)
+    return named, ex, unnamed
+
+
+def changed_since(root, tag):
+    """Paths that differ between the tag and the working tree, plus untracked
+    files git does not ignore -> sorted list, or None when git cannot say."""
+    out = set()
+    for args in (["git", "diff", "--name-only", "-z", tag],
+                 ["git", "ls-files", "--others", "--exclude-standard", "-z"]):
+        r = subprocess.run(args, cwd=root, capture_output=True)
+        if r.returncode:
+            return None
+        out.update(p.decode("utf-8") for p in r.stdout.split(b"\0") if p)
+    return sorted(out)
+
+
 def gates(root):
     """Run the publish gates -> (refusal text or None, kit version)."""
     fmt = run([sys.executable, os.path.join(HERE, "format_lint.py"), "--quiet"], root)
@@ -270,6 +376,30 @@ def gates(root):
         return ("refused: README.md says kit version %s but UPGRADES.md is v%s - bring the README level "
                 "(pillars, skills, hooks, the box table, its 'Kit version:' line) before releasing"
                 % ("v" + readme_ver if readme_ver else "nothing", kit_ver)), kit_ver
+    verify_on = _mode(root, "graft_verify_gate", True)
+    carries_on = _mode(root, "carries_gate", True)
+    entry = newest_entry(root, kit_ver) if (verify_on or carries_on) else None
+    if verify_on:
+        if entry is None:
+            return "refused: UPGRADES.md has no entry for v%s" % kit_ver, kit_ver
+        if "GRAFT" in entry and "VERIFY" not in entry:
+            return ("refused: the v%s entry has a GRAFT and no VERIFY line - add one line saying how an install "
+                    "proves the graft took (a command and what it prints), then release" % kit_ver), kit_ver
+    if carries_on:
+        tags = run(["git", "tag", "--list", "v*"], root).stdout.split()
+        prev = previous_tag(kit_ver, tags)
+        if not prev:
+            print("CARRIES CHECK: no earlier tag, skipped")
+        else:
+            changed = changed_since(root, prev)
+            if changed is None:
+                return "refused: git could not list the files changed since %s (the carries gate)" % prev, kit_ver
+            named, ex, unnamed = carries_compare((entry or {}).get("CARRIES", ""), changed)
+            print("CARRIES CHECK: %d changed since %s | named %d | exempt %d | unnamed %d"
+                  % (len(changed), prev, len(named), len(ex), len(unnamed)))
+            if unnamed:
+                return ("refused: %d file(s) changed since %s that CARRIES does not name: %s - name each in "
+                        "the entry's CARRIES, then release" % (len(unnamed), prev, "; ".join(unnamed))), kit_ver
     lint = run([sys.executable, os.path.join(HERE, "readme_lint.py")], root)
     print(lint.stdout.strip())
     if lint.returncode:
@@ -432,6 +562,68 @@ def selftest():
             fails.append("an unsigned annotated tag was called fit to push")
     else:
         print("note: git not available here, the staged-checksum checks were skipped")
+    # the verify and carries gates: pure pieces, no git
+    entry_text = ("### v9.1 - 2026-01-01 - t\nWHAT: one\nCARRIES: a.md; reference tools/x.py\n(wrapped) and\n"
+                  "0 - READ ME\nFIRST.md.\nGRAFT: copy it\nREADME: the box\n### v9.0 - old\nWHAT: older\n")
+    ent = newest_entry(d, "9.1", entry_text)
+    if not ent or set(ent) != {"WHAT", "CARRIES", "GRAFT", "README"} or "FIRST.md" not in ent["CARRIES"]:
+        fails.append("entry parser fields wrong: %r" % (ent,))
+    elif ent["WHAT"] != "one" or "older" in "".join(ent.values()):
+        fails.append("entry parser ran past its entry")
+    if newest_entry(d, "8.8", entry_text) is not None:
+        fails.append("entry parser found an entry that is not there")
+
+    def verify_refusal(upg, modes):
+        # gates() on a scratch kit with the lint scripts stubbed out
+        k = tempfile.mkdtemp(prefix="release_kit_selftest_gate_")
+        os.makedirs(os.path.join(k, ".claude"))
+        with open(os.path.join(k, "UPGRADES.md"), "w", encoding="utf-8") as fh:
+            fh.write(upg)
+        with open(os.path.join(k, "README.md"), "w", encoding="utf-8") as fh:
+            fh.write("Kit version: **v9.1**\n")
+        with open(os.path.join(k, ".claude", "rootstock_modes.json"), "w", encoding="utf-8") as fh:
+            json.dump(modes, fh)
+        saved = globals()["run"]
+
+        class R:
+            returncode, stdout, stderr = 0, "PURPOSE AUDIT ok\n", ""
+        globals()["run"] = lambda *a, **k2: R()
+        try:
+            return gates(k)[0]
+        finally:
+            globals()["run"] = saved
+    base = "CURRENT KIT VERSION: **v9.1**\n### v9.1 - d - t\nWHAT: w\nCARRIES: c\n"
+    off_carries = {"carries_gate": False}
+    r = verify_refusal(base + "GRAFT: g\n", off_carries)
+    if not r or "no VERIFY line" not in r:
+        fails.append("GRAFT without VERIFY not refused: %r" % (r,))
+    if verify_refusal(base + "GRAFT: g\nVERIFY: run x\n", off_carries) is not None:
+        fails.append("GRAFT with VERIFY refused")
+    if verify_refusal(base + "GRAFT: g\n", dict(off_carries, graft_verify_gate=False)) is not None:
+        fails.append("verify key false still refused")
+    if "no entry for v9.1" not in (verify_refusal("CURRENT KIT VERSION: **v9.1**\n", off_carries) or ""):
+        fails.append("a missing entry not refused")
+    cr = ("SECURITY_KNOWLEDGE.md (new); reference\ntools/check_wiki_links.py (widen); 0 - READ ME\n"
+          " FIRST.md (STEP 5); deep.py")
+    nm, ex, un = carries_compare(cr, ["SECURITY_KNOWLEDGE.md", "reference tools/check_wiki_links.py",
+                                      "0 - READ ME FIRST.md", "sub/deep.py", "UPGRADES.md", "FLAGS.md"])
+    if un or len(nm) != 4 or len(ex) != 2:
+        fails.append("carries comparison wrong: named %r exempt %r unnamed %r" % (nm, ex, un))
+    # exempt by exact path only: a FLAGS.md in a subfolder is an ordinary file
+    if carries_compare("a.md", ["docs/FLAGS.md"])[2] != ["docs/FLAGS.md"]:
+        fails.append("a subfolder file with an exempt basename escaped the carries gate")
+    # a name counts whole, never inside a longer file name
+    if carries_compare("my_x.py; x.py.bak; x.py-old; prefix-x.py", ["tools/x.py"])[2] != ["tools/x.py"]:
+        fails.append("a longer file name was read as naming x.py")
+    if carries_compare("see tools/x.py.", ["reference tools/x.py"])[0] != ["reference tools/x.py"]:
+        fails.append("a basename after a folder, before a full stop, was not read as naming the file")
+    un = carries_compare("a.md", ["a.md", "b/c.md"])[2]
+    if un != ["b/c.md"]:
+        fails.append("an unnamed changed file not reported: %r" % (un,))
+    if previous_tag("1.10", ["v1.9", "v1.10", "v1.11", "v0.99", "junk"]) != "v1.9":
+        fails.append("tag ordering put v1.9 above v1.10 (or missed it)")
+    if previous_tag("1.1", ["v1.1", "v1.2"]) is not None:
+        fails.append("a previous tag found where none is lower")
     print("selftest in %s" % d)
     print("FAIL: " + "; ".join(fails) if fails else "PASS")
     sys.exit(1 if fails else 0)

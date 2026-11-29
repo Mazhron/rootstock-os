@@ -7,6 +7,12 @@
   "trip_diet_warn": true,
   "trip_diet_refuse": false,
   "digest_cap_split": true,
+  "idle_warn": true,
+  "heat_scope": "project",
+  "roadmap_age": true,
+  "graft_verify_gate": true,
+  "carries_gate": true,
+  "origin_links": "exempt",
   "_old_ways": {
     "route": "classic - the v1.33 two-line ROUTE (WORKFLOWS entries + tools only, no index door, no files, no effort)",
     "resume_digest": "full - the whole standup digest re-injected on every resume, as on startup and /clear",
@@ -14,6 +20,12 @@
     "effort_line": "false - no EFFORT line; the manager picks the effort unprompted",
     "trip_diet_warn": "false - the diet guard says nothing about same-shaped calls in a row",
     "trip_diet_refuse": "false IS the old way and the default (the note only, as since 2026-11-03); true (kit v1.62) refuses the third same-shaped call once and the same call repeated passes",
-    "digest_cap_split": "false - the whole digest is injected and the harness cuts it to a 2KB preview past 10,000 characters"
+    "digest_cap_split": "false - the whole digest is injected and the harness cuts it to a 2KB preview past 10,000 characters",
+    "idle_warn": "false - the prompt hook says nothing about idle time; a prompt after a long gap pays the cache re-write unannounced (before 2026-11-27, NS-8 Q2)",
+    "heat_scope": "origin - wiki heat reads every transcript folder whose name holds the origin's name, so another install counts the origin's reads or none (before 2026-11-27, NS-8 Q6)",
+    "roadmap_age": "false - the standup prints each open roadmap line with no age and no STALE word (before 2026-11-27, NS-8 Q8)",
+    "graft_verify_gate": "false - release_kit.py lets a GRAFT entry go out with no VERIFY line (before 2026-11-27, NS-8 Q9)",
+    "carries_gate": "false - release_kit.py does not compare CARRIES with the changed files; a haiku employee or the manager's eye did (before 2026-11-27, NS-8 Q10)",
+    "origin_links": "dead - inside the kit repo, a link in the origin's generated book to a file only the origin holds counts as DEAD (before 2026-11-27, NS-8 Q11)"
   }
 }

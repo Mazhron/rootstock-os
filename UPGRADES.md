@@ -8,7 +8,7 @@ INTENT: an installed Rootstock is an adaptation, not a copy, so the kit must
   never update a project by overwriting its files; this log is the one place
   updates travel as grafts instead.
 
-CURRENT KIT VERSION: **v1.66** (this file is the single source of truth for
+CURRENT KIT VERSION: **v1.67** (this file is the single source of truth for
 the kit's version; entries below are append-only, oldest first).
 
 Search keys: updates, upgrade, graft, version, pull changes, kit update.
@@ -2998,3 +2998,99 @@ README: README.md (the version line, the box row for
 SECURITY_KNOWLEDGE.md, the ninth audit's wording); README_FULL.md (the
 question on what a project carries over about security, the ninth
 audit's wording).
+
+### v1.67 - 2026-11-27 - The first systems audit's answers on trial: six switches, two release gates, an idle line, and selftests that pass in any install
+WHAT: THE AUDIT'S ANSWERS, EACH BEHIND A SWITCH. The first systems audit
+of the kit's own clone (2026-11-25) put twelve questions to the CEO with
+the manager's recommended answer first. The CEO, 2026-11-27: "Lets try
+your answers for NS-8, please keep track of the old way so that if your
+new way messes something up, we have a quick reference to revert back
+to." THE MODES FILE (v1.57) is that reference, so every behaviour below
+sits behind one key in rootstock_modes.json, its old code path stays in
+place, and `_old_ways` says in a sentence what each old value does. Six
+keys are new:
+(1) idle_warn (true | false): THE IDLE LINE. hooks/prompt_gauge.py prints
+one IDLE line when a prompt arrives 55 minutes or more after the last
+reply in that session. The prompt cache lasts about an hour, so such a
+prompt re-writes the context where it would have re-read it; the line
+tells the manager to say so and to offer a fresh session when the arc
+before the gap was closed. The gap is measured from the last ASSISTANT
+record of the transcript's tail (the harness writes the prompt being
+submitted at the same moment the hook runs, so a user record would read
+as no gap). Each line printed is ledgered in
+docs/history/idle_warn_runs.txt, to be read beside cache_miss_runs.txt:
+the line is worth keeping only if the misses fall.
+(2) heat_scope ("project" | "origin"): wiki_heat.py read every
+transcript folder whose name held the origin project's name, so any
+other install counted the origin's reads or none. It now reads this
+project's own folder, by the slug rule usage_report.py already uses. The
+parse cache records its scope and a cache from the other scope is never
+served. The script gains its first `--selftest`.
+(3) roadmap_age (true | false): standup.py ends each OPEN ROADMAP line
+with the days since the item was last touched (the newest date in its
+index line or its proposed and changes lines) and the word STALE at 14
+days or more.
+(4) graft_verify_gate (true | false): release_kit.py refuses an entry
+that has a GRAFT and no VERIFY line. A graft with no stated proof is a
+graft nobody can check; VERIFY is one line, a command and what it prints
+once the graft took. Entries before this one carry none and are not
+re-read.
+(5) carries_gate (true | false): release_kit.py compares CARRIES with
+the files changed since the previous version tag (tracked changes plus
+untracked files git does not ignore) and refuses when one is not named,
+by full path or by file name. UPGRADES.md, FLAGS.md, SHA256SUMS and
+README.md at the repo root are exempt, each for a reason written beside
+it. A name counts only when it stands whole in CARRIES, never as part of
+a longer file name. A run that reaches the gate prints one CARRIES CHECK
+line (with no earlier tag it prints "skipped"; a refusal by an earlier
+gate, or the key set false, prints none). This was a haiku employee's
+job or the manager's eye.
+(6) origin_links ("exempt" | "dead"): THE ORIGIN'S BOOK. Inside the kit
+repo LESSONS.md is a copy generated in the origin project, and its links
+to files only the origin holds are right where they were written.
+check_wiki_links.py reports such a link as ORIGIN there and does not
+count it dead (the CEO, on the choice between rewording the origin's
+header and teaching the checker: "Checker is good."). In every other
+project the book is the project's own and each link is checked as
+before.
+ALSO: THE SELFTESTS THAT PASS ANYWHERE. Five selftest cases (three in
+route_index.py, two in prompt_gauge.py) asserted against the origin's
+WORKFLOWS.md, twenty entries with a docs-only ship entry, and so failed
+in every other install. They now run on a three-entry fixture inside the
+selftest; `match`, `match_lines` and `route_block` take one optional
+`wf_text` parameter for it and behave as before without it.
+GODOT_FIELD_NOTES.md no longer names, in two See-also lines, a topic
+file only the origin holds. CONTRIBUTING.md names the VERIFY field.
+CARRIES: hooks/_hooklib.py (six MODES_DEFAULT keys);
+hooks/rootstock_modes.json (the six keys and their `_old_ways`);
+hooks/prompt_gauge.py (idle_minutes, idle_line, the ledger line, the
+fixture cases, PURPOSE); reference tools/wiki_heat.py (transcript_dirs,
+the scope in the cache, selftest); reference tools/standup.py
+(roadmap_ages, the suffix, the heading, selftest); reference
+tools/release_kit.py (newest_entry, previous_tag, carries_compare,
+changed_since, the two gates in gates(), selftest, PURPOSE); reference
+tools/check_wiki_links.py (ORIGIN_BOOKS, origin_exempt, the report and
+ledger tail, selftest, PURPOSE); reference tools/route_index.py (the
+fixture, wf_text, selftest); GODOT_FIELD_NOTES.md (two See-also lines);
+CONTRIBUTING.md (the entry's fields).
+GRAFT: add the six keys to the project's .claude/rootstock_modes.json
+with their `_old_ways` sentences, and the six MODES_DEFAULT lines to
+tools/hooks/_hooklib.py (an adapted file: add the lines, never copy the
+kit's file over it). The five scripts and the prompt hook are whole-file
+grafts where the project took them unadapted: replace, re-apply the
+CONFIG block, re-run the selftest. tools/standup.py is adapted in most
+installs: graft roadmap_ages, roadmap_suffix, _mode, the constant and
+the two lines of the OPEN ROADMAP print by hand. A project that does not
+release the kit skips release_kit.py. A project whose wiki heat was
+patched by hand to its own folder name drops the patch. Any key can be
+set to its old value on the day it is grafted; say which in the
+project's changelog.
+VERIFY: `python tools/hooks/prompt_gauge.py --selftest`, `python
+tools/route_index.py --selftest`, `python tools/wiki_heat.py --selftest`,
+`python tools/standup.py --selftest` and `python
+tools/check_wiki_links.py --selftest` each end "0 failed" or "PASS";
+`python tools/standup.py` prints "N d" at the end of each OPEN ROADMAP
+line; in the kit repo `python "reference tools/release_kit.py" --check`
+prints a CARRIES CHECK line ending "unnamed 0".
+README: README.md (the version line); none else, the six switches are
+named here and in the modes file.

@@ -70,6 +70,11 @@ PURPOSE: UserPromptSubmit hook that prints the checkpoint counter line when
   tools/lesson_log.py), the index door's once-per-session mark in
   .claude/route_state.json (through tools/route_index.py) and an ADVISED
   reading in the usage window's own ledger (tools/usage_window.py).
+  Since kit v1.67 an IDLE line follows the gauge line when the newest
+  ASSISTANT record in the transcript's tail (the last reply) is 55 minutes
+  old or more; a tail with no assistant record gives no line (the prompt
+  cache lasts about an hour; modes key idle_warn, default true). Each line
+  printed is ledgered in docs/history/idle_warn_runs.txt.
 INTENT: relays the checkpoint and context thresholds and the kit-sync check
   for the price of one gauge line on a normal turn, so the manager
   checkpoints or refreshes the kit only when the harness itself has
@@ -84,11 +89,107 @@ tools/hooks/stop_tick.py (the tick that feeds the counter); tools/lesson_log.py
 (match_lines); tools/route_index.py (the route line); tools/usage_window.py
 (the five-hour/seven-day window line); LESSONS.md; WORKFLOWS.md.
 """
+import datetime
+import json
 import os
 import sys
 
-from _hooklib import mode, read_input  # noqa: F401  (sets sys.path)
+from _hooklib import ROOT, mode, read_input  # noqa: F401  (sets sys.path)
 import checkpoint as cp
+
+IDLE_WARN_MIN = 55          # minutes since the newest record that earn the IDLE line
+TAIL_BYTES = 64 * 1024      # how much of the transcript's end is read
+IDLE_LEDGER = os.path.join(ROOT, "docs", "history", "idle_warn_runs.txt")
+IDLE_HEADER = ("# idle_warn_runs: one line each time the prompt hook printed IDLE "
+               "(tools/hooks/prompt_gauge.py); read beside cache_miss_runs.txt\n")
+
+
+def idle_minutes(tail_text, now):
+    """Whole minutes between `now` (an aware UTC datetime) and the newest
+    `timestamp` of an assistant record in `tail_text` (JSON lines), or None:
+    no such record, a parse error, a negative gap. Assistant records only:
+    the harness writes the prompt being submitted into the transcript at the
+    same moment this hook runs, so a user record would read as no gap at all."""
+    try:
+        newest = None
+        for raw in (tail_text or "").splitlines():
+            try:
+                rec = json.loads(raw)
+            except ValueError:
+                continue
+            if not isinstance(rec, dict) or rec.get("type") != "assistant":
+                continue
+            ts = rec.get("timestamp")
+            if not isinstance(ts, str):
+                continue
+            try:
+                t = datetime.datetime.fromisoformat(ts.replace("Z", "+00:00"))
+            except ValueError:
+                continue
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=datetime.timezone.utc)
+            if newest is None or t > newest:
+                newest = t
+        if newest is None:
+            return None
+        secs = (now - newest).total_seconds()
+        return None if secs < 0 else int(secs // 60)
+    except Exception:  # noqa: BLE001 - never raises
+        return None
+
+
+def idle_line(tail_text, now, load_=None, enabled=True):
+    """(line, minutes) when the gap is IDLE_WARN_MIN or more, else (None, None)."""
+    try:
+        if not enabled:
+            return None, None
+        m = idle_minutes(tail_text, now)
+        if m is None or m < IDLE_WARN_MIN:
+            return None, None
+        ctx = " (~%dk)" % (load_ // 1000) if load_ else ""
+        return ("IDLE: %d min since the last reply; the prompt cache lasts about an hour, "
+                "so this prompt re-writes the context%s where it would have re-read it. "
+                "MANAGER: say this in one line and, if the arc before the gap was closed, "
+                "offer a fresh session (/clear) for the next task (relay to the CEO)"
+                % (m, ctx)), m
+    except Exception:  # noqa: BLE001
+        return None, None
+
+
+def idle_ledger_line(now, ws, minutes, load_, session_id):
+    """The five-field ledger line (no newline)."""
+    ctx = "ctx ~%dk" % (load_ // 1000) if load_ else "ctx ?"
+    return "%s | %s | idle %d min | %s | %s" % (
+        now.strftime("%Y-%m-%d %H:%M"), ws, minutes, ctx, str(session_id or "?")[:8])
+
+
+def append_idle_ledger(line, ledger=IDLE_LEDGER):
+    """Append one line, header first on a new file; a failure is swallowed."""
+    try:
+        os.makedirs(os.path.dirname(ledger), exist_ok=True)
+        new = not os.path.isfile(ledger)
+        with open(ledger, "a", encoding="utf-8") as fh:
+            if new:
+                fh.write(IDLE_HEADER)
+            fh.write(line + "\n")
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def read_tail(path, nbytes=TAIL_BYTES):
+    """The last `nbytes` of a file as text, first partial line dropped; "" on any failure."""
+    try:
+        with open(path, "rb") as fh:
+            size = fh.seek(0, os.SEEK_END)
+            start = max(0, size - nbytes)
+            fh.seek(start)
+            raw = fh.read()
+        text = raw.decode("utf-8", errors="replace")
+        if start > 0:
+            text = text.split("\n", 1)[1] if "\n" in text else ""
+        return text
+    except Exception:  # noqa: BLE001
+        return ""
 
 
 def effort_now(data, env=None):
@@ -157,6 +258,18 @@ def main():
     if lines:
         print("[HOOK prompt_gauge] " + " | ".join(lines)
               + " (relay to the CEO verbatim)")
+    # THE IDLE LINE (kit v1.67): a prompt after about an hour of silence pays
+    # the cache re-write; say so once, and ledger it. Never raises.
+    try:
+        if mode("idle_warn", True) and data.get("transcript_path"):
+            _now = datetime.datetime.now(datetime.timezone.utc)
+            _il, _im = idle_line(read_tail(data["transcript_path"]), _now, load_, True)
+            if _il:
+                print("[HOOK prompt_gauge] " + _il)
+                append_idle_ledger(idle_ledger_line(
+                    datetime.datetime.now(), ws, _im, load_, data.get("session_id")))
+    except Exception:  # noqa: BLE001 - a hook never crashes the turn
+        pass
     # THE KIT LINE (the CEO 2026-09-13: whenever Rootstock is discussed, the
     # kit folder and the public repo are updated in the same batch): one
     # line while an original is newer than its kit copy or the kit is ahead
@@ -263,7 +376,8 @@ def _selftest():
     try:
         import route_index as _ri
         ok = any("WORKFLOWS.md line" in x for x in _ri.match_lines(
-            "ship this docs-only batch: commit, export the changelog and push, no build"))
+            "ship this docs-only batch: commit, export the changelog and push, no build",
+            _ri.SELFTEST_WORKFLOWS))
         print(("PASS  " if ok else "FAIL  ") + "a prompt hitting a WORKFLOWS entry gets the route line")
         fails += not ok
         ok = _ri.match_lines("the pine tree looks too dark against the winter snow tiles") == []
@@ -284,13 +398,56 @@ def _selftest():
     try:
         import route_index as _ri
         _blk, _c = _ri.route_block(
-            "ship this docs-only batch: commit, export the changelog and push, no build", door=False)
+            "ship this docs-only batch: commit, export the changelog and push, no build", door=False, wf_text=_ri.SELFTEST_WORKFLOWS)
         ok = bool(_blk) and _c["wf"] >= 1
         print(("PASS  " if ok else "FAIL  ") + "the ladder face names the same WORKFLOWS entry the classic face does")
         fails += not ok
     except (ImportError, AttributeError):
         print("FAIL  route_index.py lacks route_block (v1.57)")
         fails += 1
+    # v1.67: the IDLE line, pure
+    import tempfile
+    now = datetime.datetime(2026, 11, 27, 12, 0, tzinfo=datetime.timezone.utc)
+
+    def _tail(minutes_ago, typ="assistant"):
+        t = now - datetime.timedelta(minutes=minutes_ago)
+        return ('{"type": "summary"}\n{"type": "%s", "timestamp": "%s"}\n'
+                % (typ, t.strftime("%Y-%m-%dT%H:%M:%S.000Z")))
+    ok = idle_line(_tail(54), now, 100000)[0] is None and idle_minutes(_tail(54), now) == 54
+    print(("PASS  " if ok else "FAIL  ") + "54 idle minutes gives no IDLE line")
+    fails += not ok
+    got, mins = idle_line(_tail(55), now, 100000)
+    ok = bool(got) and mins == 55 and got.startswith("IDLE: 55 min") and "(~100k)" in got
+    print(("PASS  " if ok else "FAIL  ") + "55 idle minutes gives the IDLE line with the context figure")
+    fails += not ok
+    # the prompt being submitted is already in the transcript when the hook
+    # runs: a fresh user record after an old reply must not hide the gap
+    both = _tail(70) + _tail(0, "user")
+    ok = idle_minutes(both, now) == 70 and idle_minutes(_tail(0, "user"), now) is None
+    print(("PASS  " if ok else "FAIL  ") + "the gap is measured from the last reply, never from a user record")
+    fails += not ok
+    ok = (idle_minutes('{"type": "assistant"}\n{"type": "system", "timestamp": "2026-11-27T10:00:00Z"}\n', now) is None
+          and idle_minutes("", now) is None)
+    print(("PASS  " if ok else "FAIL  ") + "no usable timestamp gives None")
+    fails += not ok
+    ok = (idle_minutes('{"type": "assistant", "timestamp": "not a time"}\n{broken', now) is None
+          and idle_minutes(None, now) is None
+          and idle_minutes(_tail(-5), now) is None)
+    print(("PASS  " if ok else "FAIL  ") + "a malformed tail or a negative gap gives None")
+    fails += not ok
+    ok = idle_line(_tail(300), now, 100000, enabled=False) == (None, None)
+    print(("PASS  " if ok else "FAIL  ") + "idle_warn False gives no line")
+    fails += not ok
+    tmpd = tempfile.mkdtemp(prefix="idle_warn_")
+    led = os.path.join(tmpd, "docs", "history", "idle_warn_runs.txt")
+    append_idle_ledger(idle_ledger_line(datetime.datetime(2026, 11, 27, 12, 0), "WS1", 61, 100000,
+                                        "abcdef123456"), ledger=led)
+    rows = open(led, encoding="utf-8").read().splitlines()
+    ok = (len(rows) == 2 and rows[0].startswith("# idle_warn_runs:")
+          and len(rows[1].split(" | ")) == 5 and rows[1].endswith("| abcdef12")
+          and "idle 61 min" in rows[1] and "ctx ~100k" in rows[1])
+    print(("PASS  " if ok else "FAIL  ") + "the ledger line has five fields, header first (throwaway folder)")
+    fails += not ok
     print("prompt_gauge selftest: %d failed" % fails)
     return 1 if fails else 0
 
