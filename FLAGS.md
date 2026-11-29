@@ -33,7 +33,7 @@ tools/format_lint.py (the header the SAYS line comes from); skills/flag
 ## The tally (generated - never hand-edit this block)
 
 <!-- tally:start -->
-Updated 2026-11-29 02:25 | items 117 | GREEN 104 | YELLOW 13 | RED 0 | unflagged 0 | stale 0
+Updated 2026-11-29 11:14 | items 117 | GREEN 104 | YELLOW 13 | RED 0 | unflagged 0 | stale 0
 
 | item | flag | state | by | when |
 |---|---|---|---|---|
@@ -49,16 +49,16 @@ Updated 2026-11-29 02:25 | items 117 | GREEN 104 | YELLOW 13 | RED 0 | unflagged
 | CLICKER_DESIGN_NOTES.md | GREEN | ok | sonnet-fmt4 | 2026-09-13 11:50 |
 | CONTRIBUTING.md | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
 | GODOT_FIELD_NOTES.md | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
-| HOOKS_METHOD.md | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
+| HOOKS_METHOD.md | GREEN | ok | sonnet-flag-1129c | 2026-11-29 11:14 |
 | INTENT_METHOD.md | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:47 |
-| LESSONS.md | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
+| LESSONS.md | GREEN | ok | sonnet-flag-1129c | 2026-11-29 11:14 |
 | REPORTING_METHOD.md | GREEN | ok | fable | 2026-10-06 11:21 |
 | SECURITY.md | GREEN | ok | fable (author, v1.63) | 2026-11-15 15:07 |
 | SECURITY_KNOWLEDGE.md | GREEN | ok | sonnet-flag-1126b | 2026-11-26 22:16 |
 | SECURITY_METHOD.md | GREEN | ok | sonnet-flag-1126 | 2026-11-26 11:32 |
 | SKILLS.md | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:22 |
 | SUBAGENT_METHOD.md | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
-| UPGRADES.md | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
+| UPGRADES.md | GREEN | ok | sonnet-flag-1129c | 2026-11-29 11:14 |
 | WIKI_METHOD.md | GREEN | ok | sonnet-flag-1126 | 2026-11-26 11:32 |
 | WORKED_EXAMPLE.md | GREEN | ok | fable | 2026-10-15 22:06 |
 | WORKFLOW_METHOD.md | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:22 |
@@ -87,20 +87,20 @@ Updated 2026-11-29 02:25 | items 117 | GREEN 104 | YELLOW 13 | RED 0 | unflagged
 | hooks/rootstock_modes.json | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:22 |
 | hooks/session_end.py | YELLOW | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
 | hooks/session_start.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
-| hooks/settings.json | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:22 |
-| hooks/settings.lean.json | GREEN | ok | fable | 2026-11-06 14:47 |
-| hooks/settings.standard.json | GREEN | ok | sonnet-flag-1116b | 2026-11-16 01:14 |
+| hooks/settings.json | GREEN | ok | sonnet-flag-1129c | 2026-11-29 11:12 |
+| hooks/settings.lean.json | GREEN | ok | sonnet-flag-1129c | 2026-11-29 11:12 |
+| hooks/settings.standard.json | GREEN | ok | sonnet-flag-1129c | 2026-11-29 11:12 |
 | hooks/stop_tick.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
 | hooks/verify_advisor.py | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:48 |
-| knowledge/MANIFEST.md | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
+| knowledge/MANIFEST.md | GREEN | ok | sonnet-flag-1129c | 2026-11-29 11:14 |
 | knowledge/lessons/2d.md | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
 | knowledge/lessons/godot.md | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
-| knowledge/lessons/harness.md | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
+| knowledge/lessons/harness.md | GREEN | ok | sonnet-flag-1129c | 2026-11-29 11:14 |
 | reference tools/_ledger.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/backup_push.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/big_reads.py | GREEN | ok | sonnet-fmt2 | 2026-09-13 11:50 |
 | reference tools/check_claude_md.py | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:48 |
-| reference tools/check_wiki_links.py | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
+| reference tools/check_wiki_links.py | GREEN | ok | sonnet-flag-1129c | 2026-11-29 11:08 |
 | reference tools/checkpoint.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/cold_shelf.py | GREEN | ok | sonnet-cd1 | 2026-09-14 15:40 |
 | reference tools/compact_gate.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
@@ -2678,3 +2678,63 @@ FLAG: YELLOW reason gone: it now says a typed /compact passes even when the gate
 SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
 DOES: Adds the v1.68 entry: lesson book home mode and overnight mode with WHAT, CARRIES, GRAFT, VERIFY.
 FLAG: YELLOW reason gone: THE GATE paragraph now matches the code on typed, unknown size and error paths; numbers and quoted endings still hold.
+
+### 2026-11-29 11:08 | reference tools/check_wiki_links.py | GREEN | sonnet-flag-1129c | WS1 | 739e235c
+SAYS: Warn-only link checker for the knowledge wiki: scan repo-root, docs/systems, docs/cold and docs/index markdown for the four cross-reference forms, resolve each against the repo, and report dead links plus See-also hygiene. Inside the kit repo a link the origin's generated book makes to an origin file is reported ORIGIN, not dead (mode key origin_links), and the basename search also walks the kit's own folders.
+DOES: Scans the wiki markdown for four link forms, resolves each by root, referencing folder, then basename, and writes only its own two ledgers. The change adds a KIT_ROOTS list walked after SEARCH_ROOTS only when is_kit_repo() is true, plus five selftest cases, a header paragraph and a PURPOSE clause.
+FLAG: Matches PURPOSE and INTENT. Old and new basename maps were compared on the kit repo: no earlier first answer changed, 18 new keys only; with is_kit_repo forced False the map equals the old one. Selftest passes 15 cases (old 10). No deletion, no write beyond the two ledgers, no new loop beyond bounded os.walk.
+
+### 2026-11-29 11:08 | UPGRADES.md | GREEN | sonnet-flag-1129c | WS1 | 2059b922
+SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
+DOES: Append-only graft log; the new v1.69 entry records the kit-folder basename fix with WHAT, CARRIES, GRAFT, VERIFY and README lines. Header still states PURPOSE and INTENT and the current version reads v1.69.
+FLAG: Premises checked against both code versions: the quoted v1.68 ledger line (dead 3) and the v1.69 line (dead 0, by-basename 28) are in docs/history/wiki_link_runs.txt, the three named files exist, eight folders and five selftest cases are exact, VERIFY line matches the selftest output word for word, no em or en dashes in the changed lines. Only nit: the quoted ledger lines omit the trailing origin-only 2 field, harmless.
+
+### 2026-11-29 11:12 | hooks/settings.json | GREEN | sonnet-flag-1129c | WS1 | e7af41ae
+SAYS: (no PURPOSE line)
+DOES: Wiring template: a deny list, hook wiring and now a top level idleCompaction false key. It is valid JSON and differs from HEAD by that one added line only.
+FLAG: Matches its purpose. python -m json.tool passes, the diff is one added line, and the key is the one the local record of the harness docs names (idleCompaction false turns idle compaction off). Does not touch the compaction near the limit. Not measured, and the entry says so.
+
+### 2026-11-29 11:12 | hooks/settings.standard.json | GREEN | sonnet-flag-1129c | WS1 | b0a9dca1
+SAYS: (no PURPOSE line)
+DOES: Wiring template: a deny list, hook wiring and now a top level idleCompaction false key. It is valid JSON and differs from HEAD by that one added line only.
+FLAG: Matches its purpose. python -m json.tool passes, the diff is one added line, and the key is the one the local record of the harness docs names (idleCompaction false turns idle compaction off). Does not touch the compaction near the limit. Not measured, and the entry says so.
+
+### 2026-11-29 11:12 | hooks/settings.lean.json | GREEN | sonnet-flag-1129c | WS1 | da2a6dea
+SAYS: (no PURPOSE line)
+DOES: Wiring template: a deny list, hook wiring and now a top level idleCompaction false key. It is valid JSON and differs from HEAD by that one added line only.
+FLAG: Matches its purpose. python -m json.tool passes, the diff is one added line, and the key is the one the local record of the harness docs names (idleCompaction false turns idle compaction off). Does not touch the compaction near the limit. Not measured, and the entry says so.
+
+### 2026-11-29 11:12 | HOOKS_METHOD.md | GREEN | sonnet-flag-1129c | WS1 | b516d00e
+SAYS: Documents the harness hooks, session start, prompt, stop, compaction, and tool-call guards, that enforce CLAUDE.md's laws mechanically instead of relying on the manager's memory, plus the hook contract and the kit's hook roster.
+DOES: Documents the hook contract, roster and settings wiring. The diff adds one bullet under the contract section saying the templates now carry idleCompaction false, why, what is untouched and how to undo it.
+FLAG: The bullet is backed by the templates, the entry and the local record of the docs (idle compaction on by default, counts as auto for PreCompact). The claim that the compaction near the limit cannot be refused without failing the request rests on the v1.68 gate design (compact_gate.py line 221, hooks/pre_compact.py line 109), not on the docs record, which is fine. Small nit: the key sits on line 2 of the JSON, after the opening brace, so first key is more exact than first line. PURPOSE still fits.
+
+### 2026-11-29 11:12 | UPGRADES.md | GREEN | sonnet-flag-1129c | WS1 | 4ee6f784
+SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
+DOES: Append-only graft log; the v1.69 entry now has part (1), idle compaction off in the three templates, and part (2), the link checker fix, with merged CARRIES, GRAFT and VERIFY lines and an honest NOT PROVED note.
+FLAG: CARRIES names all five kit files changed plus this entry (gate: 8 changed, named 5, exempt 3, unnamed 0). Claims match the local record: idleCompaction false, MIN_TOKENS default 200000, counts as auto. Two ledger lines, 255k on 2026-11-25 and 302k on 2026-11-27, both auto, are in compact_runs.txt. That they are idle compactions is an inference the entry words as fits, with the proof left as not proved. Idle meaning is inferred from the setting name, not stated in the record. Overnight mode unchanged: compact_gate.py never reads or writes idleCompaction, only autoCompactWindow, selftest 0 failed. No dashes or machine paths in added lines.
+
+### 2026-11-29 11:14 | HOOKS_METHOD.md | GREEN | sonnet-flag-1129c | WS1 | 6c87bf36
+SAYS: Documents the harness hooks, session start, prompt, stop, compaction, and tool-call guards, that enforce CLAUDE.md's laws mechanically instead of relying on the manager's memory, plus the hook contract and the kit's hook roster.
+DOES: Documents the hook contract, roster and settings wiring. The one new bullet now says the template's first key is idleCompaction false, with why, what is untouched and how to undo it.
+FLAG: Only the one word changed since round two (first line became first key), which is now exact. The bullet matches the templates, the v1.69 entry and the docs record. PURPOSE still fits.
+
+### 2026-11-29 11:14 | UPGRADES.md | GREEN | sonnet-flag-1129c | WS1 | 2fac2492
+SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
+DOES: Append-only graft log; the v1.69 entry covers idle compaction off in the three templates and the link checker fix, and its CARRIES line now also names the lesson file, LESSONS.md and the manifest.
+FLAG: CARRIES CHECK: 11 changed since v1.68, named 8, exempt 3, unnamed 0. The first key wording is applied in WHAT, CARRIES and the bullet. No dashes or machine paths in the added lines; the only pattern hit was a quoted owner sentence, not a path.
+
+### 2026-11-29 11:14 | knowledge/lessons/harness.md | GREEN | sonnet-flag-1129c | WS1 | 10a2dfd3
+SAYS: The harness slice of the one-right-way book, 71 entries whose Tags name balance, budget, checkpoint, communication and 46 more: each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO INSTEAD, in the words of the session that learned it, so a project in this domain reads only what applies to it.
+DOES: The harness slice of the one-right-way book. Two hand-written additions: a dated TRIED bullet under the append-only tracker entry, and a new last entry on the preservation guard refusing an edit that deleted nothing.
+FLAG: Entry shape holds: heading, Tags, Keys, THE ONE RIGHT WAY, TRIED, FAILED BECAUSE, DO INSTEAD, NUANCE and a See also whose hooks/preserve_guard.py exists. Truthful about the guard: preserve_guard.py scans the new_string of an Edit (anchor lines included), and exempts a deny rule string only for files named exactly settings.json or settings.local.json, so the two other templates were refused. The narrow anchor writes nothing forbidden and an edit that adds such a line is still refused, so the lesson teaches no way past. The text names the verb in words only. Header counts 71 entries, up by exactly one. Small gap: the lesson does not mention the settings.json basename exemption, and Tier 2d exists only as a change log mention in HOOKS_METHOD.md, not a section.
+
+### 2026-11-29 11:14 | LESSONS.md | GREEN | sonnet-flag-1129c | WS1 | 2c18a6b2
+SAYS: The lesson law and the entry shape of the one-right-way book, plus a pointer index: every one of the book's 79 entries under the knowledge/lessons/<domain>.md file that holds it verbatim, so a project seeds its own LESSONS.md from the slices the manifest matched.
+DOES: The lesson law, entry shape and generated pointer index. Regenerated by the script: 79 entries, harness count 71, one new index line for the new entry.
+FLAG: split_knowledge.py --check says in step. The diff is only the count 78 to 79, 70 to 71 and the one new index line. No entry lost.
+
+### 2026-11-29 11:14 | knowledge/MANIFEST.md | GREEN | sonnet-flag-1129c | WS1 | 81bc21ef
+SAYS: One row per knowledge file in the kit (path, kind, domain, size in tokens, entries, one sentence) and one row per wanted hole, so the front door's STEP 0 pulls only the rows whose domain matches the CEO's answers and a contributor sees where a page is missing.
+DOES: Generated manifest of the knowledge files with size and entry counts. One row changed: harness.md now 45,930 characters and 71 entries.
+FLAG: In step with knowledge/lessons/ per the check. One row, matches one new entry (headings 70 to 71).

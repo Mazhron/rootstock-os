@@ -65,6 +65,14 @@ and an UPGRADES entry.
   .env files, key material and credentials are refused by the harness
   itself, before any hook runs, at zero cost. Merge it, do not replace
   your own list.
+- The template's first key, "idleCompaction": false (v1.69). Left alone,
+  the harness compacts a session of about 200k tokens or more that has sat
+  idle, and reports it to the hooks as an automatic compaction. That is a
+  lossy summary nobody asked for, taken while the owner is away, and this
+  method's close is the checkpoint and /clear, which lose nothing. All
+  three templates turn it off. The harness's last compaction near the
+  model's limit is not touched: it cannot be refused without failing the
+  request. An owner who wants idle compaction back removes the line.
 - The settings watcher picks up edits live for directories that had a
   settings file at session start; a brand-new file MAY need /hooks or a
   restart (in the origin project it was picked up live).

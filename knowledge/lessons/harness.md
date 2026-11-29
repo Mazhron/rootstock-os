@@ -1,8 +1,8 @@
 # Lessons - harness (the one-right-way book, the harness slice)
 THE SOURCE: a lesson is written in this file, under its own `## ` heading. This header, the manifest and the pointer index are refreshed by `python "reference tools/split_knowledge.py"`; no entry is ever rewritten.
 
-PURPOSE: The harness slice of the one-right-way book, 70 entries whose Tags
-  name balance, budget, checkpoint, communication and 44 more:
+PURPOSE: The harness slice of the one-right-way book, 71 entries whose Tags
+  name balance, budget, checkpoint, communication and 46 more:
   each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO
   INSTEAD, in the words of the session that learned it, so a project in
   this domain reads only what applies to it.
@@ -623,6 +623,19 @@ state = the final match.
   INSTEAD: never report an append-only ledger's state from a diff
   fragment; grep the id in the file and read the tail before naming
   anything "open" in a summary.
+- TRIED (2026-11-29, the kit repo, an open-items file): a search for a
+  dead link landed on a paragraph that ended "ASKED, not yet answered"
+  with a recommended yes, and the standup reply put that question to the
+  owner as still open. FAILED BECAUSE: the item's notes are dated
+  `changes:` lines, newest last, and the two lines after that paragraph
+  had withdrawn the question and said not to ask it again. The owner
+  answered a question he had been spared, and his answer contradicted the
+  line that had settled it, so the contradiction had to be named and the
+  mistake owned in the same reply. DO INSTEAD: an open-items entry with
+  dated changes lines is an append-only tracker too. Read the entry's
+  LAST changes line before calling anything in it open; when the search
+  that found the line was for something else, the hit is a pointer, and
+  the entry is read to its end before a word of it reaches the owner.
 
 See also: docs/history/open_questions.txt (the header is the law);
 WORKFLOWS.md "Track an open question to Mazhron"; LESSONS.md "Pull when
@@ -2567,3 +2580,29 @@ was printed.
   behind one that may be blocked.
 
 See also: SUBAGENT_METHOD.md (verify cheap); hooks/_hooklib.py.
+
+## The preservation guard refused an edit that deleted nothing (the quoted lines around the change held a deny rule's text, 2026-11-29)
+Tags: lessons, hooks, guards, edits | A content guard reads the whole replacement text of an edit, the anchor lines included; an anchor quoted from a deny list carried the forbidden words into the write and the edit was refused
+Keys: preserve guard, preservation law, refused edit, deny list, settings template, permissions deny, old string, new string, anchor, quoted context, narrow anchor, deletion code
+
+THE ONE RIGHT WAY: a content guard reads what an edit WRITES, and that is
+the whole replacement string, the unchanged anchor lines included. When
+the file holds text the guard forbids (a settings template's deny list
+names the very commands it denies), take an anchor that leaves those
+lines out: the shortest unique text beside the change. The change is the
+same; what the guard has to read is smaller.
+
+- TRIED (2026-11-29): one key added at the top of three settings
+  templates, with the first lines of the deny list quoted as the anchor.
+  FAILED BECAUSE: the replacement text carried a deny rule that names the
+  recursive remove command, and the guard read it as deletion code being
+  written; two of the three edits were refused. DO INSTEAD: the anchor
+  cut down to the opening brace and the next key. Both edits passed first
+  try.
+- NUANCE: this is not a way around the guard. Nothing the guard forbids
+  is written either way, and an edit that really adds such a line is
+  still refused, as it should be. When the change itself must carry the
+  forbidden text, that is the owner's grant to give, never a narrower
+  anchor.
+
+See also: hooks/preserve_guard.py; HOOKS_METHOD.md (Tier 2d).

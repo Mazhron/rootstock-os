@@ -8,7 +8,7 @@ INTENT: an installed Rootstock is an adaptation, not a copy, so the kit must
   never update a project by overwriting its files; this log is the one place
   updates travel as grafts instead.
 
-CURRENT KIT VERSION: **v1.68** (this file is the single source of truth for
+CURRENT KIT VERSION: **v1.69** (this file is the single source of truth for
 the kit's version; entries below are append-only, oldest first).
 
 Search keys: updates, upgrade, graft, version, pull changes, kit update.
@@ -3255,3 +3255,79 @@ passed"; `python tools/compact_gate.py --overnight status` prints
 "OVERNIGHT is OFF" and no UNEVEN line.
 README: README.md (the version line; ten skills with /overnight;
 seventeen hooks; 46 reference tools).
+
+### v1.69 - 2026-11-29 - The settings templates turn idle compaction off, and the link checker finds a kit file by its bare name inside the kit repo
+WHAT: (1) IDLE COMPACTION OFF IN THE THREE TEMPLATES. The harness has two
+automatic compactions. One fires near the model's limit. The other, idle
+compaction, is on by default: it compacts a session of about 200,000
+tokens or more that has sat idle, and reports itself to the hooks as an
+automatic compaction (the harness's documentation, read 2026-11-29; the
+setting is `idleCompaction`, the floor is the environment variable
+CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS). The kit's owner had built every
+close in this method on the checkpoint and /clear, which lose nothing,
+and did not know the second compaction existed: two lines in the
+compaction ledger of the kit repo's own local install, at about 255k and
+302k tokens, fit an idle compaction nobody had asked for and do not fit
+the limit. His words, 2026-11-29: "Everything I was building was set
+against any form of auto compaction and I was apparently working with it
+unbeknownst to me." The choice to ship it off was left to the manager and
+is the manager's. So hooks/settings.json, hooks/settings.standard.json and
+hooks/settings.lean.json each carry "idleCompaction": false as their
+first key. The
+compaction near the limit is not touched, in any mode: refusing it fails
+the request. Overnight mode (v1.68) is unchanged; its gate decides what
+happens to an automatic compaction only while its owner has it on.
+NOT PROVED HERE: that the setting stops an idle compaction was read in
+the documentation, not measured. The proof is a session of 200k or more
+left idle with no new "auto" line in docs/history/compact_runs.txt.
+(2) A FALSE DEAD LINK, FOUND THE DAY v1.68 WAS RELEASED. The link
+checker resolves a file token three ways: from the repo root, from the
+referencing file's own folder, then by basename under its search roots
+(docs, tools, scripts, shaders, data, scenes, .claude). In an installed
+project that is every place a kit file can live, because an install keeps
+its copies in tools/ and .claude/. Inside the kit's own repo the kit files
+live in hooks/, "reference tools/", skills/, agents/, rules/, knowledge/,
+community/ and .github/, and the basename search never walked them. So a
+note that named a kit file by its bare name was called dead whenever the
+file had no install twin. On 2026-11-29 the v1.68 checker, run in the kit
+repo's local install, wrote this ledger line: "28 files | 313 links | dead
+3 | by-basename 24 | no-see-also 0 | settings.standard.json,
+settings.lean.json, release_kit.py". All three files exist:
+hooks/settings.standard.json, hooks/settings.lean.json and reference
+tools/release_kit.py. THE FIX: a KIT_ROOTS list of those eight folders,
+which build_basename_map walks after SEARCH_ROOTS only when is_kit_repo()
+is true. The same run with the new checker wrote "28 files | 313 links |
+dead 0 | by-basename 28 | no-see-also 0 | none". No line was reworded
+(the lesson "A dead link the checker's tokenizer made is fixed in the
+tokenizer, never by rewording the line"). Because the kit folders are
+walked last, a name the old roots already resolved keeps the same answer.
+Outside the kit repo nothing changes: the folders are not walked, and the
+selftest proves both sides on one throwaway folder (a bare name is DEAD
+before the folder becomes a kit repo and BASENAME after, and a name that
+is nowhere stays DEAD in both).
+CARRIES: hooks/settings.json, hooks/settings.standard.json and
+hooks/settings.lean.json (the first key of each); HOOKS_METHOD.md (the
+bullet on the template's first key, under the harness contract);
+reference tools/check_wiki_links.py (KIT_ROOTS, the one line in
+build_basename_map, five selftest cases, the header's paragraph THE KIT'S
+OWN FOLDERS and its PURPOSE line); knowledge/lessons/harness.md (one new
+entry, "The preservation guard refused an edit that deleted nothing", and
+one TRIED bullet under "An append-only tracker is read at its tail");
+LESSONS.md and knowledge/MANIFEST.md (regenerated); this entry.
+GRAFT: (1) ask the owner once, in plain words: "The harness compacts a
+long session that sits idle, on its own. Rootstock turns that off so the
+checkpoint and /clear stay the only close. Turn it off here too?" On a
+yes, add "idleCompaction": false at the top level of the project's
+.claude/settings.json (every install level), then validate the file with
+`python -m json.tool .claude/settings.json`. On a no, change nothing: the
+project keeps the harness default. An owner who has it off and wants it
+back removes the line. (2) The link checker: nothing to merge. An
+installed project sees no change in what its checker reports. A project
+that carries tools/check_wiki_links.py with no local edits may copy the
+new file over it and run the selftest; one with local edits can leave it
+as it is.
+VERIFY: `python -m json.tool .claude/settings.json` prints the file with
+"idleCompaction": false in it and no error. `python
+tools/check_wiki_links.py --selftest` prints "check_wiki_links selftest:
+PASS (15 cases)".
+README: README.md (the version line).

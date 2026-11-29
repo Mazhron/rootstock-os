@@ -27,6 +27,13 @@ token that resolves nowhere is tried once more with the words to its left
 joined on, so a file name with spaces ("0 - READ ME FIRST.md", "reference
 tools/x.py") is found; only an exact file counts.
 
+THE KIT'S OWN FOLDERS (v1.69): inside the kit repo the basename search also
+walks hooks/, "reference tools/", skills/, agents/, rules/, knowledge/,
+community/ and .github/, after the roots above, so a bare kit file name
+with no install twin (release_kit.py, settings.lean.json) resolves by
+basename and is not called dead. In every other project nothing changes:
+those folders are not walked.
+
 THE ORIGIN'S BOOK (v1.67): inside the kit repo, LESSONS.md is a copy
 generated in the origin project, and its links to files only the origin
 holds are right where they were written. There such a link is reported
@@ -46,7 +53,8 @@ PURPOSE: Warn-only link checker for the knowledge wiki: scan repo-root,
   docs/systems, docs/cold and docs/index markdown for the four cross-reference forms,
   resolve each against the repo, and report dead links plus See-also
   hygiene. Inside the kit repo a link the origin's generated book makes to
-  an origin file is reported ORIGIN, not dead (mode key origin_links).
+  an origin file is reported ORIGIN, not dead (mode key origin_links), and
+  the basename search also walks the kit's own folders.
 INTENT: keeps the wiki's cross-reference web honest as it grows without
   deleting or blocking anything, so dead links surface for the manager to
   fix by hand.
@@ -84,6 +92,12 @@ MDLINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 SKIP_ROOT_WALK = {".git", ".godot", "__pycache__"}
 SEARCH_ROOTS = ["docs", "tools", "scripts", "shaders", "data", "scenes", "Future Project MDs",
                  os.path.join(".claude")]
+# THE KIT'S OWN FOLDERS (v1.69): walked for basenames only inside the kit
+# repo, after SEARCH_ROOTS, so every earlier resolution keeps its answer. An
+# install never holds its kit files under these names (its twins live in
+# tools/ and .claude/), so nothing changes there.
+KIT_ROOTS = ["hooks", "reference tools", "skills", "agents", "rules", "knowledge",
+             "community", ".github"]
 # THE ORIGIN'S BOOK (v1.67, the CEO 2026-11-27 on the last two dead links of
 # the kit's own clone: "Checker is good"). Root files that reach the kit repo
 # as copies generated in the origin project. Their unresolved links are
@@ -158,7 +172,7 @@ def build_basename_map():
         if name.endswith(".md") and os.path.isfile(p):
             add(p)
 
-    for root_name in SEARCH_ROOTS:
+    for root_name in SEARCH_ROOTS + (KIT_ROOTS if is_kit_repo() else []):
         base = os.path.join(ROOT, root_name)
         if not os.path.isdir(base):
             continue
@@ -366,7 +380,24 @@ def selftest():
         # THE ORIGIN'S BOOK: exempt only inside the kit repo, only for the
         # book, only with the switch on.
         book = [("not the kit repo: the book is checked", origin_exempt("LESSONS.md"), False)]
+        # THE KIT'S OWN FOLDERS: a bare kit file name is dead outside the kit
+        # repo and resolves by basename inside it.
+        os.makedirs(os.path.join(tmp, "hooks"))
+        open(os.path.join(tmp, "hooks", "settings.lean.json"), "w", encoding="utf-8").close()
+        outside = build_basename_map()
+        book.append(("not the kit repo: a bare reference tool name is dead",
+                     resolve("x.py", tmp, outside), ("DEAD", None)))
+        book.append(("not the kit repo: a bare hooks file name is dead",
+                     resolve("settings.lean.json", tmp, outside), ("DEAD", None)))
         open(os.path.join(tmp, "UPGRADES.md"), "w", encoding="utf-8").close()
+        inside = build_basename_map()
+        book.append(("the kit repo: a bare reference tool name resolves by basename",
+                     resolve("x.py", tmp, inside), ("BASENAME", "reference tools/x.py")))
+        book.append(("the kit repo: a bare hooks file name resolves by basename",
+                     resolve("settings.lean.json", tmp, inside),
+                     ("BASENAME", "hooks/settings.lean.json")))
+        book.append(("the kit repo: a name that is nowhere stays dead",
+                     resolve("gone.py", tmp, inside), ("DEAD", None)))
         book.append(("the kit repo: the book is exempt", origin_exempt("LESSONS.md"), True))
         book.append(("the kit repo: another file is checked", origin_exempt("WORKFLOWS.md"), False))
         os.makedirs(os.path.join(tmp, ".claude"))
