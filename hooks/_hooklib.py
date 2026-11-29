@@ -78,6 +78,8 @@ MODES_DEFAULT = {
     "graft_verify_gate": True,   # release_kit.py: a GRAFT entry needs a VERIFY line (v1.67) | False = not checked
     "carries_gate": True,        # release_kit.py: CARRIES is compared with the changed files (v1.67) | False = not checked
     "origin_links": "exempt",    # check_wiki_links.py, inside the kit repo: "exempt" (v1.67, the origin's book may name origin files) | "dead"
+    "compact_gate": "off",       # pre_compact: "off" (the old way, the hook only ledgers) | "on" (refuse every automatic compaction until compact_gate.py --ready, then allow it with the handoff; 2026-11-29)
+    "compact_gate_ceiling": 850000,  # with the gate on: an automatic compaction at or above this many context tokens is allowed even unready (a refusal near the limit fails the request)
 }
 
 

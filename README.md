@@ -5,7 +5,7 @@
 **Keep the context small, make clearing the chat lossless, let cheap
 sub-agents do the reading.**
 
-Kit version: **v1.67** (2026-11-27). The graft log `UPGRADES.md` is the
+Kit version: **v1.68** (2026-11-29). The graft log `UPGRADES.md` is the
 single source of truth; this line is checked against it on every release.
 
 Rootstock is a folder of method files, scripts, skills and hooks you hand
@@ -61,7 +61,7 @@ named file, nothing dropped.
 |---|---|---|---|
 | **Lean** | an afternoon | a CLAUDE.md pointer core with a token-budget lint, a master index, one path-scoped rule, a day file, and the checkpoint and standup skills: `/checkpoint` writes the day file so /clear loses nothing, `/standup` reads it back | none; `hooks/settings.lean.json` is a deny list only |
 | **Standard** | a day | lean + the reporting runner and ledgers, the delegation company (employees on the cheap tier, stamped briefs, verified reports), the skills shelf | `hooks/settings.standard.json`: the session loop, the three safety guards (shell, preserve and the context-size diet), the delegation pair (brief guard, auditor); eleven settings entries |
-| **Full** | a long session | everything, including the loops that measure the loop: the lesson loop, the intent loop, the format law and the purpose audit | `hooks/settings.json`: all eighteen entries |
+| **Full** | a long session | everything, including the loops that measure the loop: the lesson loop, the intent loop, the format law and the purpose audit | `hooks/settings.json`: all nineteen entries |
 
 Moving up is copying the hook scripts the next level wires into
 `tools/hooks/`, merging the next file's entries and running the
@@ -112,11 +112,11 @@ the front door skips what it cannot do and records the skip.
    preserve); cheap-tier employees run tests and searches, middle-tier
    ones implement from a written spec, and the manager
    gets a stamped, metered report and verifies it against the diff.
-4. **Lossless sessions** ([SKILLS.md](SKILLS.md)): nine skills; a
+4. **Lossless sessions** ([SKILLS.md](SKILLS.md)): ten skills; a
    checkpoint writes both sides of the last exchange to the day file, the
    standup reads it back after /clear.
 
-The harness enforces the laws itself: at the Full level, sixteen hooks
+The harness enforces the laws itself: at the Full level, seventeen hooks
 ([HOOKS_METHOD.md](HOOKS_METHOD.md)) that refuse a destructive shell verb,
 refuse the first whole read of a file past ~10k tokens, refuse an
 unstamped brief, hold the manager to a checkpoint it named, and say when
@@ -159,18 +159,18 @@ less than 80% of the context is left.
 | `REPORTING_METHOD.md` | Scripts + ledgers: the three rules, the runner, bootstrap |
 | `SUBAGENT_METHOD.md` | The delegation company: org chart, seven laws, assignments, scorecard, bootstrap |
 | `SKILLS.md` | The skills shelf: what each ritual does and the skills rule |
-| `skills/` | The nine skills, ready to drop into `.claude/skills/`: `/brief`, `/checkpoint`, `/correct`, `/flag`, `/intent`, `/preserve`, `/runaway`, `/ship`, `/standup` |
+| `skills/` | The ten skills, ready to drop into `.claude/skills/`: `/brief`, `/checkpoint`, `/correct`, `/flag`, `/intent`, `/overnight`, `/preserve`, `/runaway`, `/ship`, `/standup` |
 | `agents/` | Two agent files pinned to the cheapest tier, `explore.md` and `lookup.md`, for `.claude/agents/` |
 | `rules/` | The first path-scoped rule, `wiki.md`, for `.claude/rules/`; it loads only when Claude reads a markdown file |
-| `HOOKS_METHOD.md` | The hooks: the contract, the sixteen kit hooks by tier, the modes file, bootstrap |
-| `hooks/` | The sixteen hook scripts and `_hooklib.py`, the library they share (copy to `tools/hooks/`); `README.txt` with the per-hook setup steps; three settings files, one per level (merge into `.claude/settings.json`; each carries a permissions.deny block for destructive shell shapes and secret files); `rootstock_modes.json`, the switches between each newer behaviour and the way it replaced |
+| `HOOKS_METHOD.md` | The hooks: the contract, the seventeen kit hooks by tier, the modes file, bootstrap |
+| `hooks/` | The seventeen hook scripts and `_hooklib.py`, the library they share (copy to `tools/hooks/`); `README.txt` with the per-hook setup steps; three settings files, one per level (merge into `.claude/settings.json`; each carries a permissions.deny block for destructive shell shapes and secret files); `rootstock_modes.json`, the switches between each newer behaviour and the way it replaced |
 | `WORKFLOW_METHOD.md` | The process registry: one runbook entry per repeatable task |
 | `WORKSTATION_METHOD.md` | The machine inventory: the document, the survey script, the new-machine runbook |
 | `INTENT_METHOD.md` | The intent loop: the why file in the owner's words, the claim-and-verdict ledger, the correction ritual |
 | `SECURITY.md` | The security policy: what pulling the repo runs (nothing), what the community gate refuses, the private door for reporting |
 | `SECURITY_METHOD.md` | The pre-production security audit: the gate before anything with a backend, a key or user data goes public |
 | `SECURITY_KNOWLEDGE.md` | The security knowledge base: a numbered list of what a program builds to be safe, each entry with its why, how and check, carried from project to project |
-| `reference tools/` | 44 working scripts to adapt, not rewrite: standup, checkpoint, the core lint, the usage sheet (with the overhead block), the runner, the update check, the rest of the loops, and `release_kit.py`, the script that releases this repo (README_FULL.md "Updating an installed project") |
+| `reference tools/` | 46 working scripts to adapt, not rewrite: standup, checkpoint, the core lint, the usage sheet (with the overhead block), the runner, the update check, the rest of the loops, and `release_kit.py`, the script that releases this repo (README_FULL.md "Updating an installed project") |
 | `UPGRADES.md` | The graft log: the kit version and how each update lands on an installed project |
 | `CONTRIBUTING.md` | The format law and the purpose audit: the header every thing carries, the read-only flag ritual |
 | `FLAGS.md` | The flag ledger: every kit thing's latest green, yellow or red, tallied, append-only |

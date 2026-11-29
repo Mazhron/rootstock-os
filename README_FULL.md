@@ -672,9 +672,10 @@ because context lives in files, not in the conversation.
   project's measurements, a cleared session re-arms in about 15-20k
   tokens instead of dragging hundreds of thousands.
 
-Nine rituals ship as Claude Code skills, invocable as slash commands:
+Ten rituals ship as Claude Code skills, invocable as slash commands:
 `/standup`, `/checkpoint`, `/ship`, `/brief`, `/runaway`, `/preserve`,
-`/intent`, `/correct`, and `/flag`. Most also fire on plain phrases ("that's
+`/intent`, `/correct`, `/flag`, and `/overnight` (the one switch for
+unattended work, off unless its owner turns it on). Most also fire on plain phrases ("that's
 wrong" runs `/correct`, "get rid of" runs `/preserve`), and `/ship`,
 `/checkpoint` and `/standup` run unprompted at their moments, so you
 rarely type them. `/preserve` is the preservation law's
@@ -700,8 +701,8 @@ hookless machine ticks it with `checkpoint.py --tick`).
 
 A skill runs when invoked; a hook runs when the harness reaches a moment.
 Anything a law can enforce mechanically becomes a hook, not a longer
-reminder. Sixteen ship in `hooks/`, wired by `hooks/settings.json` (all
-eighteen entries) or its lean and standard subsets:
+reminder. Seventeen ship in `hooks/`, wired by `hooks/settings.json` (all
+nineteen entries) or its lean and standard subsets:
 
 - **Session start** (startup, resume, /clear and after a compaction)
   injects the standup digest by itself - after a /clear
@@ -722,7 +723,12 @@ eighteen entries) or its lean and standard subsets:
   it, and the plain percent line on every prompt above it since v1.55),
   and print CHECKPOINT URGENT at 15 tasks or under 30%, where the
   Stop tick refuses to end the turn (once, then again every five tasks).
-- **Before compaction** a ledger line records what was at stake.
+- **Before compaction** a ledger line records what was at stake. Since
+  v1.68, with overnight mode on (`/overnight`, off by default), the same
+  hook refuses an automatic compaction until a task is finished and a
+  handoff is written, then hands the handoff to the summary; **after
+  compaction** a second hook saves the summary and says whether the
+  handoff survived in it.
 - **Session end** is the checkpoint's net (v1.28): with nothing unbanked
   it writes one ledger line; with unbanked work it mines the final
   exchange from the transcript into the day file, commits, pushes to

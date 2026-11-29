@@ -13,6 +13,8 @@
   "graft_verify_gate": true,
   "carries_gate": true,
   "origin_links": "exempt",
+  "compact_gate": "off",
+  "compact_gate_ceiling": 850000,
   "_old_ways": {
     "route": "classic - the v1.33 two-line ROUTE (WORKFLOWS entries + tools only, no index door, no files, no effort)",
     "resume_digest": "full - the whole standup digest re-injected on every resume, as on startup and /clear",
@@ -26,6 +28,8 @@
     "roadmap_age": "false - the standup prints each open roadmap line with no age and no STALE word (before 2026-11-27, NS-8 Q8)",
     "graft_verify_gate": "false - release_kit.py lets a GRAFT entry go out with no VERIFY line (before 2026-11-27, NS-8 Q9)",
     "carries_gate": "false - release_kit.py does not compare CARRIES with the changed files; a haiku employee or the manager's eye did (before 2026-11-27, NS-8 Q10)",
-    "origin_links": "dead - inside the kit repo, a link in the origin's generated book to a file only the origin holds counts as DEAD (before 2026-11-27, NS-8 Q11)"
+    "origin_links": "dead - inside the kit repo, a link in the origin's generated book to a file only the origin holds counts as DEAD (before 2026-11-27, NS-8 Q11)",
+    "compact_gate": "off - the pre_compact hook only ledgers a compaction and the harness compacts whenever it chooses (before 2026-11-29); on refuses every automatic compaction until compact_gate.py --ready names a handoff",
+    "compact_gate_ceiling": "no old way: only read with compact_gate on; 850000 context tokens, at or above which an unready automatic compaction is allowed with the standing instructions"
   }
 }

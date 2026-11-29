@@ -42,7 +42,10 @@ PURPOSE: SessionStart hook that runs tools/standup.py and injects its digest
   harness's 10,000-char injection cap it parks whole sections in
   .claude/standup_tail.txt in a fixed order and ends the head with a DIGEST
   TAIL line naming them (THE CAP SPLIT, kit v1.61; digest_cap_split = false
-  injects the whole text, the old way).
+  injects the whole text, the old way); after a compaction with the modes
+  key compact_gate = "on" and a consumed handoff marker, puts the handoff
+  file's text FIRST, word for word, under one heading and counts it against
+  the cap before any digest section (THE COMPACTION GATE, 2026-11-29).
 INTENT: closes the gap where after a /clear the manager has no memory of the
   session, by re-injecting the last exchange, state and roadmap tails
   automatically instead of relying on anyone remembering to run standup;
@@ -51,8 +54,8 @@ INTENT: closes the gap where after a /clear the manager has no memory of the
 
 Search keys: session start hook, auto standup, resume after clear, compact,
 loop law, session group, digest size, resume pointer, modes file, cap split,
-digest tail, 10,000 characters, injection cap.
-See also: tools/standup.py (the digest); tools/run_all.py (THE LOOP LEDGER,
+digest tail, 10,000 characters, injection cap, handoff block, compaction gate.
+See also: tools/compact_gate.py (the markers and the handoff); tools/standup.py (the digest); tools/run_all.py (THE LOOP LEDGER,
 last_run); docs/history/loop_runs.txt; docs/history/digest_size.txt;
 .claude/skills/standup (the ritual this automates); tools/hooks/_hooklib.py.
 """
@@ -228,6 +231,72 @@ def write_tail(tail, trigger, path=TAIL_FILE):
         return False
 
 
+def handoff_block(source, data):
+    """THE COMPACTION GATE (2026-11-29): (heading, text, marker path) for a
+    post-compaction start whose session marker is "consumed", else None.
+    Any failure is None: the old injection stands."""
+    if source != "compact":
+        return None
+    try:
+        if mode("compact_gate", "off") != "on":
+            return None
+        import compact_gate as cg
+        m, mp = cg.find_marker(cg.env_ids(data.get("session_id")), ROOT)
+        if not m or m.get("state") != "consumed":
+            return None
+        text = cg.handoff_text(m, ROOT)
+        if text is None:
+            return None
+        return cg.rel(m.get("handoff", ""), ROOT), text.strip("\n"), mp
+    except Exception:
+        return None
+
+
+def build_with_handoff(full_text, hpath, htext, cap=INJECT_CAP, split_on=True):
+    """Pure: (injection, tail, moved). The handoff block (heading + text, the
+    text capped at 8,000 characters) goes FIRST and counts against `cap`
+    before the digest: the digest's sections move to the tail first, and the
+    handoff is cut (at a line end, a pointer line naming the file) only if
+    the digest with every movable section gone still does not fit."""
+    heading = ("== THE HANDOFF (written before the compaction, word for word; %s)" % hpath)
+    htext = htext[:8000]
+
+    def block(t):
+        return heading + "\n" + t
+
+    room = cap - len(block(htext)) - 2
+    if split_on:
+        head, tail, moved = split_for_cap(full_text, cap=max(room, 0))
+    else:
+        head, tail, moved = full_text, "", []
+    over = len(block(htext)) + 2 + len(head) - cap
+    if over > 0:
+        # THE HANDOFF FIRST (the trial's finding, 2026-11-29): the digest's
+        # never-moved sections alone outweighed the room a full handoff
+        # leaves, and the old rule then cut the handoff to nothing. After a
+        # gated compaction the handoff is the authority, so the WHOLE digest
+        # is parked and one pointer line stands in for it.
+        head = parked_digest_line(len(full_text))
+        tail, moved = full_text, [("THE WHOLE DIGEST", len(full_text))]
+        over = len(block(htext)) + 2 + len(head) - cap
+    if over > 0:
+        keep = max(0, len(htext) - over - 120)
+        cut = htext[:keep]
+        nl = cut.rfind("\n")
+        cut = cut[:nl] if nl > 0 else cut
+        htext = cut + "\n[cut here: the rest is in %s]" % hpath
+    return block(htext) + "\n\n" + head, tail, moved
+
+
+def parked_digest_line(chars, path=TAIL_FILE_REL):
+    return ("[HOOK session_start | trigger: compact] THE HANDOFF FIRST: the handoff above "
+            "and the compaction summary are the authority after a gated compaction, so the "
+            "standup digest (%d chars) is parked whole in %s, nothing dropped. The /standup "
+            "ritual already ran; do NOT run standup.py again. Read that file only where a "
+            "section is needed (THE LAST EXCHANGE, WHERE WE LEFT OFF, the roadmap)."
+            % (chars, path))
+
+
 def run_standup():
     """Runs tools/standup.py and returns its digest text (or an error note)."""
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
@@ -321,13 +390,32 @@ def main():
     # THE CAP SPLIT (v1.61): the ledger keeps the WHOLE digest's bytes (the
     # diet ritual measures the digest, not the delivery); the trigger field
     # says what was injected and what was parked.
-    head, tail, moved = (split_for_cap(full_text) if mode("digest_cap_split", True)
-                         else (full_text, "", []))
+    ho = handoff_block(source, data)
+    if ho:
+        head, tail, moved = build_with_handoff(full_text, ho[0], ho[1],
+                                               split_on=mode("digest_cap_split", True))
+    else:
+        head, tail, moved = (split_for_cap(full_text) if mode("digest_cap_split", True)
+                             else (full_text, "", []))
     if moved and not write_tail(tail, source):
         head, moved = full_text, []   # the file could not be written: inject whole
+        if ho:
+            # the handoff still arrives whole: the digest is left out, not
+            # stacked on it past the cap (the flag pass's finding, 2026-11-29)
+            head = ("== THE HANDOFF (written before the compaction, word for word; %s)\n%s\n\n"
+                    "[HOOK session_start | trigger: compact] The standup digest could not be "
+                    "parked (%s is not writable) and is left out so the handoff arrives whole. "
+                    "Run python tools/standup.py once if a section is needed."
+                    % (ho[0], ho[1][:8000], TAIL_FILE_REL))
     log_digest_size(full_text, source if not moved else
                     "%s (head %d, tail %d)" % (source, len(head), len(tail)))
     context("SessionStart", head)
+    if ho:
+        try:
+            import compact_gate as cg
+            cg.set_state(ho[2], "injected")
+        except Exception:
+            pass
 
 
 def _selftest():
@@ -461,6 +549,35 @@ def _selftest():
     tp = os.path.join(tmpd, "standup_tail.txt")
     ok = write_tail("== X\n  y", "clear", tp) and "== X" in open(tp, encoding="utf-8").read()
     print(("PASS  " if ok else "FAIL  ") + "write_tail: the parked sections land in the file with a dated header")
+    fails += not ok
+
+    # THE COMPACTION GATE: the handoff block first, counted before the digest
+    ht = "\n".join("handoff line %d" % i for i in range(300))
+    inj, t, m = build_with_handoff(sample, "docs/h.md", ht, cap=9500)
+    ok = (inj.startswith("== THE HANDOFF (written before the compaction, word for word; docs/h.md)\n")
+          and len(inj) <= 9500 and "handoff line 299" in inj)
+    print(("PASS  " if ok else "FAIL  ") + "build_with_handoff: the handoff block comes first, whole, within the cap")
+    fails += not ok
+    inj, t, m = build_with_handoff(sample, "docs/h.md", ht[:800], cap=len(sample) + 400)
+    ok = (len(inj) <= len(sample) + 400 and "handoff line 0" in inj and ht[:800] in inj
+          and "OPEN ROADMAP" in [x[0] for x in m])
+    print(("PASS  " if ok else "FAIL  ") + "build_with_handoff: digest sections move to the tail before the handoff is cut")
+    fails += not ok
+    inj, t, m = build_with_handoff(sample, "docs/h.md", ht[:8000], cap=3000)
+    ok = (len(inj) <= 3000 and "[cut here: the rest is in docs/h.md]" in inj
+          and "handoff line 50" in inj and t == sample)
+    print(("PASS  " if ok else "FAIL  ") + "build_with_handoff: only as a last resort the handoff is cut, naming its file, the digest parked first")
+    fails += not ok
+    fat = ("[HOOK x]\n\n== THE LAST EXCHANGE (y)\n" + "  > a reply line that is never moved\n" * 150
+           + "== WHERE WE LEFT OFF\n" + "  state line\n" * 100 + "== OPEN ROADMAP (z)\n  NS-1\n")
+    h79 = ht[:7900]
+    inj, t, m = build_with_handoff(fat, "docs/h.md", h79, cap=9500)
+    ok = (len(inj) <= 9500 and h79 in inj and "[cut here" not in inj and t == fat
+          and "do NOT run standup.py again" in inj and m == [("THE WHOLE DIGEST", len(fat))])
+    print(("PASS  " if ok else "FAIL  ") + "build_with_handoff: a full handoff beside a fat digest arrives whole, the digest parked (the trial's fault)")
+    fails += not ok
+    ok = handoff_block("startup", {}) is None and handoff_block("clear", {}) is None
+    print(("PASS  " if ok else "FAIL  ") + "handoff_block: every source but compact gets none (injection as before)")
     fails += not ok
 
     print("session_start selftest: %d failed" % fails)

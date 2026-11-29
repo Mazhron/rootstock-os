@@ -33,7 +33,7 @@ tools/format_lint.py (the header the SAYS line comes from); skills/flag
 ## The tally (generated - never hand-edit this block)
 
 <!-- tally:start -->
-Updated 2026-11-27 00:49 | items 113 | GREEN 99 | YELLOW 14 | RED 0 | unflagged 0 | stale 0
+Updated 2026-11-29 02:25 | items 117 | GREEN 104 | YELLOW 13 | RED 0 | unflagged 0 | stale 0
 
 | item | flag | state | by | when |
 |---|---|---|---|---|
@@ -49,19 +49,19 @@ Updated 2026-11-27 00:49 | items 113 | GREEN 99 | YELLOW 14 | RED 0 | unflagged 
 | CLICKER_DESIGN_NOTES.md | GREEN | ok | sonnet-fmt4 | 2026-09-13 11:50 |
 | CONTRIBUTING.md | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
 | GODOT_FIELD_NOTES.md | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
-| HOOKS_METHOD.md | GREEN | ok | sonnet-flag-1116b | 2026-11-16 01:14 |
+| HOOKS_METHOD.md | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
 | INTENT_METHOD.md | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:47 |
-| LESSONS.md | GREEN | ok | fable-WS1-manager | 2026-11-16 01:00 |
+| LESSONS.md | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
 | REPORTING_METHOD.md | GREEN | ok | fable | 2026-10-06 11:21 |
 | SECURITY.md | GREEN | ok | fable (author, v1.63) | 2026-11-15 15:07 |
 | SECURITY_KNOWLEDGE.md | GREEN | ok | sonnet-flag-1126b | 2026-11-26 22:16 |
 | SECURITY_METHOD.md | GREEN | ok | sonnet-flag-1126 | 2026-11-26 11:32 |
-| SKILLS.md | GREEN | ok | sonnet-flag-1116b | 2026-11-16 01:14 |
+| SKILLS.md | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:22 |
 | SUBAGENT_METHOD.md | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
-| UPGRADES.md | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:49 |
+| UPGRADES.md | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
 | WIKI_METHOD.md | GREEN | ok | sonnet-flag-1126 | 2026-11-26 11:32 |
 | WORKED_EXAMPLE.md | GREEN | ok | fable | 2026-10-15 22:06 |
-| WORKFLOW_METHOD.md | YELLOW | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
+| WORKFLOW_METHOD.md | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:22 |
 | WORKSTATION_METHOD.md | GREEN | ok | fable | 2026-09-28 23:13 |
 | agents/explore.md | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
 | agents/lookup.md | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
@@ -70,7 +70,7 @@ Updated 2026-11-27 00:49 | items 113 | GREEN 99 | YELLOW 14 | RED 0 | unflagged 
 | community/code/README.md | GREEN | ok | fable | 2026-10-13 14:13 |
 | community/inbox/README.md | YELLOW | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | hooks/README.txt | GREEN | ok | sonnet-flag-1116b | 2026-11-16 01:14 |
-| hooks/_hooklib.py | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
+| hooks/_hooklib.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:22 |
 | hooks/bash_guard.py | GREEN | ok | fable | 2026-11-06 14:27 |
 | hooks/brief_guard.py | GREEN | ok | fable | 2026-11-06 14:27 |
 | hooks/delegation_auditor.py | GREEN | ok | fable | 2026-10-01 16:55 |
@@ -80,21 +80,22 @@ Updated 2026-11-27 00:49 | items 113 | GREEN 99 | YELLOW 14 | RED 0 | unflagged 
 | hooks/hygiene_guard.py | GREEN | ok | second Claude, read-only, two passes (v1.63) | 2026-11-15 15:07 |
 | hooks/lesson_advisor.py | GREEN | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
 | hooks/lesson_guard.py | GREEN | ok | fable | 2026-11-06 14:27 |
-| hooks/pre_compact.py | GREEN | ok | fable | 2026-09-30 11:57 |
+| hooks/post_compact.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
+| hooks/pre_compact.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
 | hooks/preserve_guard.py | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:48 |
 | hooks/prompt_gauge.py | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:49 |
-| hooks/rootstock_modes.json | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
+| hooks/rootstock_modes.json | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:22 |
 | hooks/session_end.py | YELLOW | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
-| hooks/session_start.py | GREEN | ok | fable | 2026-11-06 15:00 |
-| hooks/settings.json | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
+| hooks/session_start.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
+| hooks/settings.json | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:22 |
 | hooks/settings.lean.json | GREEN | ok | fable | 2026-11-06 14:47 |
 | hooks/settings.standard.json | GREEN | ok | sonnet-flag-1116b | 2026-11-16 01:14 |
 | hooks/stop_tick.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
 | hooks/verify_advisor.py | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:48 |
-| knowledge/MANIFEST.md | GREEN | ok | fable-WS1-manager | 2026-11-16 01:00 |
-| knowledge/lessons/2d.md | GREEN | ok | fable | 2026-10-13 13:33 |
-| knowledge/lessons/godot.md | GREEN | ok | fable-WS1-manager | 2026-11-16 01:00 |
-| knowledge/lessons/harness.md | GREEN | ok | fable-WS1-manager | 2026-11-16 01:00 |
+| knowledge/MANIFEST.md | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
+| knowledge/lessons/2d.md | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
+| knowledge/lessons/godot.md | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
+| knowledge/lessons/harness.md | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
 | reference tools/_ledger.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/backup_push.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/big_reads.py | GREEN | ok | sonnet-fmt2 | 2026-09-13 11:50 |
@@ -102,6 +103,7 @@ Updated 2026-11-27 00:49 | items 113 | GREEN 99 | YELLOW 14 | RED 0 | unflagged 
 | reference tools/check_wiki_links.py | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
 | reference tools/checkpoint.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/cold_shelf.py | GREEN | ok | sonnet-cd1 | 2026-09-14 15:40 |
+| reference tools/compact_gate.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
 | reference tools/contribution_lint.py | GREEN | ok | sonnet-flag-1013d | 2026-10-13 14:09 |
 | reference tools/core_diet.py | GREEN | ok | sonnet-PC-FLAG-1 | 2026-09-14 16:32 |
 | reference tools/correction_log.py | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:48 |
@@ -122,7 +124,7 @@ Updated 2026-11-27 00:49 | items 113 | GREEN 99 | YELLOW 14 | RED 0 | unflagged 
 | reference tools/plan_check.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/purpose_audit.py | GREEN | ok | fable (author, v1.64; not read by a second Claude) | 2026-11-15 15:39 |
 | reference tools/readme_audit.py | GREEN | ok | sonnet-fmt3 | 2026-09-13 11:52 |
-| reference tools/readme_lint.py | GREEN | ok | sonnet-flag-1126 | 2026-11-26 11:32 |
+| reference tools/readme_lint.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:22 |
 | reference tools/refresh_kit.py | GREEN | ok | sonnet-flag-1116c | 2026-11-16 01:17 |
 | reference tools/release_kit.py | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:49 |
 | reference tools/retire.py | GREEN | ok | sonnet-flag1 | 2026-09-14 00:59 |
@@ -131,7 +133,8 @@ Updated 2026-11-27 00:49 | items 113 | GREEN 99 | YELLOW 14 | RED 0 | unflagged 
 | reference tools/route_index.py | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
 | reference tools/run_all.py | GREEN | ok | sonnet-flag-1116b | 2026-11-16 01:15 |
 | reference tools/security_audit.py | GREEN | ok | fable | 2026-09-29 14:23 |
-| reference tools/split_knowledge.py | GREEN | ok | fable | 2026-10-13 13:33 |
+| reference tools/segment_ledger.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
+| reference tools/split_knowledge.py | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
 | reference tools/standup.py | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:49 |
 | reference tools/systems_audit.py | GREEN | ok | sonnet-fmt3 | 2026-09-13 11:52 |
 | reference tools/usage_report.py | GREEN | ok | sonnet-flag-1116b | 2026-11-16 01:15 |
@@ -146,6 +149,7 @@ Updated 2026-11-27 00:49 | items 113 | GREEN 99 | YELLOW 14 | RED 0 | unflagged 
 | skills/correct/SKILL.md | GREEN | ok | sonnet-fmt4 | 2026-09-13 11:48 |
 | skills/flag/SKILL.md | GREEN | ok | fable (author, v1.63) | 2026-11-15 15:07 |
 | skills/intent/SKILL.md | GREEN | ok | sonnet-fmt4 | 2026-09-13 11:48 |
+| skills/overnight/SKILL.md | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
 | skills/preserve/SKILL.md | GREEN | ok | sonnet-fmt4 | 2026-09-13 11:48 |
 | skills/runaway/SKILL.md | GREEN | ok | sonnet-fmt4 | 2026-09-13 11:48 |
 | skills/ship/SKILL.md | GREEN | ok | fable (author, v1.63) | 2026-11-15 15:07 |
@@ -2529,3 +2533,148 @@ FLAG: Tried to break the regex on paper: my_x.py, prefix-x.py, x.py.bak, x.py-ol
 SAYS: Prints the post pull standup digest: the last exchange mined from harness transcripts (the folders named for the repo root or the folder above it, and any carrying the repo name), the day file's WHERE WE LEFT OFF, the usage budget line, THE LOOP (each run_all group's age), ledger trend proposals, version and recent commits, THE CORE (check_claude_md.py's OK/WARN line, run as a subprocess so the owner sees the core's size every session), WS notes from docs/index/notes.md, ledger tails, the open roadmap index (since kit v1.67 each line ends with the days since the item was last touched and STALE at 14 or more; modes key roadmap_age, default true), and OPEN QUESTIONS TO THE OWNER. Two of its blocks run a script that writes: the budget line runs tools/usage_report.py --quiet (the usage sheet and its cache are rewritten) and the proposals run tools/ledger_trends.py (one line appended to docs/history/proposal_runs.txt when the proposals changed). The version line reads project.godot until that block is adapted to the project.
 DOES: The OPEN ROADMAP print is the pure roadmap_block(ns_text, today, show_age); main() calls it; the selftest runs it with the switch off (old heading, bare line) and on (suffix and STALE); PURPOSE names the age suffix and key roadmap_age. The tools/ twin carries the same edit (9 differing lines, as before). Selftest prints 0 failed.
 FLAG: The switch is now really tested through the print path and PURPOSE owns up to the suffix. Both earlier yellow points are closed.
+
+### 2026-11-29 00:53 | reference tools/split_knowledge.py | GREEN | sonnet-flag-1129 | WS1 | 2deae6ca
+SAYS: Keep the kit's knowledge tree in step with its lesson entries, in one of two modes. In the kit's own repo (the home mode) the entries live in knowledge/lessons/<domain>.md and are never rewritten: each file's header, the manifest the front door reads (one row per knowledge file plus the wanted holes) and the LESSONS.md pointer index are regenerated from them. In a project that keeps one whole LESSONS.md beside a kit folder, every entry is split by domain (Tags, then the override table, else harness) into that folder's knowledge/lessons/<domain>.md with the same manifest and pointer index. Reports what changed and ledgers one line. Never deletes.
+DOES: Keeps the knowledge tree in step with the lesson entries in two modes: the home mode (kit repo, chosen by is_home) regenerates only each lesson file's header, the manifest and the LESSONS.md pointer index and never rewrites an entry; the older mode splits one whole LESSONS.md by domain.
+FLAG: Ran --selftest (SELFTEST PASS, 34 checks, 0 fail) and --check (in step with knowledge/lessons/). Ran the old script (git show HEAD) and the new one on build(SAMPLE_BOOK, stamp=2026-10-13)[0]: the dicts are identical, so the older mode output is unchanged. All functions named in UPGRADES CARRIES exist. No deletion code; orphans are reported, never removed. PURPOSE names both modes and the never-rewritten claim.
+
+### 2026-11-29 00:53 | knowledge/lessons/harness.md | GREEN | sonnet-flag-1129 | WS1 | f9be9cfe
+SAYS: The harness slice of the one-right-way book, 70 entries whose Tags name balance, budget, checkpoint, communication and 44 more: each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO INSTEAD, in the words of the session that learned it, so a project in this domain reads only what applies to it.
+DOES: The harness slice of the one-right-way book, 70 entries; now the source where lessons are written, with a header that the script refreshes.
+FLAG: git diff: every changed line above the first ## heading is header (line 2, PURPOSE count 66 to 70, 'in the words of the session that learned it'), plus the allowed NUANCE added inside the Graft entry (~line 1804) and four new entries at the end. No other entry line changed. The four new entries each have Tags, Keys, THE ONE RIGHT WAY and See also; no em or en dash, no machine path, no account name; every See also file exists (refresh_kit.py, UPGRADES.md, check_wiki_links.py, hooks/prompt_gauge.py, SUBAGENT_METHOD.md, hooks/_hooklib.py). Older entries name Mazhron, unchanged and not part of this change.
+
+### 2026-11-29 00:53 | knowledge/lessons/godot.md | GREEN | sonnet-flag-1129 | WS1 | 23d50dcc
+SAYS: The godot slice of the one-right-way book, 6 entries whose Tags name creative mode, godot, gotchas, process and 2 more: each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO INSTEAD, in the words of the session that learned it, so a project in this domain reads only what applies to it.
+DOES: The godot slice of the one-right-way book, 6 entries, now the source copy.
+FLAG: git diff: only line 2 (GENERATED became THE SOURCE) and the PURPOSE wording 'verbatim from the origin' became 'in the words of the session that learned it'. No entry line changed; entry count 6 matches the file.
+
+### 2026-11-29 00:53 | knowledge/lessons/2d.md | GREEN | sonnet-flag-1129 | WS1 | b618d279
+SAYS: The 2d slice of the one-right-way book, 2 entries whose Tags name art, placement, rows: each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO INSTEAD, in the words of the session that learned it, so a project in this domain reads only what applies to it.
+DOES: The 2d slice of the one-right-way book, 2 entries, now the source copy.
+FLAG: git diff: only line 2 and the same PURPOSE wording change as godot.md. No entry line changed; entry count 2 matches the file.
+
+### 2026-11-29 00:53 | knowledge/MANIFEST.md | GREEN | sonnet-flag-1129 | WS1 | 72343c40
+SAYS: One row per knowledge file in the kit (path, kind, domain, size in tokens, entries, one sentence) and one row per wanted hole, so the front door's STEP 0 pulls only the rows whose domain matches the CEO's answers and a contributor sees where a page is missing.
+DOES: The generated manifest, one row per knowledge file with sizes, counts and one-line briefs, plus the wanted holes.
+FLAG: git diff: GENERATED line now names reference tools/split_knowledge.py and 2026-11-29; the harness row 66 to 70, the sizes of the three lesson files and GODOT_FIELD_NOTES.md changed. Counts match grep of ## headings (70/6/2). split_knowledge.py --check reports it in step.
+
+### 2026-11-29 00:53 | LESSONS.md | GREEN | sonnet-flag-1129 | WS1 | 9d328cb4
+SAYS: The lesson law and the entry shape of the one-right-way book, plus a pointer index: every one of the book's 78 entries under the knowledge/lessons/<domain>.md file that holds it verbatim, so a project seeds its own LESSONS.md from the slices the manifest matched.
+DOES: The lesson law, the entry shape and the pointer index of all 78 entries, each pointing at the knowledge/lessons file that holds it.
+FLAG: git diff: PURPOSE says 'the book's 78 entries' (66+4+6+2=78 correct), the pointer entry's Tags/brief and GENERATED line now say the knowledge/lessons files are the source, harness count 66 to 70, four new headings in the index. Regenerated by the script; --check says in step.
+
+### 2026-11-29 00:53 | UPGRADES.md | GREEN | sonnet-flag-1129 | WS1 | 11d43887
+SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
+DOES: Records the v1.68 release: the lesson book lives in the kit repo, the home mode of split_knowledge.py, the new headers and four lessons.
+FLAG: Read from '### v1.68' to the end. WHAT matches the diff (is_home, home mode, line 2 wording, four entries, one NUANCE). CARRIES names every changed file (split_knowledge.py with the real function names, the three lesson files, MANIFEST, LESSONS) and re-names the v1.67 files that changed since v1.66 (git diff --name-only v1.66 HEAD agrees). git tag --list v1.6* ends at v1.66, so 'v1.67 was never tagged' is true. CURRENT KIT VERSION is v1.68 and README's version line moved with it. VERIFY ran: selftest 34 pass, --check in step, harness line 2 begins THE SOURCE:. GRAFT is accurate.
+
+### 2026-11-29 02:22 | hooks/pre_compact.py | YELLOW | sonnet-flag-1129b | WS1 | 08679401
+SAYS: PreCompact hook that appends one ledger line per compaction (when, workstation, version, manual or auto trigger, context load, unbanked task count) to docs/history/compact_runs.txt, and on an auto trigger tells the manager the session_start hook will re-inject the standup digest right after; also clears diet_guard's RE-READ marks for this session (via forget_session_reads(), imported defensively) since a compaction empties what was "already in context."; with the modes key compact_gate = "on" (THE COMPACTION GATE, 2026-11-29) it refuses every automatic compaction (exit 2) until tools/compact_gate.py --ready names a handoff, then allows it and prints the handoff form as the summary's instructions, and ledgers every request in docs/history/compact_gate_runs.txt.
+DOES: Ledgers every compaction as before; with compact_gate on it refuses automatic ones (exit 2) unless a ready handoff exists or context is at or above the ceiling, saves nothing else, and prints the handoff form.
+FLAG: Gate off path is unchanged (main line 'if _gate_on(): return gate_main'). But when the context size cannot be read, own_context returns None via cp.context_load, decide() then REFUSES, so the except-branch 'unreadable size is allowed' comment applies only when something throws. A typed /compact is also REFUSED if anything throws below the ceiling (the except branch ignores trigger), or if compact_gate_ceiling is not an int. Fix: in gate_main allow when ctx_tokens is None and when trigger is manual in the except branch.
+
+### 2026-11-29 02:22 | hooks/post_compact.py | GREEN | sonnet-flag-1129b | WS1 | c3c778fa
+SAYS: PostCompact hook that saves each compaction's summary to docs/history/compactions/ with a four line header and appends one line to docs/history/compact_summaries.txt (date time | ws | session 8 | trigger | summary chars | ~tokens | handoff chars | HANDOFF KEPT yes/no/none); never prints, never fails the turn.
+DOES: After each compaction saves the summary to docs/history/compactions/ and appends one line to docs/history/compact_summaries.txt with HANDOFF KEPT yes/no/none; prints nothing, swallows every error.
+FLAG: Matches PURPOSE; read-only on markers. Docstring header says kit v1.67 while docs and UPGRADES say v1.68 (cosmetic).
+
+### 2026-11-29 02:22 | hooks/session_start.py | GREEN | sonnet-flag-1129b | WS1 | 601ef2b5
+SAYS: SessionStart hook that runs tools/standup.py and injects its digest into the manager's context on startup, resume, /clear and after a compaction, with a header telling the manager not to re-run standup and how to relay the last exchange; also runs the session group itself when it has not run today (THE LOOP LAW) and ledgers the digest's byte size; on a same-day resume it injects one pointer line instead of the digest (resume_digest = full in the modes file restores the old way); past the harness's 10,000-char injection cap it parks whole sections in .claude/standup_tail.txt in a fixed order and ends the head with a DIGEST TAIL line naming them (THE CAP SPLIT, kit v1.61; digest_cap_split = false injects the whole text, the old way); after a compaction with the modes key compact_gate = "on" and a consumed handoff marker, puts the handoff file's text FIRST, word for word, under one heading and counts it against the cap before any digest section (THE COMPACTION GATE, 2026-11-29).
+DOES: Unchanged standup injection except on source compact with gate on and a consumed marker: handoff goes first and whole, the whole digest is parked in the tail file with one pointer line, handoff cut only as last resort; then marks the marker injected.
+FLAG: Every other source returns None from handoff_block so the old path runs. Small gap: if write_tail fails with a handoff, handoff plus the whole digest is injected and may pass the 10,000 cap.
+
+### 2026-11-29 02:22 | hooks/_hooklib.py | GREEN | sonnet-flag-1129b | WS1 | 4881d34b
+SAYS: Shared plumbing every hook imports: reads the harness's JSON from stdin, emits JSON back for deny, block or context decisions, and resolves the project version; import-only, no side effects on its own.
+DOES: Adds two MODES_DEFAULT keys: compact_gate off and compact_gate_ceiling 850000.
+FLAG: Default off, nothing else changed in the kit file (the install twin is adapted and differs by design).
+
+### 2026-11-29 02:22 | hooks/rootstock_modes.json | GREEN | sonnet-flag-1129b | WS1 | 3054c834
+SAYS: (no PURPOSE line)
+DOES: Adds compact_gate off and compact_gate_ceiling 850000 with their old-way notes.
+FLAG: Shipped value is off; the file parses and matches _hooklib defaults.
+
+### 2026-11-29 02:22 | hooks/settings.json | GREEN | sonnet-flag-1129b | WS1 | ed3e9527
+SAYS: (no PURPOSE line)
+DOES: Adds one PostCompact entry that runs tools/hooks/post_compact.py with a 20 second timeout.
+FLAG: Only change in the diff; the file now holds 19 hook command entries, matching the docs.
+
+### 2026-11-29 02:22 | reference tools/compact_gate.py | GREEN | sonnet-flag-1129b | WS1 | 0040d6f3
+SAYS: marks a session READY for one compaction (--ready --handoff FILE), withdraws that mark, shows the gate's state, builds a mechanical digest of this session's transcript for a cheaper employee who writes the handoff (--digest), is the ONE overnight switch (--overnight on|off|status: the gate, the floor and the ledger's window line together), and holds the pure decide() the PreCompact hook calls: OFF, ALLOWED-MANUAL, ALLOWED-READY, ALLOWED-CEILING or REFUSED, with the standing or handoff instructions text that becomes the summary's guidance.
+DOES: Marks a session ready for one compaction (refuses a handoff over 8,000 chars), withdraws, shows status, digests the transcript, holds decide(), and the overnight on/off/status switch over modes file, autoCompactWindow and window ledger.
+FLAG: Selftest 0 failed, identical to tools copy. Off restores the owner's prior value or no key; unparsable settings are never rewritten; no deletion. Only prose, not code, keeps a model from running --overnight on.
+
+### 2026-11-29 02:22 | reference tools/segment_ledger.py | GREEN | sonnet-flag-1129b | WS1 | 05815098
+SAYS: Cut every session transcript into SEGMENTS, the stretches between two context resets (a /clear starts a new transcript, a compaction goes on inside the same one), and write one line per segment with what it cost and how it went, labelled by how it was opened and how it was closed, so the two reset methods can be compared on cost, savings, benefits and downfalls. The overnight segments get their own file.
+DOES: Reads transcripts and ledgers, regenerates docs/history/segment_runs.txt and overnight_runs.txt whole, appends one line per run to segment_ledger_runs.txt; --compare prints a table.
+FLAG: Matches PURPOSE; the third file (segment_ledger_runs.txt) is named in the docstring but not in the PURPOSE line. Selftest passes.
+
+### 2026-11-29 02:22 | reference tools/readme_lint.py | GREEN | sonnet-flag-1129b | WS1 | d7531c93
+SAYS: Derives every countable README fact (laws, skills, hooks, reference tools, the box table, version, the graft README line, number word claims, prose claims) from the kit folder itself and compares it with what the public README says (README.md and README_FULL.md read as one text since kit v1.60; the version line and the box must sit in README.md itself), ledgering PASS, FAIL or SKIP each run.
+DOES: README lint; the one changed claim now requires the text 'all nineteen entries' for the settings-files claim.
+FLAG: README.md line 64 and README_FULL.md line 705 carry nineteen; matches the 19 entries counted in hooks/settings.json.
+
+### 2026-11-29 02:22 | skills/overnight/SKILL.md | GREEN | sonnet-flag-1129b | WS1 | 60cd2ca0
+SAYS: Turn overnight mode on, off, or show it: one command sets the compaction gate, the floor from which the harness may ask for a compaction, and the window line the segment ledger reads; one command puts all three back.
+DOES: Instructs how to switch overnight mode on, off or status via compact_gate.py and what to read in the morning, owner-only.
+FLAG: Numbers (850,000; 250,000), ledger file names, four lines of --overnight output and 'OVERNIGHT is OFF' match the code.
+
+### 2026-11-29 02:22 | HOOKS_METHOD.md | YELLOW | sonnet-flag-1129b | WS1 | e68b4ad1
+SAYS: Documents the harness hooks, session start, prompt, stop, compaction, and tool-call guards, that enforce CLAUDE.md's laws mechanically instead of relying on the manager's memory, plus the hook contract and the kit's hook roster.
+DOES: Documents the gate in item 4, adds item 4a post_compact, and raises the hook counts to seventeen scripts and nineteen entries.
+FLAG: Counts verified (17 scripts, 19 entries). Says a typed /compact always passes, which pre_compact.py's except branch does not guarantee; it also omits that an unreadable context size is refused. Fix the two sentences or fix the code.
+
+### 2026-11-29 02:22 | SKILLS.md | GREEN | sonnet-flag-1129b | WS1 | 687a4076
+SAYS: The skills shelf: catalogs each ritual, standup, checkpoint, ship, brief, runaway, preserve, intent, correct, flag, overnight, as an invocable Claude Code skill in .claude/skills/, so a ritual runs from a script instead of from memory.
+DOES: Adds /overnight to the shelf and the PURPOSE list and notes ten skills.
+FLAG: skills/ holds 10 directories; description matches the skill.
+
+### 2026-11-29 02:22 | WORKFLOW_METHOD.md | GREEN | sonnet-flag-1129b | WS1 | 98557ed8
+SAYS: A portable process registry method: every repeatable multi-step process gets one runbook entry, WHEN, STEPS, VERIFY, in a single registry file, so the choreography between scripts and ledgers is never lost to context clearing or memory.
+DOES: Adds the registry entry 'Hand off and mark ready to compact' with steps, the 7,500 and 8,000 limits, and VERIFY.
+FLAG: Limits match HANDOFF_MAX; only walked while the mode is on.
+
+### 2026-11-29 02:22 | UPGRADES.md | YELLOW | sonnet-flag-1129b | WS1 | b33bfcad
+SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
+DOES: Adds the v1.68 entry: home mode for the lesson book plus overnight mode with WHAT, CARRIES, GRAFT and VERIFY.
+FLAG: All numbers, file names and quoted selftest endings verified. Same overstatement as HOOKS_METHOD: 'A typed /compact always passes' fails in gate_main's except branch, and the unreadable-context case is refused, not allowed. Clarify or fix the code.
+
+### 2026-11-29 02:25 | hooks/pre_compact.py | GREEN | sonnet-flag-1129b | WS1 | 425dd858
+SAYS: PreCompact hook that appends one ledger line per compaction (when, workstation, version, manual or auto trigger, context load, unbanked task count) to docs/history/compact_runs.txt, and on an auto trigger tells the manager the session_start hook will re-inject the standup digest right after; also clears diet_guard's RE-READ marks for this session (via forget_session_reads(), imported defensively) since a compaction empties what was "already in context."; with the modes key compact_gate = "on" (THE COMPACTION GATE, 2026-11-29) it refuses every automatic compaction (exit 2) until tools/compact_gate.py --ready names a handoff, then allows it and prints the handoff form as the summary's instructions, and ledgers every request in docs/history/compact_gate_runs.txt.
+DOES: Ledgers every compaction as before; with compact_gate on refuses automatic ones (exit 2) unless a ready handoff exists, the size is at or above the ceiling, or the size is unknown; typed ones always pass, also when the gate throws via verdict_on_error.
+FLAG: Earlier YELLOW reasons gone: gate_main except branch now calls verdict_on_error (manual passes, None size allows); decide() allows unknown size. A known size below the ceiling with no ready marker is refused on both the normal and error paths. Selftest 0 failed.
+
+### 2026-11-29 02:25 | reference tools/compact_gate.py | GREEN | sonnet-flag-1129b | WS1 | 82cfd73b
+SAYS: marks a session READY for one compaction (--ready --handoff FILE), withdraws that mark, shows the gate's state, builds a mechanical digest of this session's transcript for a cheaper employee who writes the handoff (--digest), is the ONE overnight switch (--overnight on|off|status: the gate, the floor and the ledger's window line together), and holds the pure decide() the PreCompact hook calls: OFF, ALLOWED-MANUAL, ALLOWED-READY, ALLOWED-CEILING or REFUSED, with the standing or handoff instructions text that becomes the summary's guidance.
+DOES: Ready marker (refuses handoff over 8,000 chars), withdraw, status, digest, the overnight switch, and decide() which now treats an unknown context size like the ceiling for an unready automatic request.
+FLAG: Change matches the owner's rule (nothing unready below a KNOWN ceiling); selftest 0 failed and identical to tools copy.
+
+### 2026-11-29 02:25 | hooks/session_start.py | GREEN | sonnet-flag-1129b | WS1 | dcce2c95
+SAYS: SessionStart hook that runs tools/standup.py and injects its digest into the manager's context on startup, resume, /clear and after a compaction, with a header telling the manager not to re-run standup and how to relay the last exchange; also runs the session group itself when it has not run today (THE LOOP LAW) and ledgers the digest's byte size; on a same-day resume it injects one pointer line instead of the digest (resume_digest = full in the modes file restores the old way); past the harness's 10,000-char injection cap it parks whole sections in .claude/standup_tail.txt in a fixed order and ends the head with a DIGEST TAIL line naming them (THE CAP SPLIT, kit v1.61; digest_cap_split = false injects the whole text, the old way); after a compaction with the modes key compact_gate = "on" and a consumed handoff marker, puts the handoff file's text FIRST, word for word, under one heading and counts it against the cap before any digest section (THE COMPACTION GATE, 2026-11-29).
+DOES: Unchanged standup injection except source compact with gate on and a consumed marker: handoff first and whole, digest parked whole; if the tail file is unwritable the handoff alone is injected with one line saying the digest was left out.
+FLAG: Earlier small gap closed: handoff of 8,000 chars plus heading plus that line is about 8,336 chars, under INJECT_CAP 9500. Selftest 0 failed.
+
+### 2026-11-29 02:25 | hooks/post_compact.py | GREEN | sonnet-flag-1129b | WS1 | 82212949
+SAYS: PostCompact hook that saves each compaction's summary to docs/history/compactions/ with a four line header and appends one line to docs/history/compact_summaries.txt (date time | ws | session 8 | trigger | summary chars | ~tokens | handoff chars | HANDOFF KEPT yes/no/none); never prints, never fails the turn.
+DOES: Saves each compaction's summary to docs/history/compactions/ and appends one line to docs/history/compact_summaries.txt; prints nothing, swallows errors.
+FLAG: Only the docstring version label changed (now v1.68); behavior unchanged, selftest 0 failed.
+
+### 2026-11-29 02:25 | reference tools/segment_ledger.py | GREEN | sonnet-flag-1129b | WS1 | 3972a9a1
+SAYS: Cut every session transcript into SEGMENTS, the stretches between two context resets (a /clear starts a new transcript, a compaction goes on inside the same one), and write one line per segment with what it cost and how it went, labelled by how it was opened and how it was closed, so the two reset methods can be compared on cost, savings, benefits and downfalls. The overnight segments get their own file, and each run appends one line to its own run ledger.
+DOES: Reads transcripts and ledgers, regenerates segment_runs.txt and overnight_runs.txt, appends one line per run to segment_ledger_runs.txt, --compare prints a table.
+FLAG: PURPOSE now names the run ledger; earlier note resolved. Selftest passes.
+
+### 2026-11-29 02:25 | skills/overnight/SKILL.md | GREEN | sonnet-flag-1129b | WS1 | 022caf3f
+SAYS: Turn overnight mode on, off, or show it: one command sets the compaction gate, the floor from which the harness may ask for a compaction, and the window line the segment ledger reads; one command puts all three back.
+DOES: Instructs how to switch overnight mode on, off or status, owner-only, and what to read in the morning.
+FLAG: Ceiling sentence (lines 23-26) and morning step 3 (lines 65-67, 'ctx ?' against a number) match decide() and the ledger's ctx field.
+
+### 2026-11-29 02:25 | HOOKS_METHOD.md | GREEN | sonnet-flag-1129b | WS1 | c0f9c779
+SAYS: Documents the harness hooks, session start, prompt, stop, compaction, and tool-call guards, that enforce CLAUDE.md's laws mechanically instead of relying on the manager's memory, plus the hook contract and the kit's hook roster.
+DOES: Documents the gate in item 4, post_compact as 4a, and the hook counts of seventeen scripts and nineteen entries.
+FLAG: YELLOW reason gone: it now says a typed /compact passes even when the gate throws, an unreadable size allows, any other error refuses; matches verdict_on_error and decide().
+
+### 2026-11-29 02:25 | UPGRADES.md | GREEN | sonnet-flag-1129b | WS1 | 4b7efb98
+SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
+DOES: Adds the v1.68 entry: lesson book home mode and overnight mode with WHAT, CARRIES, GRAFT, VERIFY.
+FLAG: YELLOW reason gone: THE GATE paragraph now matches the code on typed, unknown size and error paths; numbers and quoted endings still hold.

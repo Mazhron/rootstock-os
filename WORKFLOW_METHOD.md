@@ -285,3 +285,45 @@ See also: tools/keepwarm.py; docs/history/keepwarm_runs.txt;
 docs/history/cache_misses.txt; tools/usage_report.py (the pricing law);
 tools/hooks/prompt_gauge.py (the exclusion); .claude/skills/checkpoint
 (step 6, ARM THE KEEP-WARM).
+
+## Hand off and mark ready to compact (the compaction gate, kit v1.68)
+
+Tags: workflows, compaction, overnight | The kit's entry for unattended work: a finished task, a handoff a cheap employee writes, the ready mark, and what to read after the compaction
+
+Copy the entry below into the project's WORKFLOWS.md when the install
+takes overnight mode (UPGRADES.md v1.68). It is only walked while the
+mode is on (the /overnight skill); attended work keeps the checkpoint and
+/clear.
+
+WHEN: compact_gate is "on" in .claude/rootstock_modes.json, a task is
+finished, and the session should be allowed to shrink. Never mid-task:
+the gate exists so nothing is cut while a task is open.
+EFFORT: low
+STEPS:
+1. Checkpoint like always (/checkpoint): the day file is the lossless
+   record, the handoff is only what the next stretch needs.
+2. `python tools/compact_gate.py --digest > docs/history/handoffs/<date>-<session 8>-digest.txt`.
+3. Brief ONE cheap employee (/brief) to write
+   docs/history/handoffs/<date>-<session 8>-<n>.md from the digest plus
+   the manager's own notes: the task, what is verified, what is owed next
+   in order, the open questions with their recommended answers, the
+   owner's rulings word for word, the files in play. Under 7,500
+   characters; `--ready` refuses a file past 8,000.
+4. Read the handoff whole. It is the only thing that comes back word for
+   word, so a wrong line in it is a wrong belief afterwards. Mark ready
+   right after writing it: a handoff that waits goes stale, and the
+   summary has to correct it.
+5. `python tools/compact_gate.py --ready --handoff <that file> --task "<name>"`.
+   The next compaction the harness asks for is allowed, steered by the
+   handoff; until then every automatic one is refused. `--withdraw` takes
+   the mark back.
+6. After the compaction: the handoff arrives first in the session start
+   injection, under "== THE HANDOFF". Read
+   docs/history/compact_summaries.txt (HANDOFF KEPT) and carry on from
+   the handoff's "owed next" list.
+VERIFY: `python tools/compact_gate.py --status`; the last line of
+docs/history/compact_gate_runs.txt reads ALLOWED-READY and names the
+handoff; `python tools/segment_ledger.py --compare` counts the segment.
+See also: skills/overnight/SKILL.md; hooks/pre_compact.py;
+hooks/post_compact.py; hooks/session_start.py; reference
+tools/compact_gate.py; reference tools/segment_ledger.py.

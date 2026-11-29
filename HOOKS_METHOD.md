@@ -72,7 +72,7 @@ and an UPGRADES entry.
   prompt, stop, compact and shell-command hooks; a PostToolUse hook on
   every Write/Edit must stay a pattern match with no heavy imports.
 
-## The kit hooks (hooks/ - sixteen scripts + _hooklib + settings.json; the sixteenth, lesson_guard.py, is Tier 4b below)
+## The kit hooks (hooks/ - seventeen scripts + _hooklib + settings.json; the sixteenth, lesson_guard.py, is Tier 4b below; the seventeenth, post_compact.py, is 4a in Tier 1)
 
 TIER 1 - the resumption + checkpoint loop:
 1. `session_start.py` (SessionStart, all sources): runs the standup
@@ -175,7 +175,27 @@ TIER 1 - the resumption + checkpoint loop:
    / door over the replayed prompts.
 4. `pre_compact.py` (PreCompact): one ledger line per compaction
    (when/WS/version/manual-auto/context/unbanked tasks) in
-   docs/history/compact_runs.txt; a system message on auto.
+   docs/history/compact_runs.txt; a system message on auto. THE
+   COMPACTION GATE (kit v1.68, off by default): with "compact_gate" on
+   in the modes file it refuses every automatic compaction (exit 2)
+   until `tools/compact_gate.py --ready --handoff <file>` has marked the
+   session ready, then prints the handoff as the summary's instructions;
+   a typed /compact always passes, also when the gate itself throws;
+   at "compact_gate_ceiling", or when the context size cannot be read,
+   an unready one is allowed, because a refusal near the model's limit
+   fails the request; any other error in the gate refuses. The context
+   size comes from the hook's own
+   transcript_path. One line per request in
+   docs/history/compact_gate_runs.txt. The /overnight skill is the
+   switch.
+4a. `post_compact.py` (PostCompact, Full level; kit v1.68): side effects
+   only. Saves the summary the harness wrote to
+   docs/history/compactions/ and one line to
+   docs/history/compact_summaries.txt saying whether the handoff's text
+   is in it (HANDOFF KEPT yes, no or none). On source compact
+   `session_start.py` then puts the handoff first in its injection,
+   whole, and parks the whole digest in the tail file when both do not
+   fit under the cap.
 5. `lesson_advisor.py` (Stop; kit v1.26, THE LESSON LOOP, the CEO's ask
    2026-09-20: "something to push you to write what you learned, as
    well as push you to add to the knowledge base"): the checkpoint
@@ -771,7 +791,7 @@ the ledgers argue for first.
    session loop (session_start, prompt_gauge, stop_tick, pre_compact,
    session_end), the three safety guards (bash, preserve, diet) and the
    delegation pair (brief_guard, delegation_auditor); hooks/settings.json
-   is all eighteen. The install stamp carries `| level: <name>`; a
+   is all nineteen. The install stamp carries `| level: <name>`; a
    level moves up by merging the next file's entries and running the
    front-door steps it adds, never by a reinstall.
 3. Gitignore `.claude/hooks_state.json` and `.claude/settings.local.json`.

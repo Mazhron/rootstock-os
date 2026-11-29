@@ -1,7 +1,7 @@
 # SKILLS.md - the skills shelf (PORTABLE, part of the future-project kit)
 
 PURPOSE: The skills shelf: catalogs each ritual, standup, checkpoint, ship,
-  brief, runaway, preserve, intent, correct, flag, as an invocable Claude Code
+  brief, runaway, preserve, intent, correct, flag, overnight, as an invocable Claude Code
   skill in .claude/skills/, so a ritual runs from a script instead of from
   memory.
 INTENT: Mazhron's ruling 2026-09-03: rituals that live only as law text get
@@ -52,6 +52,15 @@ the skills operationalize).
   (`--selftest`), and commits `.claude/fanout_limits.json` - the tuned
   numbers travel with the repo and survive a kit graft. Only the owner
   invokes it to raise a limit; the manager never does on its own.
+- **/overnight** - the one switch for unattended work (Mazhron
+  2026-11-29: "I don't want this on all the time, I prefer having a human
+  in the loop and /clear while I'm here. It's only meant for overnight
+  work."). On: `tools/compact_gate.py --overnight on` sets the compaction
+  gate, the floor from which the harness may ask, and the ledger's window
+  line; every automatic compaction is then refused until a task is
+  finished and a handoff is written. Off puts all three back and reads
+  the night's evidence. Only the owner turns it on; with it off the kit
+  changes no harness default.
 - **/preserve** - THE PRESERVATION LAW's front (Mazhron 2026-09-11: the
   law lived in prose plus three loose scripts). Takes a target and offers
   the three lawful moves in order: RETIRE a file (`tools/retire.py`, to
@@ -154,3 +163,6 @@ Everwood-specific except named examples (marked "in Everwood").
   session open (WORKFLOWS "Keep the cache warm across a pause"; the old
   WHEN line, never after a checkpoint, kept on record in the entry).
   Nine skills, unchanged count.
+- 2026-11-29 (kit v1.68): /overnight added, the front of the one overnight
+  switch (the compaction gate, the floor, the ledger's window line). Ten
+  skills.

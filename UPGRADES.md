@@ -8,7 +8,7 @@ INTENT: an installed Rootstock is an adaptation, not a copy, so the kit must
   never update a project by overwriting its files; this log is the one place
   updates travel as grafts instead.
 
-CURRENT KIT VERSION: **v1.67** (this file is the single source of truth for
+CURRENT KIT VERSION: **v1.68** (this file is the single source of truth for
 the kit's version; entries below are append-only, oldest first).
 
 Search keys: updates, upgrade, graft, version, pull changes, kit update.
@@ -3094,3 +3094,164 @@ line; in the kit repo `python "reference tools/release_kit.py" --check`
 prints a CARRIES CHECK line ending "unnamed 0".
 README: README.md (the version line); none else, the six switches are
 named here and in the modes file.
+
+### v1.68 - 2026-11-29 - The lesson book lives in the kit repo, and overnight mode: a gate on automatic compaction, off unless its owner turns it on
+WHAT: THE LAST THING STILL MADE IN THE ORIGIN. Kit v1.63 made this repo
+the kit's source for its method files, hooks and tools. The lesson book
+did not move with them: knowledge/lessons/, knowledge/MANIFEST.md and the
+LESSONS.md pointer index stayed copies generated in the origin project
+from its one whole LESSONS.md, and each carried a line saying "edit the
+origin's entry, never this copy". So a lesson learned while working on
+the kit had nowhere to go from that session. It was parked in a note and
+waited for someone to open the origin; four were parked between
+2026-11-16 and 2026-11-27. A flag pass had already called that header
+line wrong advice. The CEO, 2026-11-29: "We don't want Everwood to be the
+point of truth. This folder is supposed to be."
+THE HOME MODE. split_knowledge.py now runs in one of two modes and picks
+by where it stands (is_home: a "reference tools" folder, a
+knowledge/lessons folder, and no kit folder to derive into). In the kit
+repo the files in knowledge/lessons/ ARE the book. A lesson is written
+straight into the file of its domain, and the script regenerates only
+what is counted from the entries: each file's header (the count, the tag
+names), the manifest's rows and the pointer index. It carries every
+file's text from its first `## ` line on as it stands, so no entry is
+rewritten, and it keeps the name each header's INTENT line was published
+with. An entry whose Tags name another domain than its file is said in a
+NOTE line and left where it was written; a file with no entry is skipped.
+In a bare clone it writes no ledger (docs/history is an install's
+folder). A project that keeps one whole LESSONS.md beside a kit folder
+runs the older mode, unchanged; its output is the same as before.
+THE HEADERS. Line 2 of each lesson file now reads "THE SOURCE: a lesson
+is written in this file" where it said GENERATED, and the pointer index
+says the lesson files are the source. A lesson from outside still arrives
+through community/inbox/.
+FOUR LESSONS, written into knowledge/lessons/harness.md the day the book
+came home (70 entries there now, 78 in all): a graft entry's sentence
+about what the old code did is run on the old code; a dead link the
+checker's tokenizer made is fixed in the tokenizer, never by rewording
+the line; a prompt hook that measures the idle gap reads the last
+ASSISTANT record; a proof command that carries a marker a hook rewrites
+is run alone. One NUANCE in the per-file merge entry is marked superseded
+for the kit repo.
+OVERNIGHT MODE, OFF BY DEFAULT. The harness, not the manager, starts a
+compaction, and its own summary decides what survives. The CEO,
+2026-11-29: "I want whatever Claude is running at the time to decide what
+it should have in it's context (via a cheaper sub-agent), checkpoint like
+always, then choose to compact on it's own when it's completed a task and
+has recorded the context that it needs saved." And: "I don't want this on
+all the time, I prefer having a human in the loop and /clear while I'm
+here. It's only meant for overnight work." With "compact_gate" off, the
+shipped value, nothing changes: pre_compact.py ledgers a compaction as
+before and no harness default is touched for anyone.
+THE GATE. With it on, pre_compact.py refuses every automatic compaction
+(exit 2) until the manager has run `compact_gate.py --ready --handoff
+<file>` on a handoff of 8,000 characters or fewer. The next request is
+then allowed, and the handoff, under a short instruction to reproduce it
+word for word, becomes the summary's instructions. A typed /compact
+always passes, also when the gate itself throws. At
+"compact_gate_ceiling" (850,000 context tokens), or when the context
+size cannot be read (it may be a large one), an unready request is
+allowed with the standing instructions, because a refusal near the
+model's limit fails the request. Any other error in the gate refuses.
+The context size is
+read from the hook's own transcript_path, so a second session open on the
+same project does not answer for the first. Every request and its verdict
+is one line in docs/history/compact_gate_runs.txt.
+THE TWO NETS. post_compact.py (new, PostCompact, Full level) saves the
+summary to docs/history/compactions/ and writes one line to
+docs/history/compact_summaries.txt saying whether the handoff's text is
+in it (HANDOFF KEPT). session_start.py, on source compact with a marker,
+puts the handoff first in its injection, whole; when the digest's
+never-moved sections do not fit beside it under the cap, the whole digest
+is parked in .claude/standup_tail.txt and one pointer line stands in.
+THE SWITCH. `compact_gate.py --overnight on|off|status` is the one
+switch. On sets three things: the gate in .claude/rootstock_modes.json
+(the value changed in place), a floor in .claude/settings.local.json
+("autoCompactWindow", 250,000 by default: the size from which the harness
+may ASK, the gate still decides), and a window line in
+docs/history/overnight_windows.txt. Off puts back what was there before:
+the owner's own value, or no key. The /overnight skill is its front, and
+only the owner turns it on.
+THE LEDGER. segment_ledger.py (new) cuts each transcript into segments,
+the stretch between two context resets, and writes one line per segment
+(tokens, prompts, tool calls, employees, corrections, how it was closed)
+to docs/history/segment_runs.txt, the overnight ones to
+docs/history/overnight_runs.txt. `--compare` sets the segments closed by
+/clear beside those closed by a compaction.
+WHAT ONE TRIAL PROVED AND DID NOT (2026-11-29, one typed /compact at
+about 374k context tokens). Proved: a handoff of 7,931 characters came
+back word for word, the summary was saved and marked kept, and the
+context fell to about 70k. Found and repaired: the session start
+injection had cut the handoff to nothing, because the digest and the
+handoff shared one cap. NOT PROVEN: the refusal of a request the harness
+itself made, and how soon the harness asks again; for that case the hook
+has only been fired by hand. An install's first overnight run is that
+trial, and the skill's morning steps read its evidence.
+v1.67 WAS NEVER TAGGED. Its files reached the main branch in a
+checkpoint commit and no release ran, so this version's tag is the first
+to carry them. Its entry above stands as written and its CARRIES are
+named again below, because the carries gate reads the files changed
+since the last tag (v1.66).
+CARRIES: reference tools/split_knowledge.py (is_home, domain_head,
+build_home, misfiled, generate_home, _apply, _who, the two modes in
+main, the home cases of the selftest, PURPOSE); knowledge/lessons/harness.md
+(line 2, PURPOSE, four entries, one NUANCE); knowledge/lessons/godot.md
+and knowledge/lessons/2d.md (line 2, PURPOSE); knowledge/MANIFEST.md
+(the GENERATED line, the sizes, the harness count); LESSONS.md (PURPOSE,
+the pointer entry, four headings). Overnight mode: hooks/pre_compact.py
+(gate_main, own_context, the gate cases of the selftest);
+hooks/post_compact.py (new); hooks/session_start.py (handoff_block,
+build_with_handoff, parked_digest_line, five selftest cases);
+hooks/settings.json (the PostCompact entry); hooks/_hooklib.py and
+hooks/rootstock_modes.json (the keys compact_gate and
+compact_gate_ceiling, both also named under v1.67 below); reference
+tools/compact_gate.py (new); reference tools/segment_ledger.py (new);
+skills/overnight/SKILL.md (new); HOOKS_METHOD.md (item 4, item 4a, the
+count); SKILLS.md (the shelf line); WORKFLOW_METHOD.md (the handoff
+entry); README_FULL.md (ten rituals, seventeen hooks, nineteen settings
+entries, the compaction bullet); reference tools/readme_lint.py (the one
+claim that names the hook and entry counts). From v1.67, first tagged
+here:
+hooks/_hooklib.py; hooks/rootstock_modes.json; hooks/prompt_gauge.py;
+reference tools/wiki_heat.py; reference tools/standup.py; reference
+tools/release_kit.py; reference tools/check_wiki_links.py; reference
+tools/route_index.py; GODOT_FIELD_NOTES.md; CONTRIBUTING.md.
+GRAFT: nothing to merge in most installs. A project's own LESSONS.md is
+its book and stays so; the home mode never runs outside the kit repo. To
+take the four lessons, read their headings in LESSONS.md's pointer index
+and copy the entries that fit the project from knowledge/lessons/harness.md
+into the project's own book, under its lesson law. A project that carries
+tools/split_knowledge.py takes the new file whole (it had no CONFIG edits
+in any install known) and re-runs its selftest. The origin project stops
+feeding the kit's knowledge files: its book is its own, and a lesson it
+learns that the kit should carry comes in as a contribution like any
+other project's.
+GRAFT, OVERNIGHT MODE (optional, Full level; an install that takes none
+of it keeps working as before). Copy hooks/pre_compact.py,
+hooks/post_compact.py and hooks/session_start.py to tools/hooks/ (a
+session_start.py with local edits: merge handoff_block,
+build_with_handoff and parked_digest_line and the branch in main that
+calls them); copy reference tools/compact_gate.py and reference
+tools/segment_ledger.py to tools/; copy skills/overnight/ to
+.claude/skills/overnight/. Add the PostCompact entry of
+hooks/settings.json to .claude/settings.json. Add "compact_gate": "off"
+and "compact_gate_ceiling": 850000 to .claude/rootstock_modes.json, and
+the same two defaults to the MODES table of tools/hooks/_hooklib.py. Add
+tools/segment_ledger.py to the runner's metrics group. Copy the entry
+"Hand off and mark ready to compact" from WORKFLOW_METHOD.md into
+WORKFLOWS.md. Nothing turns on: the mode starts at the owner's word,
+through /overnight on. The handoffs, ledgers and saved summaries are the
+install's own and are never published.
+VERIFY: `python tools/split_knowledge.py --selftest` ends "SELFTEST PASS
+(34 check(s), 0 fail(s))"; in the kit repo `python "reference
+tools/split_knowledge.py" --check` prints "knowledge split: in step with
+knowledge/lessons/" and line 2 of knowledge/lessons/harness.md begins
+"THE SOURCE:". Overnight mode: `python tools/hooks/pre_compact.py
+--selftest`, `python tools/hooks/post_compact.py --selftest`, `python
+tools/hooks/session_start.py --selftest` and `python
+tools/compact_gate.py --selftest` each end "0 failed"; `python
+tools/segment_ledger.py --selftest` prints "segment_ledger selftest
+passed"; `python tools/compact_gate.py --overnight status` prints
+"OVERNIGHT is OFF" and no UNEVEN line.
+README: README.md (the version line; ten skills with /overnight;
+seventeen hooks; 46 reference tools).
