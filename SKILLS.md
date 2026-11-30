@@ -93,6 +93,16 @@ the skills operationalize).
   itself at every reply, and shell guards refuse what the laws forbid. A
   ritual that CAN be mechanical becomes a hook, not a longer skill.
 
+- **/ckm** - the Claude Knowledge Matrix (Mazhron 2026-11-29: "Each
+  project will use it's own knowledge and md files, but can add to and
+  look at the central intelligence"). The front of tools/ckm.py: say
+  whether this machine has a CKM, search it, file an entry (knowledge,
+  lessons, workflows or rulings, by domain) in the same turn a thing
+  worth keeping was written, without asking, mark an entry + or - or
+  correct it, handle REWRITE DUE at three failures, sync between
+  machines, and set it up at the owner's word. Optional: a machine
+  without a CKM gets one "not set up" line. CKM_METHOD.md is the method.
+
 - **/flag** - the purpose audit (Mazhron 2026-09-13: "Claude should
   always read-only -> Flag -> Explain"). One kit thing at a time: read it
   without editing, compare what its PURPOSE line says with what it does,
@@ -168,3 +178,6 @@ Everwood-specific except named examples (marked "in Everwood").
 - 2026-11-29 (kit v1.68): /overnight added, the front of the one overnight
   switch (the compaction gate, the floor, the ledger's window line). Ten
   skills.
+- 2026-11-30 (kit v1.71): /ckm added, the front of the Claude Knowledge
+  Matrix (tools/ckm.py, CKM_METHOD.md): search, file, mark, sync, set up.
+  Eleven skills.

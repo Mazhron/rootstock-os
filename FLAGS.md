@@ -33,7 +33,7 @@ tools/format_lint.py (the header the SAYS line comes from); skills/flag
 ## The tally (generated - never hand-edit this block)
 
 <!-- tally:start -->
-Updated 2026-11-29 13:01 | items 117 | GREEN 104 | YELLOW 13 | RED 0 | unflagged 0 | stale 0
+Updated 2026-11-30 00:15 | items 120 | GREEN 107 | YELLOW 13 | RED 0 | unflagged 0 | stale 0
 
 | item | flag | state | by | when |
 |---|---|---|---|---|
@@ -45,20 +45,21 @@ Updated 2026-11-29 13:01 | items 117 | GREEN 104 | YELLOW 13 | RED 0 | unflagged
 | .github/ISSUE_TEMPLATE/lesson.yml | YELLOW | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | .github/PULL_REQUEST_TEMPLATE.md | YELLOW | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | .github/workflows/contribution-lint.yml | YELLOW | ok | fable | 2026-10-13 14:13 |
-| 0 - READ ME FIRST.md | GREEN | ok | sonnet-flag-1129f | 2026-11-29 12:55 |
+| 0 - READ ME FIRST.md | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:12 |
+| CKM_METHOD.md | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:15 |
 | CLICKER_DESIGN_NOTES.md | GREEN | ok | sonnet-fmt4 | 2026-09-13 11:50 |
 | CONTRIBUTING.md | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
 | GODOT_FIELD_NOTES.md | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
 | HOOKS_METHOD.md | GREEN | ok | sonnet-flag-1129f | 2026-11-29 12:51 |
 | INTENT_METHOD.md | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:47 |
-| LESSONS.md | GREEN | ok | sonnet-flag-1129f | 2026-11-29 12:51 |
+| LESSONS.md | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:12 |
 | REPORTING_METHOD.md | GREEN | ok | fable | 2026-10-06 11:21 |
 | SECURITY.md | GREEN | ok | fable (author, v1.63) | 2026-11-15 15:07 |
 | SECURITY_KNOWLEDGE.md | GREEN | ok | sonnet-flag-1126b | 2026-11-26 22:16 |
 | SECURITY_METHOD.md | GREEN | ok | sonnet-flag-1126 | 2026-11-26 11:32 |
-| SKILLS.md | GREEN | ok | sonnet-flag-1129f | 2026-11-29 12:51 |
+| SKILLS.md | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:12 |
 | SUBAGENT_METHOD.md | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
-| UPGRADES.md | GREEN | ok | sonnet-flag-1129f | 2026-11-29 13:01 |
+| UPGRADES.md | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:15 |
 | WIKI_METHOD.md | GREEN | ok | sonnet-flag-1126 | 2026-11-26 11:32 |
 | WORKED_EXAMPLE.md | GREEN | ok | fable | 2026-10-15 22:06 |
 | WORKFLOW_METHOD.md | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:22 |
@@ -83,7 +84,7 @@ Updated 2026-11-29 13:01 | items 117 | GREEN 104 | YELLOW 13 | RED 0 | unflagged
 | hooks/post_compact.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
 | hooks/pre_compact.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
 | hooks/preserve_guard.py | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:48 |
-| hooks/prompt_gauge.py | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:49 |
+| hooks/prompt_gauge.py | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:12 |
 | hooks/rootstock_modes.json | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:22 |
 | hooks/session_end.py | YELLOW | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
 | hooks/session_start.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
@@ -92,16 +93,17 @@ Updated 2026-11-29 13:01 | items 117 | GREEN 104 | YELLOW 13 | RED 0 | unflagged
 | hooks/settings.standard.json | GREEN | ok | sonnet-flag-1129c | 2026-11-29 11:12 |
 | hooks/stop_tick.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
 | hooks/verify_advisor.py | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:48 |
-| knowledge/MANIFEST.md | GREEN | ok | sonnet-flag-1129f | 2026-11-29 12:51 |
+| knowledge/MANIFEST.md | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:12 |
 | knowledge/lessons/2d.md | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
 | knowledge/lessons/godot.md | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
-| knowledge/lessons/harness.md | GREEN | ok | sonnet-flag-1129f | 2026-11-29 12:51 |
+| knowledge/lessons/harness.md | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:12 |
 | reference tools/_ledger.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/backup_push.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/big_reads.py | GREEN | ok | sonnet-fmt2 | 2026-09-13 11:50 |
 | reference tools/check_claude_md.py | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:48 |
 | reference tools/check_wiki_links.py | GREEN | ok | sonnet-flag-1129c | 2026-11-29 11:08 |
 | reference tools/checkpoint.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
+| reference tools/ckm.py | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:15 |
 | reference tools/cold_shelf.py | GREEN | ok | sonnet-cd1 | 2026-09-14 15:40 |
 | reference tools/compact_gate.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
 | reference tools/contribution_lint.py | GREEN | ok | sonnet-flag-1013d | 2026-10-13 14:09 |
@@ -131,7 +133,7 @@ Updated 2026-11-29 13:01 | items 117 | GREEN 104 | YELLOW 13 | RED 0 | unflagged
 | reference tools/retrieval_eval.py | GREEN | ok | sonnet-flag-1116c | 2026-11-16 01:17 |
 | reference tools/rootstock_update_check.py | GREEN | ok | sonnet-flag-1129f | 2026-11-29 13:01 |
 | reference tools/route_index.py | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
-| reference tools/run_all.py | GREEN | ok | sonnet-flag-1116b | 2026-11-16 01:15 |
+| reference tools/run_all.py | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:15 |
 | reference tools/security_audit.py | GREEN | ok | fable | 2026-09-29 14:23 |
 | reference tools/segment_ledger.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
 | reference tools/split_knowledge.py | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
@@ -146,6 +148,7 @@ Updated 2026-11-29 13:01 | items 117 | GREEN 104 | YELLOW 13 | RED 0 | unflagged
 | skills/brief/EMPLOYEE_RULES.md | GREEN | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
 | skills/brief/SKILL.md | GREEN | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
 | skills/checkpoint/SKILL.md | YELLOW | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
+| skills/ckm/SKILL.md | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:15 |
 | skills/correct/SKILL.md | GREEN | ok | sonnet-fmt4 | 2026-09-13 11:48 |
 | skills/flag/SKILL.md | GREEN | ok | fable (author, v1.63) | 2026-11-15 15:07 |
 | skills/intent/SKILL.md | GREEN | ok | sonnet-fmt4 | 2026-09-13 11:48 |
@@ -2874,3 +2877,83 @@ FLAG: Selftest last line PASS. Round four finding (unusual inbox path hidden wit
 SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
 DOES: Graft protocol step 1 defines on, auto, relevant, never; the v1.70 entry documents the on default, brief standup report, --force, the community list with its three printed strings and the left out count, overnight offer, CARRIES, GRAFT and VERIFY.
 FLAG: WHAT (c) now says a file whose path has an unusual shape is not named or fetched and the block says how many were left out, which is what the script does; the false sentence about the lint refusing that name is gone. All earlier findings stay fixed and the sentences I tested are true.
+
+### 2026-11-30 00:12 | reference tools/ckm.py | YELLOW | sonnet-flag-1130a | WS1 | 31767e91
+SAYS: Keep a private, git-shared folder (the CKM) of small text files: an entry (kind knowledge, lessons, workflows or rulings, in a domain) is ONE new file, a mark (+, -, correction, link, archive) on an entry is ONE new file, and both carry the workstation name and a time in their id, so no two machines ever write the same file. This script files an entry (after a duplicate search), files a mark, rebuilds the generated index/ folder, searches the entries from one cached json file, shows an entry with its marks, syncs the folder with its git remote (commit, pull with rebase, push; never a forced push, never a history rewrite) and reports status. For the prompt hook, hook_lines() returns at most three entries that hit a prompt, for the domains the `ckm:` word of the project's CLAUDE.md stamp names (stamp_domains: off, on, or a comma list). It never deletes, moves or rewrites an entry or a mark; only the generated files under index/ are ever rewritten. Every command fails soft (one line, exit 0) when the CKM is not set up on this machine.
+DOES: Files entries and marks as new files in a private git folder, rebuilds index/, searches a cached json, shows entries, syncs with git (add, commit, pull --rebase, push, push -u; never forced, no reset, no abort), reports status, and offers hook_lines and stamp_domains to the prompt hook. No deletion or move code; selftest passes 51 checks. Verified by probe in a throwaway folder.
+FLAG: Matches in substance, four things off. (1) The header says only index/ files are ever rewritten and does not say that ledger_line (lines 913-933) appends to docs/history/ckm_runs.txt and ledger_heads.txt in the CURRENT project on every successful add, mark or sync, a write outside the CKM folder that PURPOSE, CKM_METHOD.md and UPGRADES do not mention: add one sentence to PURPOSE. (2) sync (lines 855-860) runs git status --porcelain through git(), which strips the output, so a first line ' M README.md' becomes 'M README.md' and counts as staged; a hand edit of any tracked non-entry file (README.md, .gitignore, ckm.json) makes sync print COMMIT FAILED with 'no changes added to commit' (reproduced in a throwaway CKM). Repair: read status with out.rstrip() or use 'git diff --cached --quiet' to decide whether to commit. (3) The home path refusal (home_path_hit, lines 709 and 769) checks only title, body and a mark's reason; Keys, Tags, Also and Applies when are not checked (reproduced: keys with a Windows user path were filed), and HOME_RE also refuses an innocent text like github.com/Users/foo/bar. Repair: pass keys, tags, also and applies_when to home_path_hit and anchor the /Users and /home patterns to a start of word. (4) The selftest never exercises COMMIT FAILED, PULL FAILED or PUSH FAILED, a rebase conflict, ledger_line, or a hand-modified tracked file; the exact bug in (2) sits in that gap.
+
+### 2026-11-30 00:12 | CKM_METHOD.md | YELLOW | sonnet-flag-1130a | WS1 | 3e9e92eb
+SAYS: How the Claude Knowledge Matrix (CKM) works: one private git folder outside every project, a clone on each of the owner's machines, where every project files what it learned as one small file per entry (knowledge, lessons, workflows, rulings; then by domain), marks an entry as worked or failed, and searches all of it, so a thing learned in one project is found in the next.
+DOES: The method for the CKM: three tiers, the filing system, marks, reading, writing, sharing between machines, setting up. Every command and flag it names exists in ckm.py; the hook and run_all claims are true (prompt_gauge prints the CKM line after the lessons block; the session group runs ckm.py --sync --quiet and checkpoint runs the session group).
+FLAG: Matches in substance, three overstatements. (1) 'WHAT NEVER GOES IN ... a machine's home path (the tool refuses one; write <home>)' is true only of the title, body and a mark reason; keys, tags, also and applies-when are not checked (ckm.py lines 709, 769). Repair: say 'in the title, body or reason' or fix the tool. (2) 'Sharing it' names NO REMOTE and PULL FAILED only; the tool also prints COMMIT FAILED and PUSH FAILED (ckm.py lines 860, 887), and UPGRADES says so. Repair: add both. (3) 'every add, mark and sync runs it' (the index rebuild, line 119) is not true of a sync that fails or finds no repository (build_index is skipped on lines 849-850, 860, 873, 885, 887). Repair: 'every add, mark and a successful sync'. Also 'PULL FAILED stops and changes nothing more' is true of the tool but a pull --rebase conflict leaves git's own rebase in progress; say so in one clause.
+
+### 2026-11-30 00:12 | skills/ckm/SKILL.md | GREEN | sonnet-flag-1130a | WS1 | 64f091ed
+SAYS: Walk the six moves on the Claude Knowledge Matrix with tools/ckm.py: say whether it is set up, search it, file an entry, mark an entry, sync it between machines, and set it up on a machine.
+DOES: A six-step conversational front for ckm.py: status, search, file, mark, REWRITE DUE handling, sync, set up at the owner's word. Every command, flag and printed line it names exists in ckm.py and CKM_METHOD.md; it never sets up unasked and never deletes.
+FLAG: Does what it says, nothing more. Two small gaps that are not false statements: step 5 relays NO REMOTE and PULL FAILED but not COMMIT FAILED and PUSH FAILED, and step 2 'never a machine path' leans on a tool refusal that is partial (see the ckm.py flag). Fix both with the method file.
+
+### 2026-11-30 00:12 | hooks/prompt_gauge.py | GREEN | sonnet-flag-1130a | WS1 | 93771f2a
+SAYS: UserPromptSubmit hook that prints the checkpoint counter line when a task threshold is crossed (8 tasks DUE, 15 dire) and the context-remaining line on EVERY prompt (a DUE order under 80%; above 80% a plain "context gauge: N% remaining" line, relayed in the reply until the /clear - the CEO 2026-10-12: the hook orders the checkpoint, it does not advise one), plus since 2026-09-13 a KIT UNSYNCED line when a portable original is newer than its kit copy, and since 2026-09-20 the LESSONS line naming the LESSONS.md entries whose Keys match the prompt, so the one right way is read before the first tool call, and since 2026-09-28 the ROUTE line naming the WORKFLOWS.md entries and the reference tools whose heading, WHEN line or Search keys the prompt hits, and since 2026-09-30 a live USAGE WINDOW line (tools/usage_window.py) when the rolling five-hour spend is already most of the seven-day peak; since 2026-10-31 the ROUTE has a ladder face (index lines, existing files, the EFFORT line, the index door once per session) and a classic face, chosen by the modes file, both ledgered. What it writes: MATCHED and ROUTE lines in docs/history/lesson_runs.txt (through tools/lesson_log.py), the index door's once-per-session mark in .claude/route_state.json (through tools/route_index.py) and an ADVISED reading in the usage window's own ledger (tools/usage_window.py). Since kit v1.67 an IDLE line follows the gauge line when the newest ASSISTANT record in the transcript's tail (the last reply) is 55 minutes old or more; a tail with no assistant record gives no line (the prompt cache lasts about an hour; modes key idle_warn, default true). Each line printed is ledgered in docs/history/idle_warn_runs.txt. Since kit v1.71 a CKM block follows the LESSONS line: the entries of the Claude Knowledge Matrix (tools/ckm.py hook_lines) whose Keys, title or Tags hit the prompt, for the domains the stamp's `ckm:` word names, at most three; nothing is printed when the machine has no CKM, the word is off, tools/ckm.py is absent or nothing matches. It reads the CKM's generated cache (index/entries.json, rebuilt once by tools/ckm.py when it is missing) and writes nothing else.
+DOES: Unchanged behaviour plus a CKM block after the LESSONS block: imports ckm, prints hook_lines(prompt) as one HOOK line, swallows any exception, silent when there is no CKM, ckm: off, no ckm.py or no match.
+FLAG: The new header sentences match the block (it follows the LESSONS line, at most three entries, silent in the four listed cases, reads index/entries.json and writes nothing but the one-time cache rebuild the header names). The diff touches only the header, the search keys and that block. Selftest prints 0 failed. Note, not a defect: the block is not covered by this hook's own selftest, only by ckm.py's hook_lines checks, and the import works only in an install where tools/ is on sys.path (_hooklib does that).
+
+### 2026-11-30 00:12 | reference tools/run_all.py | YELLOW | sonnet-flag-1130a | WS1 | d5cbcd44
+SAYS: Chain habitual scripts by named group (check/regen/tests/metrics/ probes/builds/backup/session/standup) and ledger every group run so staleness is visible instead of silent. The members listed in GROUPS are the origin project's own (its exporters and probes, core_diet.py --move at the head of check, a fork watch in metrics that reads the public repo's forks, backup_push.py in backup and therefore in session): a receiving project rewrites GROUPS with the scripts it has, because a member whose script is missing stops its group.
+DOES: Chains habitual scripts by named group and ledgers each run; the backup group now also runs tools/ckm.py --sync --quiet after backup_push.py, and session includes backup.
+FLAG: One new member line, behaves as its comment says. But the header was not kept true: the Groups list (line 30) still reads 'backup   every branch + tag to the bare mirrors on J:' and PURPOSE (lines 38-43) still names only backup_push.py as the backup member, so a reader of the header does not learn that the session chain now pulls and pushes the CKM or that a CKM PULL FAILED (exit 1) stops the session group. Repair: extend line 30 and PURPOSE with 'and the CKM sync (ckm.py --sync --quiet; silent on a machine without a CKM)'. Also note: the runner stops on the first failure, so a failed backup_push.py means the CKM is not synced that run.
+
+### 2026-11-30 00:12 | 0 - READ ME FIRST.md | GREEN | sonnet-flag-1130a | WS1 | 4b13e00c
+SAYS: The kit's front door (and, for an existing install, the UPDATING section: graft only from a verified release): walks a receiving Claude through the install in order (ask the CEO first, including whether to take part in the kit's community and under what name, which the install stamp records, and telling the CEO what idle compaction is and why the kit turns it off; then the wiki, reporting and session rituals, the delegation company, the skills and hooks, the companions, the optional boards) by POINTING at each method file's bootstrap section, so the operating system lands the same way every time.
+DOES: STEP 0 gains item 9: run ckm.py --status, ask which domains the project reads and write the ckm: stamp word, or explain the CKM and offer to set it up, a no recorded as ckm: off; STEP 4 now says eleven rituals.
+FLAG: Matches the code: ckm: <list>, on or no word, and off behave as stated (stamp_domains), the status command exists, the setup section it points to exists, the path never goes into a project file, and eleven skill folders exist. Nothing is run or installed without the owner's yes.
+
+### 2026-11-30 00:12 | SKILLS.md | GREEN | sonnet-flag-1130a | WS1 | 934f134c
+SAYS: The skills shelf: catalogs each ritual, standup, checkpoint, ship, brief, runaway, preserve, intent, correct, flag, overnight, as an invocable Claude Code skill in .claude/skills/, so a ritual runs from a script instead of from memory.
+DOES: Adds the /ckm entry and a 2026-11-30 change log line saying eleven skills.
+FLAG: The entry describes skills/ckm/SKILL.md accurately (search, file without asking, mark, REWRITE DUE, sync, set up at the owner's word, not-set-up line). The eleven count matches the skills folder.
+
+### 2026-11-30 00:12 | UPGRADES.md | YELLOW | sonnet-flag-1130a | WS1 | ee543b59
+SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
+DOES: The v1.71 entry (WHAT, CARRIES, GRAFT, VERIFY, README) and the CURRENT KIT VERSION line v1.71. I ran every VERIFY line: ckm selftest PASS (51 checks), ckm --status prints a CKM: line, prompt_gauge selftest 0 failed, split_knowledge --check in step; README says 47 scripts and 47 are in reference tools.
+FLAG: Matches in substance and the graft would work in another project, but three sentences are off. (1) VERIFY says the not-set-up output is 'the line "CKM: not set up on this machine"'; the tool prints 'CKM: not set up on this machine (python tools/ckm.py --init <folder>)' (ckm.py line 85). Repair: quote the full line or say 'starts with'. (2) WHAT/(1) says --sync 'says NO REMOTE, COMMIT FAILED, PULL FAILED or PUSH FAILED in those words when that is the truth'; COMMIT FAILED is also printed when nothing is staged because a tracked non-entry file was hand edited (reproduced), so it is not always the truth. Repair with the sync fix in ckm.py or soften the sentence. (3) Neither WHAT nor GRAFT mentions that every successful add, mark and sync appends a line to docs/history/ckm_runs.txt of the project it runs in when that folder exists (ckm.py ledger_line); a graft owner should be told. CARRIES names every changed kit file in git status --short (FLAGS.md, the audit output, is the only one not named, which is right). The entry's README line and the lesson claim hold.
+
+### 2026-11-30 00:12 | knowledge/lessons/harness.md | GREEN | sonnet-flag-1130a | WS1 | dc1809cf
+SAYS: The harness slice of the one-right-way book, 73 entries whose Tags name asks, balance, budget, checkpoint and 52 more: each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO INSTEAD, in the words of the session that learned it, so a project in this domain reads only what applies to it.
+DOES: One new last entry: a tool's selftest that calls functions has not run the command line; each command goes once through main.
+FLAG: A lesson in the book's shape (ONE RIGHT WAY, TRIED, FAILED BECAUSE, DO INSTEAD) with Tags, Keys and See also, no dashes, no private path. Its claims fit the tool: ckm.py's selftest now has CLI checks for status, search and mark, and the sync commit check exists. Its '43 checks' is history; the selftest now runs 51. The linked lesson 'A push skipped for a missing remote is not a ship' exists. The rest of the file is unchanged.
+
+### 2026-11-30 00:12 | LESSONS.md | GREEN | sonnet-flag-1130a | WS1 | 28725399
+SAYS: The lesson law and the entry shape of the one-right-way book, plus a pointer index: every one of the book's 81 entries under the knowledge/lessons/<domain>.md file that holds it verbatim, so a project seeds its own LESSONS.md from the slices the manifest matched.
+DOES: The generated index of the lesson book; this regeneration adds one line for the new harness entry and moves the count from 80 to 81.
+FLAG: split_knowledge.py --check says in step with knowledge/lessons/. The diff is only the count, the date and the one new index line, as a regeneration should be.
+
+### 2026-11-30 00:12 | knowledge/MANIFEST.md | GREEN | sonnet-flag-1130a | WS1 | 44262573
+SAYS: One row per knowledge file in the kit (path, kind, domain, size in tokens, entries, one sentence) and one row per wanted hole, so the front door's STEP 0 pulls only the rows whose domain matches the CEO's answers and a contributor sees where a page is missing.
+DOES: The generated manifest of knowledge files; this regeneration updates the harness.md size and entry count (72 to 73) and the date.
+FLAG: split_knowledge.py --check says in step. The diff is only the generated numbers and date.
+
+### 2026-11-30 00:15 | reference tools/ckm.py | GREEN | sonnet-flag-1130a | WS1 | 6089155a
+SAYS: Keep a private, git-shared folder (the CKM) of small text files: an entry (kind knowledge, lessons, workflows or rulings, in a domain) is ONE new file, a mark (+, -, correction, link, archive) on an entry is ONE new file, and both carry the workstation name and a time in their id, so no two machines ever write the same file. This script files an entry (after a duplicate search), files a mark, rebuilds the generated index/ folder, searches the entries from one cached json file, shows an entry with its marks, syncs the folder with its git remote (commit, pull with rebase, push; never a forced push, never a history rewrite) and reports status. For the prompt hook, hook_lines() returns at most three entries that hit a prompt, for the domains the `ckm:` word of the project's CLAUDE.md stamp names (stamp_domains: off, on, or a comma list). After a successful add, mark or sync run from a project that has a docs/history folder it appends one line to that project's docs/history/ckm_runs.txt (through _ledger.py when it sits beside this file, which also keeps docs/history/ledger_heads.txt). It never deletes, moves or rewrites an entry or a mark; only the generated files under index/ are ever rewritten. Every command fails soft (one line, exit 0) when the CKM is not set up on this machine.
+DOES: Same tool, repaired: sync asks git diff --cached --quiet whether anything is staged and stops with REBASE IN PROGRESS when .git/rebase-merge or rebase-apply exists; add_entry refuses a machine path in title, body, Keys, Tags and Applies when; the header now names the ledger append.
+FLAG: Re-read and re-run. Hand edited README: sync now prints NO REMOTE, not COMMIT FAILED. Home path: Keys, Tags and Applies when are refused, a path inside text in brackets is refused, a github.com/Users/foo/bar address passes; Also, Links, Refines and Supersedes are slug or id checked and refuse a path as an unknown id. Selftest passes 60 checks, including COMMIT FAILED, an unreachable remote, a half finished rebase and the ledger line. Header matches. Not covered, not a defect: a real pull conflict (only an unreachable remote and a faked rebase directory are tested) and a push refused for a non fast forward.
+
+### 2026-11-30 00:15 | CKM_METHOD.md | GREEN | sonnet-flag-1130a | WS1 | 9250d081
+SAYS: How the Claude Knowledge Matrix (CKM) works: one private git folder outside every project, a clone on each of the owner's machines, where every project files what it learned as one small file per entry (knowledge, lessons, workflows, rulings; then by domain), marks an entry as worked or failed, and searches all of it, so a thing learned in one project is found in the next.
+DOES: Method file, repaired: the index sentence, the home path fields, a THE LEDGER bullet, and the sync section listing all five failure lines and the hand edited file case.
+FLAG: Every sentence I flagged is fixed and each new one is true of the code (ckm.py sync lines 854 to 890, home_path_hit call at 712, ledger_line). The hand edited file sentence is true: it is never committed and a pull with a dirty tree is refused as PULL FAILED.
+
+### 2026-11-30 00:15 | skills/ckm/SKILL.md | GREEN | sonnet-flag-1130a | WS1 | 94981949
+SAYS: Walk the six moves on the Claude Knowledge Matrix with tools/ckm.py: say whether it is set up, search it, file an entry, mark an entry, sync it between machines, and set it up on a machine.
+DOES: Skill, step 5 now names COMMIT FAILED, PULL FAILED, PUSH FAILED and REBASE IN PROGRESS.
+FLAG: Does what it says; step 5 matches the tool's lines and the method.
+
+### 2026-11-30 00:15 | reference tools/run_all.py | GREEN | sonnet-flag-1130a | WS1 | 19707b19
+SAYS: Chain habitual scripts by named group (check/regen/tests/metrics/ probes/builds/backup/session/standup) and ledger every group run so staleness is visible instead of silent. The members listed in GROUPS are the origin project's own (its exporters and probes, core_diet.py --move at the head of check, a fork watch in metrics that reads the public repo's forks, backup_push.py and then ckm.py --sync in backup and therefore in session): a receiving project rewrites GROUPS with the scripts it has, because a member whose script is missing stops its group.
+DOES: Runner: the backup group runs backup_push.py then ckm.py --sync --quiet; the header Groups line and PURPOSE now say so.
+FLAG: Header and body agree: the backup line names the CKM sync and says a failed mirror push stops the group before it, and PURPOSE names backup_push.py and then ckm.py --sync. Only the one member line and header text changed.
+
+### 2026-11-30 00:15 | UPGRADES.md | GREEN | sonnet-flag-1130a | WS1 | 8dff9dcc
+SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
+DOES: The v1.71 entry, repaired: WHAT names REBASE IN PROGRESS, the ledger append and the exact not set up wording; GRAFT (1) names the ledger append; VERIFY says a line that starts.
+FLAG: Re-read against the files: each repaired sentence is true (the not set up line starts with the quoted words, REBASE IN PROGRESS exists, the ledger append exists and is named in WHAT and GRAFT). Nothing else changed.

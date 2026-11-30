@@ -28,6 +28,9 @@ too: changed only to add or fix):
   probes   the pacing + stability probes (progression 12 rebirths, 5-min soak)
   builds   export + zip both release builds (refuses same-version overwrite)
   backup   every branch + tag to the bare mirrors on J: (THE LOCAL MIRROR, 2026-09-20)
+           + the Claude Knowledge Matrix sync (ckm.py --sync --quiet, kit v1.71;
+           it runs after the mirror push, so a failed mirror push stops the
+           group before it)
   session  = regen + check + metrics + backup (the typical pre-push chain)
 
 Each child script keeps its own ledger (REPORTING_METHOD.md); this runner
@@ -38,8 +41,8 @@ PURPOSE: Chain habitual scripts by named group (check/regen/tests/metrics/
   staleness is visible instead of silent. The members listed in GROUPS
   are the origin project's own (its exporters and probes, core_diet.py
   --move at the head of check, a fork watch in metrics that reads the
-  public repo's forks, backup_push.py in backup and therefore in
-  session): a receiving project rewrites GROUPS with the scripts it has,
+  public repo's forks, backup_push.py and then ckm.py --sync in backup
+  and therefore in session): a receiving project rewrites GROUPS with the scripts it has,
   because a member whose script is missing stops its group.
 INTENT: any script that should be run multiple times must be called by the
   main looping script - never chained by hand a second time.
@@ -94,7 +97,8 @@ GROUPS = {
     "probes":  [["tools/progression_report.py", "-n", "12"],
                 ["tools/soak_report.py", "-m", "5"]],
     "builds":  [["tools/make_builds.py"]],
-    "backup":  [["tools/backup_push.py"]],   # THE LOCAL MIRROR (the CEO 2026-09-20): J:\Claude Project Backups
+    "backup":  [["tools/backup_push.py"],   # THE LOCAL MIRROR (the CEO 2026-09-20): J:\Claude Project Backups
+                ["tools/ckm.py", "--sync", "--quiet"]],   # THE CLAUDE KNOWLEDGE MATRIX (kit v1.71): pull the other machines' entries, push this one's; one line and exit 0 when the machine has no CKM
     "standup": [["tools/standup.py"]],
 }
 GROUPS["session"] = GROUPS["regen"] + GROUPS["check"] + GROUPS["metrics"] + GROUPS["backup"]

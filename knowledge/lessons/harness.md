@@ -1,8 +1,8 @@
 # Lessons - harness (the one-right-way book, the harness slice)
 THE SOURCE: a lesson is written in this file, under its own `## ` heading. This header, the manifest and the pointer index are refreshed by `python "reference tools/split_knowledge.py"`; no entry is ever rewritten.
 
-PURPOSE: The harness slice of the one-right-way book, 72 entries whose Tags
-  name asks, balance, budget, checkpoint and 50 more:
+PURPOSE: The harness slice of the one-right-way book, 73 entries whose Tags
+  name asks, balance, budget, checkpoint and 52 more:
   each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO
   INSTEAD, in the words of the session that learned it, so a project in
   this domain reads only what applies to it.
@@ -2639,3 +2639,33 @@ a graft never goes past it.
   is released, every time.
 
 See also: UPGRADES.md v1.69 and v1.70; WORKFLOWS.md "Audit a kit thing's purpose (flag it)"; the lesson "An ask is a question with a recommended answer".
+
+## A selftest that calls the functions has not run the command line (the new tool's --mark crashed on first use while 43 checks passed, 2026-11-30)
+Tags: lessons, selftests, delegation, verification, scripts | A tool's selftest that calls its functions directly proves the functions and nothing about the command line that joins them; each command gets one check that goes through main with real flags
+Keys: selftest passes, selftest, command line, cli, main, argparse, new script, new tool, employee built, verify a script, unpack, returns two values, wrong number of values, crash on first use, spot read
+
+THE ONE RIGHT WAY: a script's selftest runs every command once through
+its own entry function with the flags a user would type (main with an
+argument list and an environment the test controls), as well as the
+functions behind them. A spec for a new tool says so in its selftest
+list, command by command. The manager who receives the tool reads the
+entry function line by line even when every check passes: it is the one
+place no function level check covers.
+
+- TRIED (2026-11-30): the spec for the Claude Knowledge Matrix tool
+  listed twelve selftest cases, all written against behaviour (what a
+  mark does, what a sync does). The employee met every one by calling
+  the functions and added one check through the command line, for the
+  search. 43 checks passed. FAILED BECAUSE: the command line's mark
+  branch unpacked three values from a function that returns two, so the
+  first real `--mark` would have ended in an error, and no check went
+  that way. The spec had not asked for one. DO INSTEAD: the spec's
+  selftest list ends with "each command once through main"; found here
+  by the manager's read of the entry function, fixed, and a check added
+  that runs the mark through it.
+- NUANCE (same read): the sync reported ok without looking at whether
+  its own commit had succeeded. A step whose failure would make the
+  final line untrue is checked before that line is printed, and the
+  selftest list names the failure line as well as the success line.
+
+See also: the lesson "A push skipped for a missing remote is not a ship"; SUBAGENT_METHOD.md (verify cheap: tests, then the diff, then a read on smell); CKM_METHOD.md.

@@ -120,6 +120,19 @@ recorded in the install stamp (see MISSING PREREQUISITES).
    about work while they sleep, or work without their input, is told
    overnight mode exists (kit v1.70): offered, never switched on for
    them.
+9. THE CLAUDE KNOWLEDGE MATRIX (kit v1.71, optional). Run
+   `python tools/ckm.py --status` once the tools are copied. If this
+   machine already has a CKM, the project reads it and adds to it with
+   nothing more to install: ask only which domains this project reads
+   (the engine and languages of item 1) and write them as the `ckm:`
+   word of the stamp, `ckm: godot,2d`; no word reads every domain,
+   `ckm: off` leaves this project out. If the machine has none, say
+   what it is in plain words, "one private folder outside your
+   projects where every project files what it learned, so the next
+   project starts with it; it stays on your machines", and offer to
+   set it up (CKM_METHOD.md "Setting it up"). A no is recorded as
+   `ckm: off` and nothing is made. The folder's path never goes into a
+   project file.
 
 THE BROWNFIELD RULE (an existing project): inventory first, ADOPT what
 already plays each role under its own name, PROPOSE the install as a plan,
@@ -182,7 +195,7 @@ manager's model.
 
 ## STEP 4 - the skills shelf and the hooks (SKILLS.md, HOOKS_METHOD.md)
 
-Copy skills/ to .claude/skills/ and SKILLS.md to the root; the ten
+Copy skills/ to .claude/skills/ and SKILLS.md to the root; the eleven
 rituals call the tools from steps 1-3, so they go live last. THE SKILLS
 RULE: a ritual born or amended updates its skill in the same batch.
 Then the hooks: copy to tools/hooks/ the hook scripts the level wires

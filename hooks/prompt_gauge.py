@@ -75,6 +75,13 @@ PURPOSE: UserPromptSubmit hook that prints the checkpoint counter line when
   old or more; a tail with no assistant record gives no line (the prompt
   cache lasts about an hour; modes key idle_warn, default true). Each line
   printed is ledgered in docs/history/idle_warn_runs.txt.
+  Since kit v1.71 a CKM block follows the LESSONS line: the entries of the
+  Claude Knowledge Matrix (tools/ckm.py hook_lines) whose Keys, title or
+  Tags hit the prompt, for the domains the stamp's `ckm:` word names, at
+  most three; nothing is printed when the machine has no CKM, the word is
+  off, tools/ckm.py is absent or nothing matches. It reads the CKM's
+  generated cache (index/entries.json, rebuilt once by tools/ckm.py when
+  it is missing) and writes nothing else.
 INTENT: relays the checkpoint and context thresholds and the kit-sync check
   for the price of one gauge line on a normal turn, so the manager
   checkpoints or refreshes the kit only when the harness itself has
@@ -83,8 +90,9 @@ INTENT: relays the checkpoint and context thresholds and the kit-sync check
 Search keys: prompt hook, context gauge, 80 percent rule, task counter,
 kit unsynced, lessons line, lesson loop, route line, which script, usage
 window, live budget, rolling window, route block, retrieval ladder, index
-door, effort line, modes file.
-See also: tools/checkpoint.py (thresholds + the transcript probe);
+door, effort line, modes file, ckm line, knowledge matrix.
+See also: tools/ckm.py (hook_lines, the CKM block); CKM_METHOD.md;
+tools/checkpoint.py (thresholds + the transcript probe);
 tools/hooks/stop_tick.py (the tick that feeds the counter); tools/lesson_log.py
 (match_lines); tools/route_index.py (the route line); tools/usage_window.py
 (the five-hour/seven-day window line); LESSONS.md; WORKFLOWS.md.
@@ -294,6 +302,19 @@ def main():
             _ll.record("MATCHED", " / ".join(x.strip() for x in _lines[1:]))
         except Exception:  # noqa: BLE001
             pass
+    # THE CKM BLOCK (kit v1.71, the CEO 2026-11-29: "Each project will use
+    # it's own knowledge and md files, but can add to and look at the
+    # central intelligence"): the project's own book first (the lines
+    # above), then the Claude Knowledge Matrix entries this prompt hits.
+    # Silent with no CKM on the machine, `ckm: off` in the stamp, no
+    # tools/ckm.py, or no match; one cache read, nothing written.
+    try:
+        import ckm as _ckm
+        _ck = _ckm.hook_lines(data.get("prompt") or "")
+    except Exception:  # noqa: BLE001 - a hook never crashes the turn
+        _ck = []
+    if _ck:
+        print("[HOOK prompt_gauge] " + "\n".join(_ck))
     # THE ROUTE LINE (the CEO 2026-09-28, after the ZTA article): the
     # WORKFLOWS entry and the tool this prompt already has, so the routing
     # is a lookup and not an inference. Silent when nothing matches.

@@ -8,7 +8,7 @@ INTENT: an installed Rootstock is an adaptation, not a copy, so the kit must
   never update a project by overwriting its files; this log is the one place
   updates travel as grafts instead.
 
-CURRENT KIT VERSION: **v1.70** (this file is the single source of truth for
+CURRENT KIT VERSION: **v1.71** (this file is the single source of truth for
 the kit's version; entries below are append-only, oldest first).
 
 Search keys: updates, upgrade, graft, version, pull changes, kit update.
@@ -3514,3 +3514,117 @@ tools/rootstock_update_check.py --force` on an install older than the
 kit prints a line that starts "POLICY=on -> present EVERY update".
 README: README.md (the version line, the stamp example in "Which level",
 the paragraph under "Updating, taking part, origin").
+
+### v1.71 - 2026-11-30 - The Claude Knowledge Matrix: one private knowledge repo outside every project that all of an owner's projects and machines read, add to and mark
+WHAT: IN PLAIN WORDS, FOR THE OWNER: until now what one project learned
+stayed in that project. From this version you can keep one private
+folder outside your projects, the Claude Knowledge Matrix (CKM). Every
+project files what it learns there without asking you, every project
+reads it before it starts a task, and your other machines share it
+through a private git repository. It is optional: a machine without one
+works exactly as before.
+THE OWNER'S WORDS, 2026-11-29: "each project has local files with
+different knowledge, lessons, intent, workflows and everything else, but
+I want to create a localized central intelligence for Claude and each
+user would have this option on their own computer. Each project will use
+it's own knowledge and md files, but can add to and look at the central
+intelligence to help fix problems, add knowledge, lessons, workflows and
+more that others can use". On sharing: "the hub should be commited and
+pulled to and from Git, private repo. [...] We'll need a way to prevent
+accidental overwrites or two machines commiting at the same time. Your
+call on how to make this work." On filing without a question: "if the
+lesson was learned, it was learned." On trust: "Knowledge A remains, but
+with negative marks that it failed. After 3 failures, it needs to be
+rewritten, or archived." On its name: "Claude Knowledge Matrix" (CKM for
+short).
+(1) THE TOOL, reference tools/ckm.py (new). `--init <folder>` founds a
+CKM (the layout, a git repository, a first commit) or joins one that
+exists, and writes the machine's pointer file (`.claude/ckm.json` under
+the home folder; the variable CKM_HOME overrides it). `--add` files one
+entry as one new file under `<kind>/<domain>/`, kinds knowledge, lessons,
+workflows and rulings, after a duplicate search that refuses a likely
+duplicate and names the three ways on; it refuses text that carries a
+machine's home path. `--mark` files a +, a -, a correction, a link or an
+archive as one new file under `marks/<entry id>/`. `--index` rebuilds
+the generated `index/` folder (the door, one index per kind and domain,
+tags, links with backlinks and dead links, and the cache the search
+reads). `--search` and `--show` read; `--sync` commits the entries and
+marks, pulls with a rebase and pushes, and says NO REMOTE, COMMIT FAILED,
+PULL FAILED, PUSH FAILED or REBASE IN PROGRESS in those words when that
+is the truth; `--status` is one line. A successful add, mark or sync run
+from a project that has a docs/history folder appends one line to that
+project's docs/history/ckm_runs.txt. Every command but `--init` and
+`--selftest` prints one line that starts "CKM: not set up on this
+machine" and exits 0 on a machine without a CKM.
+(2) WHY TWO MACHINES CANNOT COLLIDE. Every entry and every mark is a new
+file whose name carries the workstation and the time; nothing is ever
+edited, moved or deleted; the indexes are generated on each machine and
+are not committed; a lock file keeps two sessions on one machine apart.
+A rebase therefore has nothing to merge. The selftest proves it with two
+clones of one bare repository that both add and mark before either
+syncs.
+(3) TRUST. An entry's state is computed from its marks and from the
+entries that name it: OK, REFINED BY (a fix for one case; the old entry
+stays current), REWRITE DUE (three - marks), SUPERSEDED BY (a rewrite;
+the old entry leaves the search) and ARCHIVED (a mark; the file stays).
+(4) THE PROMPT HOOK, hooks/prompt_gauge.py. After the project's own
+LESSONS line it prints a CKM block: at most three entries whose Keys,
+title or Tags hit the prompt, for the domains the stamp's new `ckm:`
+word names (`ckm: godot,2d`; no word or `on` reads every domain; `off`
+silences it). An entry is named only when it scores 6 or more and either
+one of its Keys phrases is in the prompt or two of the prompt's words
+hit it. Nothing is printed on a machine without a CKM or a project
+without tools/ckm.py.
+(5) THE REST. CKM_METHOD.md (new) is the method; skills/ckm/SKILL.md
+(new) is its conversational front, the eleventh skill; the front door's
+STEP 0 gains item 9; the reference runner's backup group runs
+`ckm.py --sync --quiet`, so a session starts with the other machines'
+entries and a checkpoint sends this machine's. One lesson is written
+from this build: "A selftest that calls the functions has not run the
+command line".
+PROVED ON A REAL CASE at the kit's own install, 2026-11-30: a CKM was
+founded, the lesson above was filed in it (`CKM FILED: ...`), and the
+live prompt hook named that entry on a prompt that used two of its Keys
+phrases. NOT YET PROVED on a real case: a sync against a real remote and
+a second machine joining (the selftest covers both on local clones).
+CARRIES: reference tools/ckm.py (new); CKM_METHOD.md (new);
+skills/ckm/SKILL.md (new); hooks/prompt_gauge.py (THE CKM BLOCK in main,
+the header); reference tools/run_all.py (one line in the backup group);
+0 - READ ME FIRST.md (STEP 0 item 9, "the eleven rituals" in STEP 4);
+README.md (the version line, the skills count and list, the row for
+CKM_METHOD.md, the scripts count); README_FULL.md (the skills
+paragraph); SKILLS.md (the /ckm entry, the change log);
+knowledge/lessons/harness.md (one new entry); LESSONS.md and
+knowledge/MANIFEST.md (regenerated); this file (this entry).
+GRAFT: optional, and shown to the owner like every update. (1) Copy
+reference tools/ckm.py to tools/ckm.py (it has no ADAPT block; it finds
+workstation_survey.py and _ledger.py beside itself and works without
+them; it will append to docs/history/ckm_runs.txt in a project that has
+that folder) and skills/ckm/ to .claude/skills/ckm/; add CKM_METHOD.md beside
+the other method files and the /ckm entry to the project's SKILLS.md.
+(2) THE HOOK. A project whose tools/hooks/prompt_gauge.py is unedited
+takes the kit's file; an edited one gains the block THE CKM BLOCK,
+placed after the LESSONS block of main(), and the header sentence. The
+block is silent until the machine has a CKM. (3) THE RUNNER. Add
+`["tools/ckm.py", "--sync", "--quiet"]` to the group of the project's
+runner that the session loop ends with; a project without a runner
+syncs by hand or from its checkpoint ritual. (4) ASK THE OWNER, in the
+words of the front door's STEP 0 item 9, whether this machine should
+have a CKM. On a yes: `python tools/ckm.py --init "<a folder outside
+every project>"`, then a PRIVATE remote and the first push, each made
+only at the owner's word. On a no: write `ckm: off` in the stamp and
+make nothing. A machine that already has one needs no question: the
+project reads it from this graft on. (5) THE STAMP. `ckm: <domains>`
+when the project should read only some domains; no word reads all.
+(6) THE LESSON: a project that seeded its book from
+knowledge/lessons/harness.md may take the new entry verbatim.
+VERIFY: `python tools/ckm.py --selftest` ends "ckm selftest: PASS" after
+a line naming its throwaway folder. `python tools/ckm.py --status`
+prints either a line that starts "CKM: " followed by the folder, or a
+line that starts "CKM: not set up on this machine"; both are a pass. `python
+tools/hooks/prompt_gauge.py --selftest` prints "0 failed". On a machine
+with a CKM and at least one entry, a prompt that contains one of an
+entry's Keys phrases makes the prompt hook print a line that starts
+"[HOOK prompt_gauge] CKM: ".
+README: README.md (the version line, eleven skills, the CKM_METHOD.md
+row, 47 working scripts); README_FULL.md (the skills paragraph).
