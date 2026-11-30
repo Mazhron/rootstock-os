@@ -178,7 +178,9 @@ TIER 1 - the resumption + checkpoint loop:
    game" got no line at all): with route = ladder in the modes file the
    hook prints route_block() instead - the same WORKFLOWS entries and
    tools, then the INDEX lines of docs/index/MASTER_INDEX.md and
-   KNOWLEDGE_INDEX.md the prompt's specific words hit, then the FILES
+   KNOWLEDGE_INDEX.md (and, since 2026-11-30, its cold shelf half
+   docs/cold/KNOWLEDGE_INDEX_SINGLES.md; one line an entry however many
+   tags list it) the prompt's specific words hit, then the FILES
    whose name those words make (gnome.tscn), then an EFFORT line when
    the matched entry's `EFFORT:` level is below the level the session
    runs at (the hook input's effort.level or CLAUDE_EFFORT; a hook can
@@ -673,6 +675,20 @@ latest TRIED or DONE bullet while its first clause goes stale, and the
 (the wrapped deploy, refused twice). The lesson guard's per-session
 state also records whether tools/plan_check.py ran, which the brief
 guard reads for THE PLAN STEP (Tier 4a).
+
+THE READ-ONLY SKIP (2026-11-29, grown in a receiving install):
+a shell call whose every command only reads (ls, grep, rg, tail, head,
+wc, cat, cut, sort, uniq, cd, pwd, echo, date, sed with -n, and the
+three PowerShell readers) and that writes nothing to a file is not
+matched at all, because the words it carries are a search pattern's, not
+an action's, and they surfaced unrelated entries on nearly every call of
+a standup. is_read_only() proves it or the call is matched as before: a
+redirect to a file, a substitution, a here-document, a quote that never
+closes, a verb not named, or a call cut at TEXT_CAP all stay matched.
+KNOWN: a lesson about a read verb itself (LESSONS.md "Exclude the
+generated wiki view from any grep over docs") no longer speaks at the
+call; the prompt-time LESSON LINE still names it. The selftest runs in
+the check loop (tools/run_all.py).
 
 THE ASK (Mazhron 2026-10-30): "Many times, you will look at a problem,
 perform a task, then look at a lesson after it fails, and say something

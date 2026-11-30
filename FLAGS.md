@@ -33,7 +33,7 @@ tools/format_lint.py (the header the SAYS line comes from); skills/flag
 ## The tally (generated - never hand-edit this block)
 
 <!-- tally:start -->
-Updated 2026-11-30 00:15 | items 120 | GREEN 107 | YELLOW 13 | RED 0 | unflagged 0 | stale 0
+Updated 2026-11-30 10:41 | items 120 | GREEN 106 | YELLOW 14 | RED 0 | unflagged 0 | stale 0
 
 | item | flag | state | by | when |
 |---|---|---|---|---|
@@ -46,21 +46,21 @@ Updated 2026-11-30 00:15 | items 120 | GREEN 107 | YELLOW 13 | RED 0 | unflagged
 | .github/PULL_REQUEST_TEMPLATE.md | YELLOW | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | .github/workflows/contribution-lint.yml | YELLOW | ok | fable | 2026-10-13 14:13 |
 | 0 - READ ME FIRST.md | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:12 |
-| CKM_METHOD.md | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:15 |
+| CKM_METHOD.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | CLICKER_DESIGN_NOTES.md | GREEN | ok | sonnet-fmt4 | 2026-09-13 11:50 |
 | CONTRIBUTING.md | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
 | GODOT_FIELD_NOTES.md | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
-| HOOKS_METHOD.md | GREEN | ok | sonnet-flag-1129f | 2026-11-29 12:51 |
+| HOOKS_METHOD.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | INTENT_METHOD.md | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:47 |
-| LESSONS.md | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:12 |
+| LESSONS.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | REPORTING_METHOD.md | GREEN | ok | fable | 2026-10-06 11:21 |
 | SECURITY.md | GREEN | ok | fable (author, v1.63) | 2026-11-15 15:07 |
-| SECURITY_KNOWLEDGE.md | GREEN | ok | sonnet-flag-1126b | 2026-11-26 22:16 |
+| SECURITY_KNOWLEDGE.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | SECURITY_METHOD.md | GREEN | ok | sonnet-flag-1126 | 2026-11-26 11:32 |
 | SKILLS.md | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:12 |
 | SUBAGENT_METHOD.md | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
-| UPGRADES.md | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:15 |
-| WIKI_METHOD.md | GREEN | ok | sonnet-flag-1126 | 2026-11-26 11:32 |
+| UPGRADES.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
+| WIKI_METHOD.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | WORKED_EXAMPLE.md | GREEN | ok | fable | 2026-10-15 22:06 |
 | WORKFLOW_METHOD.md | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:22 |
 | WORKSTATION_METHOD.md | GREEN | ok | fable | 2026-09-28 23:13 |
@@ -80,7 +80,7 @@ Updated 2026-11-30 00:15 | items 120 | GREEN 107 | YELLOW 13 | RED 0 | unflagged
 | hooks/format_guard.py | GREEN | ok | fable | 2026-09-13 11:57 |
 | hooks/hygiene_guard.py | GREEN | ok | second Claude, read-only, two passes (v1.63) | 2026-11-15 15:07 |
 | hooks/lesson_advisor.py | GREEN | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
-| hooks/lesson_guard.py | GREEN | ok | fable | 2026-11-06 14:27 |
+| hooks/lesson_guard.py | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | hooks/post_compact.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
 | hooks/pre_compact.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
 | hooks/preserve_guard.py | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:48 |
@@ -110,7 +110,7 @@ Updated 2026-11-30 00:15 | items 120 | GREEN 107 | YELLOW 13 | RED 0 | unflagged
 | reference tools/core_diet.py | GREEN | ok | sonnet-PC-FLAG-1 | 2026-09-14 16:32 |
 | reference tools/correction_log.py | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:48 |
 | reference tools/delete_grant.py | GREEN | ok | sonnet-flag1 | 2026-09-14 00:59 |
-| reference tools/export_tag_index.py | GREEN | ok | fable | 2026-09-14 15:42 |
+| reference tools/export_tag_index.py | YELLOW | ok | sonnet-flag-1130b | 2026-11-30 10:41 |
 | reference tools/format_lint.py | GREEN | ok | fable (author, v1.64; not read by a second Claude) | 2026-11-15 15:39 |
 | reference tools/guard_replay.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/intent_log.py | GREEN | ok | sonnet-fmt2 | 2026-09-13 11:51 |
@@ -119,7 +119,7 @@ Updated 2026-11-30 00:15 | items 120 | GREEN 107 | YELLOW 13 | RED 0 | unflagged
 | reference tools/law_gaps.py | GREEN | ok | fable-manager | 2026-09-29 16:36 |
 | reference tools/ledger_trends.py | GREEN | ok | sonnet-flag-1116b | 2026-11-16 01:14 |
 | reference tools/lesson_ladder.py | YELLOW | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
-| reference tools/lesson_log.py | GREEN | ok | sonnet | 2026-11-06 14:25 |
+| reference tools/lesson_log.py | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:41 |
 | reference tools/merge_ledgers.py | GREEN | ok | fable manager E-2026-11-03-28 follow-up | 2026-11-03 16:50 |
 | reference tools/open_questions.py | GREEN | ok | sonnet-flag-1116b | 2026-11-16 01:14 |
 | reference tools/output_shape.py | GREEN | ok | fable | 2026-10-31 19:43 |
@@ -132,8 +132,8 @@ Updated 2026-11-30 00:15 | items 120 | GREEN 107 | YELLOW 13 | RED 0 | unflagged
 | reference tools/retire.py | GREEN | ok | sonnet-flag1 | 2026-09-14 00:59 |
 | reference tools/retrieval_eval.py | GREEN | ok | sonnet-flag-1116c | 2026-11-16 01:17 |
 | reference tools/rootstock_update_check.py | GREEN | ok | sonnet-flag-1129f | 2026-11-29 13:01 |
-| reference tools/route_index.py | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
-| reference tools/run_all.py | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:15 |
+| reference tools/route_index.py | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:41 |
+| reference tools/run_all.py | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:41 |
 | reference tools/security_audit.py | GREEN | ok | fable | 2026-09-29 14:23 |
 | reference tools/segment_ledger.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
 | reference tools/split_knowledge.py | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
@@ -146,7 +146,7 @@ Updated 2026-11-30 00:15 | items 120 | GREEN 107 | YELLOW 13 | RED 0 | unflagged
 | reference tools/workstation_survey.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:57 |
 | rules/wiki.md | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:47 |
 | skills/brief/EMPLOYEE_RULES.md | GREEN | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
-| skills/brief/SKILL.md | GREEN | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
+| skills/brief/SKILL.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | skills/checkpoint/SKILL.md | YELLOW | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
 | skills/ckm/SKILL.md | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:15 |
 | skills/correct/SKILL.md | GREEN | ok | sonnet-fmt4 | 2026-09-13 11:48 |
@@ -2957,3 +2957,83 @@ FLAG: Header and body agree: the backup line names the CKM sync and says a faile
 SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
 DOES: The v1.71 entry, repaired: WHAT names REBASE IN PROGRESS, the ledger append and the exact not set up wording; GRAFT (1) names the ledger append; VERIFY says a line that starts.
 FLAG: Re-read against the files: each repaired sentence is true (the not set up line starts with the quoted words, REBASE IN PROGRESS exists, the ledger append exists and is named in WHAT and GRAFT). Nothing else changed.
+
+### 2026-11-30 10:39 | CKM_METHOD.md | GREEN | sonnet-flag-1130b | WS1 | 484e35dd
+SAYS: How the Claude Knowledge Matrix (CKM) works: one private git folder outside every project, a clone on each of the owner's machines, where every project files what it learned as one small file per entry (knowledge, lessons, workflows, rulings; then by domain), marks an entry as worked or failed, and searches all of it, so a thing learned in one project is found in the next.
+DOES: Adds THE GIT TEST to Writing to it: the owner's rule with date, his verbatim why, and one marked reading; the filing method it describes is unchanged.
+FLAG: Matches PURPOSE (how CKM works and what is filed). Added lines name no install, no home path, no audit id, no em or en dash.
+
+### 2026-11-30 10:39 | HOOKS_METHOD.md | GREEN | sonnet-flag-1130b | WS1 | 52fb07f3
+SAYS: Documents the harness hooks, session start, prompt, stop, compaction, and tool-call guards, that enforce CLAUDE.md's laws mechanically instead of relying on the manager's memory, plus the hook contract and the kit's hook roster.
+DOES: Documents the two index files in the route line and adds THE READ-ONLY SKIP (what is_read_only proves, what stays matched, the known cost).
+FLAG: Matches the hook doc purpose and what hooks/lesson_guard.py now does. Marked 'grown in a receiving install'. The quoted LESSONS heading exists in the kit. No dashes.
+
+### 2026-11-30 10:39 | LESSONS.md | GREEN | sonnet-flag-1130b | WS1 | 1958be5b
+SAYS: The lesson law and the entry shape of the one-right-way book, plus a pointer index: every one of the book's 81 entries under the knowledge/lessons/<domain>.md file that holds it verbatim, so a project seeds its own LESSONS.md from the slices the manifest matched.
+DOES: Adds one bullet to the entry shape: THE HEADING CAP (160 characters, WARN from 2026-11-30 via lesson_log.py --check).
+FLAG: Matches lesson_log.py's HEADING_CAP behavior. Pointer count (81) unchanged and still stated; no install names, no dashes.
+
+### 2026-11-30 10:39 | SECURITY_KNOWLEDGE.md | GREEN | sonnet-flag-1130b | WS1 | f5dd87a8
+SAYS: The security knowledge base: one growing, numbered list of security practices learned by building real programs, each with its rule, its why, how it is built and how it is checked, carried from project to project so a new program starts with every wall the last one had to learn.
+DOES: K-2 now says where the key of a keyed hash lives and what a restart costs; K-3 says a wrong second-factor code is counted by account and address.
+FLAG: Matches PURPOSE (practices with rule, why, build, check). Wording stays generic ('the program this grew in'); no names, no dashes.
+
+### 2026-11-30 10:39 | UPGRADES.md | GREEN | sonnet-flag-1130b | WS1 | 340d6d60
+SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
+DOES: Version line to v1.72 and a new v1.72 entry (WHAT, CARRIES, GRAFT, VERIFY, README) append-only after v1.71.
+FLAG: Matches PURPOSE. Claims checked against the diffs: seven scripts in the check group, nineteen new lesson_guard selftest cases, the file lists. No install names, no dashes.
+
+### 2026-11-30 10:39 | WIKI_METHOD.md | GREEN | sonnet-flag-1130b | WS1 | ad43db2b
+SAYS: A portable system for organizing a project's knowledge (a lean CLAUDE.md core, a docs/systems topic library, portable root notes) so an AI assistant finds anything in three cheap hops, Glob, Grep for headings, then a targeted Read, without wasting tokens.
+DOES: Adds THE SHARED-TAG FLOOR sentence to the tag convention (tags under two entries go to the cold shelf file; every entry stays in the hot file).
+FLAG: Matches PURPOSE and export_tag_index.py. Marked 'grown in a receiving install'; no dashes.
+
+### 2026-11-30 10:39 | hooks/lesson_guard.py | GREEN | sonnet-flag-1130b | WS1 | 99a73cdd
+SAYS: PreToolUse hook on shell, write, edit and sub-agent calls that matches the call's text against LESSONS.md Keys lines and injects each hit's DO INSTEAD (or THE ONE RIGHT WAY) as additionalContext, once per entry per tool per session, ledgering one SURFACED line per hit with the session id; and notes once per session when writes begin with no plan step run. A shell call whose every command only reads (THE READ-ONLY SKIP: ls, grep, tail, head, wc, cat, sed -n and the like, nothing written to a file) is not matched at all. Its per-session state file also carries the plan mark (a `python tools/plan_check.py` run), which the brief guard reads for THE PLAN STEP (kit v1.59).
+DOES: Matches shell-call text against LESSONS.md and injects DO INSTEAD; now skips a shell call proved read-only by is_read_only (verbs list, no redirect to a file, no substitution, no heredoc, unclosed quote or TEXT_CAP overrun stay matched). Selftest: 36 passed, 0 failed.
+FLAG: PURPOSE names the skip, and the body keeps it, fail-safe (anything unproven is matched as before). Writes only its existing state file and ledger. Item id P1 is worded 'in a receiving install'. No dashes.
+
+### 2026-11-30 10:39 | reference tools/export_tag_index.py | YELLOW | sonnet-flag-1130b | WS1 | 6f910676
+SAYS: Sweep repo-root, docs/systems and docs/index markdown for Tags lines under headings and compile KNOWLEDGE_INDEX.md, one section per tag with links to each section's true home; a tag carried by fewer than TAG_FLOOR entries is written to docs/cold/KNOWLEDGE_INDEX_SINGLES.md instead.
+DOES: Compiles KNOWLEDGE_INDEX.md and now splits tags under TAG_FLOOR (2) into docs/cold/KNOWLEDGE_INDEX_SINGLES.md, writing one line once to docs/cold/INDEX.md via cold_shelf; every entry stays in the hot file. Selftest: 12 passed, 0 failed.
+FLAG: Matches PURPOSE in substance; --dry-run writes nothing (line 251 branch). Yellow: line 202, the string written into the generated shelf index line, reads 'K3: a tag one entry carries is no grouping; ...' with a bare install audit id, not worded 'in a receiving install'; and the PURPOSE line omits the docs/cold/INDEX.md line it writes (the header docstring names it). Fix: reword K3 there, add the line to PURPOSE.
+
+### 2026-11-30 10:39 | reference tools/lesson_log.py | YELLOW | sonnet-flag-1130b | WS1 | 0f841554
+SAYS: Serve the lesson loop's three ends: match a prompt against the Keys lines of LESSONS.md entries and name the ones to read first; scan a transcript slice for trial-and-error signals so the Stop hook can advise a lesson; lint the entries' shape and ledger the counts for the check loop, with a WARN on a heading past HEADING_CAP characters dated on or after HEADING_CAP_SINCE (the older ones counted and left as written, K4).
+DOES: Matches prompts to LESSONS.md Keys, scans transcript slices, lints entry shape and now WARNs (never FAILs) on a heading past 160 characters dated 2026-11-30 or later, counting older ones. Selftest: 18 passed, 0 failed.
+FLAG: Matches PURPOSE; no new writes. Yellow: bare install audit id 'K4' at line 33 (inside the PURPOSE, '(the older ones counted and left as written, K4)') and at line 479 (the selftest label '... a short one is neither (K4)'); lines 162 is correctly worded. Fix: drop 'K4' from those two places.
+
+### 2026-11-30 10:39 | reference tools/route_index.py | YELLOW | sonnet-flag-1130b | WS1 | c63ef14f
+SAYS: Match a prompt against the headings and WHEN lines of WORKFLOWS.md, the Search keys of every tools/ and tools/hooks/ script, and (v1.57) the index files' entry lines (the knowledge index in both its files, the shared tags and the cold shelf's single-entry tags, each entry named once however many tags list it) and the repo's own file names, and print the ROUTE line or block the prompt hook relays, so an existing workflow, script, topic section or file is named before the manager re-derives it, with the index headings as the door when nothing hits. Two writes: the prompt hook's route_record() appends one ROUTE line to the lesson ledger (docs/history/lesson_runs.txt, through tools/lesson_log.py), and the door keeps its once-per-session mark in .claude/route_state.json.
+DOES: Matches a prompt against workflows, script keys, index entries and file names and prints the ROUTE block; now reads both knowledge index files and names an entry once however many tags list it (_best_once). Selftest: 18 passed, 0 failed.
+FLAG: Matches PURPOSE (updated for the two files and one line an entry); writes unchanged. Yellow: line 93 comment '# The knowledge index is two files since 2026-11-30 (K3 of the systems audit' names an install audit id without 'in a receiving install'. Fix: add those words or drop K3.
+
+### 2026-11-30 10:39 | reference tools/run_all.py | YELLOW | sonnet-flag-1130b | WS1 | 8244ddd9
+SAYS: Chain habitual scripts by named group (check/regen/tests/metrics/ probes/builds/backup/session/standup) and ledger every group run so staleness is visible instead of silent, a failed run with its cause beside FAIL (fail_cause: the failed step's last output line, a line that names a credential withheld). The members listed in GROUPS are the origin project's own (its exporters and probes, core_diet.py --move at the head of check, a fork watch in metrics that reads the public repo's forks, backup_push.py and then ckm.py --sync in backup and therefore in session): a receiving project rewrites GROUPS with the scripts it has, because a member whose script is missing stops its group.
+DOES: Chains named script groups and ledgers each run; a failed step's ledger line now carries fail_cause (last output line, 160 cap, pipes made slashes, credential-looking lines withheld); adds --selftest and seven --selftest lines to the check group. Selftest: 5 passed, 0 failed (no group run, no ledger write).
+FLAG: Matches PURPOSE (updated with the cause and the GROUPS-are-the-origin's caveat); credential withholding is a safe direction. Yellow: install audit ids not worded 'in a receiving install': line 134 docstring '(P2 of the systems audit of 2026-11-26: a FAIL line named...' and the check group comments at lines 90 '(P1 of the same audit)', 92 '(F1 of the same audit)', 95 '(the same K3)'. Fix: reword or drop the ids.
+
+### 2026-11-30 10:39 | skills/brief/SKILL.md | GREEN | sonnet-flag-1130b | WS1 | 7ca954a4
+SAYS: Compose and dispatch a sub-agent (employee) brief that follows the delegation laws, stamped, self-contained, budget-capped, diff-only reporting, then verify cheap and ledger the outcome.
+DOES: Adds THE NAME GREP sentence to step 2: grep every existing name the brief mentions in one call, write it as printed, mark new names NEW.
+FLAG: Matches PURPOSE (compose a self-contained, safe brief); a read-only step, no install names, no dashes.
+
+### 2026-11-30 10:41 | reference tools/export_tag_index.py | YELLOW | sonnet-flag-1130b | WS1 | 5f08d661
+SAYS: Sweep repo-root, docs/systems and docs/index markdown for Tags lines under headings and compile KNOWLEDGE_INDEX.md, one section per tag with links to each section's true home; a tag carried by fewer than TAG_FLOOR entries is written to docs/cold/KNOWLEDGE_INDEX_SINGLES.md instead.
+DOES: Compiles KNOWLEDGE_INDEX.md and splits tags under TAG_FLOOR (2) into docs/cold/KNOWLEDGE_INDEX_SINGLES.md, writing one line once to docs/cold/INDEX.md; --dry-run writes nothing. Selftest: 12 passed, 0 failed.
+FLAG: Re-read after repair: the bare K3 at line 202 is gone (now 'the shared-tag floor: ...'); the other K3 mentions (lines 22, 46) are worded 'in a receiving install'. Still yellow, as found and left on purpose: the PURPOSE (lines 39-42) omits the one line written to docs/cold/INDEX.md; the header docstring names it. Fix: add it to PURPOSE.
+
+### 2026-11-30 10:41 | reference tools/lesson_log.py | GREEN | sonnet-flag-1130b | WS1 | 808250ec
+SAYS: Serve the lesson loop's three ends: match a prompt against the Keys lines of LESSONS.md entries and name the ones to read first; scan a transcript slice for trial-and-error signals so the Stop hook can advise a lesson; lint the entries' shape and ledger the counts for the check loop, with a WARN on a heading past HEADING_CAP characters dated on or after HEADING_CAP_SINCE (the older ones counted and left as written).
+DOES: Matches prompts to LESSONS.md Keys, scans transcript slices, lints entry shape and WARNs (never FAILs) on a heading past 160 characters dated 2026-11-30 or later. Selftest: 18 passed, 0 failed.
+FLAG: Re-read after repair: the bare K4 is gone from the PURPOSE (line 33) and the selftest label; the remaining K4 (line 162) is worded 'in a receiving install'. Does what it says; no dashes.
+
+### 2026-11-30 10:41 | reference tools/route_index.py | GREEN | sonnet-flag-1130b | WS1 | 88aabee4
+SAYS: Match a prompt against the headings and WHEN lines of WORKFLOWS.md, the Search keys of every tools/ and tools/hooks/ script, and (v1.57) the index files' entry lines (the knowledge index in both its files, the shared tags and the cold shelf's single-entry tags, each entry named once however many tags list it) and the repo's own file names, and print the ROUTE line or block the prompt hook relays, so an existing workflow, script, topic section or file is named before the manager re-derives it, with the index headings as the door when nothing hits. Two writes: the prompt hook's route_record() appends one ROUTE line to the lesson ledger (docs/history/lesson_runs.txt, through tools/lesson_log.py), and the door keeps its once-per-session mark in .claude/route_state.json.
+DOES: Matches a prompt against workflows, script keys, index entries and file names and prints the ROUTE block; reads both knowledge index files and names an entry once. Selftest: 18 passed, 0 failed.
+FLAG: Re-read after repair: line 93 now reads 'K3 of the systems audit of 2026-11-26 in a receiving install'. Behavior matches PURPOSE; no dashes.
+
+### 2026-11-30 10:41 | reference tools/run_all.py | GREEN | sonnet-flag-1130b | WS1 | 8589fb1d
+SAYS: Chain habitual scripts by named group (check/regen/tests/metrics/ probes/builds/backup/session/standup) and ledger every group run so staleness is visible instead of silent, a failed run with its cause beside FAIL (fail_cause: the failed step's last output line, a line that names a credential withheld). The members listed in GROUPS are the origin project's own (its exporters and probes, core_diet.py --move at the head of check, a fork watch in metrics that reads the public repo's forks, backup_push.py and then ckm.py --sync in backup and therefore in session): a receiving project rewrites GROUPS with the scripts it has, because a member whose script is missing stops its group.
+DOES: Chains named script groups and ledgers each run; a failed step's ledger line carries fail_cause; has --selftest and seven --selftest lines in the check group. Selftest: 5 passed, 0 failed.
+FLAG: Re-read after repair: the fail_cause docstring (lines 134-135) now says 'in a receiving install'. Lines 90, 92 and 95 ('P1/F1 of the same audit', 'the same K3') were judged: each sits in one list directly under a line (89, 91, 94) that names the audit as of 2026-11-26 in a receiving install, so 'the same audit' resolves to it; not a drift. No dashes.

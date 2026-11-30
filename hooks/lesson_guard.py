@@ -37,9 +37,11 @@ PURPOSE: PreToolUse hook on shell, write, edit and sub-agent calls that
   hit's DO INSTEAD (or THE ONE RIGHT WAY) as additionalContext, once per
   entry per tool per session, ledgering one SURFACED line per hit with the
   session id; and notes once per session when writes begin with no plan
-  step run. Its per-session state file also carries the plan mark (a
-  `python tools/plan_check.py` run), which the brief guard reads for THE
-  PLAN STEP (kit v1.59).
+  step run. A shell call whose every command only reads (THE READ-ONLY
+  SKIP: ls, grep, tail, head, wc, cat, sed -n and the like, nothing
+  written to a file) is not matched at all. Its per-session state file
+  also carries the plan mark (a `python tools/plan_check.py` run), which
+  the brief guard reads for THE PLAN STEP (kit v1.59).
 INTENT: the CEO 2026-10-30: "Lets try the fix for the hook, please keep a
   reference to the old hook somewhere so we don't lose it. There may be a
   way to mix them in the future." - the lesson in front of the manager at
@@ -47,7 +49,7 @@ INTENT: the CEO 2026-10-30: "Lets try the fix for the hook, please keep a
 
 Search keys: lesson guard, lesson at the choice, pretooluse lesson, DO
 INSTEAD, action-time match, prompt-time lesson line, mix the two hooks,
-SURFACED, plan step note, unplanned writes.
+SURFACED, plan step note, unplanned writes, read-only skip, is_read_only.
 See also: tools/hooks/prompt_gauge.py (THE LESSON LINE, the old way);
 tools/hooks/lesson_advisor.py (the Stop end); tools/lesson_log.py (the
 matcher and the ledger); tools/plan_check.py (the plan step);
@@ -100,6 +102,75 @@ def is_self(text):
     """A call that edits or runs the lesson machinery itself stays silent."""
     low = (text or "").lower()
     return any(f.lower() in low for f in SELF_FILES)
+
+
+# THE READ-ONLY SKIP (P1 of the systems audit of 2026-11-26 in a receiving install, built 2026-11-29):
+# a shell call whose every command only reads (a list, a search, a tail) is
+# no choice a lesson can change, and the words it carries are a search
+# pattern's, not an action's; they matched unrelated entries on nearly every
+# call of a standup. Such a call is not matched at all. Anything the walk
+# cannot prove read-only (a write to a file, a substitution, a verb not
+# named here, a call cut at TEXT_CAP) is matched as before.
+READ_ONLY_VERBS = ("ls", "grep", "rg", "tail", "head", "wc", "cat", "cut", "sort", "uniq",
+                   "cd", "pwd", "echo", "date",
+                   "get-content", "select-string", "get-childitem")
+SED_READ_FLAGS = ("-n", "-E", "-r", "-nE", "-nr", "-En", "-rn")
+_HARMLESS_REDIRECT_RE = re.compile(r"\d?>\s*&\d|\d?>\s*/dev/null|\d?>\s*\$null", re.I)
+
+
+def _unquoted(cmd):
+    """cmd with each quoted stretch replaced by one Q; None when a quote never
+    closes or a double-quoted stretch carries a substitution."""
+    out, quote, i = [], None, 0
+    while i < len(cmd):
+        c = cmd[i]
+        if quote:
+            if quote == '"' and c == "\\" and i + 1 < len(cmd):
+                i += 2
+                continue
+            if quote == '"' and (c == "`" or cmd[i:i + 2] == "$("):
+                return None
+            if c == quote:
+                quote = None
+            i += 1
+            continue
+        if c == "\\" and i + 1 < len(cmd):
+            out.append("_")
+            i += 2
+            continue
+        if c in "'\"":
+            quote = c
+            out.append("Q")
+        else:
+            out.append(c)
+        i += 1
+    return None if quote else "".join(out)
+
+
+def is_read_only(tool_name, text):
+    """True only when every command of a shell call is a read-only verb and
+    nothing is written to a file. Pure."""
+    if tool_name not in ("Bash", "PowerShell") or not (text or "").strip() or len(text) >= TEXT_CAP:
+        return False
+    bare = _unquoted(text)
+    if bare is None or "`" in bare or "$(" in bare or "<" in bare:
+        return False
+    bare = _HARMLESS_REDIRECT_RE.sub(" ", bare)
+    if ">" in bare:
+        return False
+    segments = [s.split() for s in re.split(r"[;&|\n]+", bare)]
+    segments = [w for w in segments if w]
+    if not segments:
+        return False
+    for words in segments:
+        verb = words[0].lower()
+        if verb == "sed":
+            flags = [w for w in words[1:] if w.startswith("-")]
+            if not flags or any(f not in SED_READ_FLAGS for f in flags) or not any("n" in f for f in flags):
+                return False
+        elif verb not in READ_ONLY_VERBS:
+            return False
+    return True
 
 
 def do_instead(entry):
@@ -188,7 +259,7 @@ def main():
     text = gather_text(tool, data.get("tool_input") or {})
     state, note = track_plan(_load_state(), sid, tool, text)
     lines = []
-    if text.strip() and not is_self(text):
+    if text.strip() and not is_self(text) and not is_read_only(tool, text):
         try:
             import lesson_log as ll
             hits = ll.match(text)
@@ -216,7 +287,7 @@ def main():
 
 
 def _selftest():
-    """Pure checks on gather_text / do_instead / decide / track_plan; never touches the state file."""
+    """Pure checks on gather_text / is_read_only / do_instead / decide / track_plan; never touches the state file."""
     fails = 0
 
     def ok(label, cond):
@@ -233,6 +304,27 @@ def _selftest():
     ok("a read is not gathered", gather_text("Read", {"file_path": "x"}) == "")
     ok("a call on the lesson machinery is self", is_self("python tools/lesson_log.py --check"))
     ok("a plain call is not self", not is_self("python tools/run_all.py check"))
+    for cmd in ("ls docs/history",
+                "cd \"c:/a b\" && grep -nE \"deploy|ship > it\" WORKFLOWS.md | head -30",
+                "tail -3 a.txt 2>&1 | cut -c1-200; echo ---; wc -l b.txt",
+                "sed -n 1,40p tools/x.py",
+                "cat VERSION 2>/dev/null"):
+        ok("read-only, not matched: " + cmd, is_read_only("Bash", cmd))
+    for cmd in ("python tools/run_all.py check",
+                "grep x a.txt > out.txt",
+                "echo \"a line\" >> notes.md",
+                "cat $(git ls-files)",
+                "echo \"$(git add -u)\"",
+                "sed -i s/a/b/ f.txt",
+                "sed s/a/b/ f.txt",
+                "ls; git add -u",
+                "FOO=1 ls",
+                "grep \"never closed a.txt",
+                "cat <<EOF",
+                "ls " + "a" * TEXT_CAP):
+        ok("not read-only, matched as before: " + cmd[:60], not is_read_only("Bash", cmd))
+    ok("an edit is never read-only", not is_read_only("Edit", "ls"))
+    ok("an empty call is not read-only", not is_read_only("Bash", "  "))
     e = {"heading": "H", "line": 7, "body": [
         "Tags: lessons, x | brief", "Keys: a b, c", "",
         "THE ONE RIGHT WAY: do the thing first.", "",

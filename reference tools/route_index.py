@@ -41,7 +41,9 @@ three each.
 
 PURPOSE: Match a prompt against the headings and WHEN lines of WORKFLOWS.md,
   the Search keys of every tools/ and tools/hooks/ script, and (v1.57) the
-  index files' entry lines and the repo's own file names, and print the
+  index files' entry lines (the knowledge index in both its files, the
+  shared tags and the cold shelf's single-entry tags, each entry named
+  once however many tags list it) and the repo's own file names, and print the
   ROUTE line or block the prompt hook relays, so an existing workflow,
   script, topic section or file is named before the manager re-derives it,
   with the index headings as the door when nothing hits. Two writes: the
@@ -57,9 +59,11 @@ INTENT: the CEO 2026-09-28, adopting the ZTA gate: "get done what you think
 
 Search keys: route line, route index, which workflow, which script, scripted
 way, zero token, script rule prompt end, existing tool lookup, retrieval
-ladder, index door, route block, where the facts live, effort line.
+ladder, index door, route block, where the facts live, effort line, one
+line an entry, single-entry tags.
 See also: WORKFLOWS.md (the registry it reads); docs/index/MASTER_INDEX.md
-and KNOWLEDGE_INDEX.md (the index layer); tools/lesson_log.py (the matcher
+and KNOWLEDGE_INDEX.md with docs/cold/KNOWLEDGE_INDEX_SINGLES.md (the index
+layer; tools/export_tag_index.py writes the two); tools/lesson_log.py (the matcher
 and stopwords it reuses); tools/hooks/prompt_gauge.py (the hook that prints
 the line or the block); tools/retrieval_eval.py (--route scores both
 faces); docs/index/laws.md "The script rule"; WORKFLOW_METHOD.md "The seed
@@ -86,7 +90,13 @@ SPLIT = re.compile(r"[,;:/()\-]|\bor\b|\band\b")
 DOC_CLOSE = '"' * 3
 
 # ---- the ladder's layers (v1.57) ----
-INDEX_FILES = ("docs/index/MASTER_INDEX.md", "KNOWLEDGE_INDEX.md")
+# The knowledge index is two files since 2026-11-30 (K3 of the systems audit
+# of 2026-11-26 in a receiving install, tools/export_tag_index.py THE
+# SHARED-TAG FLOOR): the tags
+# two entries carry, and the single-entry tags on the cold shelf. Both are
+# read here, so a prompt that hits a single-entry tag is still routed.
+INDEX_FILES = ("docs/index/MASTER_INDEX.md", "KNOWLEDGE_INDEX.md",
+               "docs/cold/KNOWLEDGE_INDEX_SINGLES.md")
 INDEX_MIN_SCORE = 2    # two prompt words on one index line, or one phrase
 INDEX_CAP = 3
 FILES_CAP = 3
@@ -223,7 +233,7 @@ def _specific(ws):
 
 
 def index_entries(text=None, rel="docs/index/MASTER_INDEX.md"):
-    """[{heading, line, keys[], path}] per entry line (`- ...` bullets and `## `
+    """[{heading, line, keys[], path, body}] per entry line (`- ...` bullets and `## `
     headings) of one index file: the line's specific words as single keys,
     its phrases as multi-word keys. `text` given = pure (selftest)."""
     if text is None:
@@ -243,28 +253,54 @@ def index_entries(text=None, rel="docs/index/MASTER_INDEX.md"):
         if not single:
             continue
         keys = single + [p for p in _phrases(body) if len(_specific(_ll.words(p))) > 1]
-        out.append({"heading": body[:110], "line": i, "keys": keys, "path": rel})
+        out.append({"heading": body[:110], "line": i, "keys": keys, "path": rel, "body": body})
+    return out
+
+
+def _score_entries(have, ents):
+    """[(score, entry)] of the entries the prompt's specific words hit."""
+    hits = []
+    for e in ents:
+        score = 0
+        for key in e["keys"]:
+            kw = _specific(_ll.words(key))
+            if kw and all(w in have for w in kw):
+                score += 2 if len(kw) > 1 else 1
+        if score >= INDEX_MIN_SCORE:
+            hits.append((score, e))
+    return hits
+
+
+def _best_once(hits, cap=INDEX_CAP):
+    """Best first, `cap` at most, ONE LINE AN ENTRY (2026-11-30): the
+    knowledge index lists an entry once under each of its tags, so the same
+    line text scored the same under every tag and one entry took all three
+    places (the standup prompt of 2026-11-30 was handed lines 709, 2706 and
+    3738, one entry three times). The first copy in (path, line) order is
+    kept; the places it frees go to the next entries."""
+    hits = sorted(hits, key=lambda t: (-t[0], t[1]["path"], t[1]["line"]))
+    out, seen = [], set()
+    for score, e in hits:
+        text = e.get("body") or e["heading"]
+        if text in seen:
+            continue
+        seen.add(text)
+        out.append((score, e))
+        if len(out) >= cap:
+            break
     return out
 
 
 def index_hits(prompt):
-    """[(score, entry)] over every index file, best first, INDEX_CAP at most;
-    the prompt's generic words never count."""
+    """[(score, entry)] over every index file, best first, INDEX_CAP at most,
+    one line an entry; the prompt's generic words never count."""
     have = set(_specific(_ll.words(prompt)))
     if len(have) < 1:
         return []
     hits = []
     for rel in INDEX_FILES:
-        for e in index_entries(rel=rel):
-            score = 0
-            for key in e["keys"]:
-                kw = _specific(_ll.words(key))
-                if kw and all(w in have for w in kw):
-                    score += 2 if len(kw) > 1 else 1
-            if score >= INDEX_MIN_SCORE:
-                hits.append((score, e))
-    hits.sort(key=lambda t: (-t[0], t[1]["path"], t[1]["line"]))
-    return hits[:INDEX_CAP]
+        hits += _score_entries(have, index_entries(rel=rel))
+    return _best_once(hits)
 
 
 def _stem_words(name):
@@ -449,6 +485,25 @@ _INDEX = """# the master index
 ## Laws
 - docs/index/laws.md - the laws, one stub each
 """
+_KNOW = """# the knowledge index
+## Fauna
+
+- [The gnome hides in the sink](LESSONS.md#the-gnome-hides-in-the-sink) - a gnome at night
+- [The squirrel hides at night](LESSONS.md#the-squirrel-hides-at-night) - a squirrel in the sink too
+
+## Gotchas
+
+- [The gnome hides in the sink](LESSONS.md#the-gnome-hides-in-the-sink) - a gnome at night
+
+## Night
+
+- [The gnome hides in the sink](LESSONS.md#the-gnome-hides-in-the-sink) - a gnome at night
+"""
+_KNOW_COLD = """# the tags under the floor
+## Sinks
+
+- [The gnome hides in the sink](../../LESSONS.md#the-gnome-hides-in-the-sink) - a gnome at night
+"""
 # A WORKFLOWS-shaped registry in the real entry shape, so the selftest and
 # prompt_gauge's selftest pass in any install, whatever its own WORKFLOWS.md.
 SELFTEST_WORKFLOWS = """## Ship a docs-only batch
@@ -528,6 +583,17 @@ def _selftest():
     check("no effort line when levels agree or no entry asks",
           effort_line([(3, ents[0])], "medium") == "" and effort_line([(3, ents[1])], "high") == "")
     check("the door lists the index headings", toc_lines(_INDEX) == ["Systems", "Laws"])
+    # ONE LINE AN ENTRY (2026-11-30): the same entry under three tags, then another entry
+    kn = index_entries(_KNOW, rel="KNOWLEDGE_INDEX.md") + index_entries(_KNOW_COLD, rel="docs/cold/K.md")
+    hits = _best_once(_score_entries(set(_specific(_ll.words("the gnome hides in the sink at night"))), kn))
+    check("one entry listed under three tags takes one place, the first copy's line",
+          [(e["path"], e["line"]) for _, e in hits][:1] == [("KNOWLEDGE_INDEX.md", 4)]
+          and sum(1 for _, e in hits if "gnome hides" in e["heading"]) == 1)
+    check("the place it frees goes to the next entry, the cold file's copy never repeats the hot one",
+          len(hits) == 2 and "squirrel" in hits[1][1]["heading"]
+          and all(e["path"] == "KNOWLEDGE_INDEX.md" for _, e in hits))
+    check("the reader takes the knowledge index's two files",
+          "KNOWLEDGE_INDEX.md" in INDEX_FILES and any(f.startswith("docs/cold/") for f in INDEX_FILES))
     lines, counts = route_block("yes", door=False)
     check("a short prompt gets no block", lines == [] and counts["toc"] == 0)
     lines, counts = route_block(

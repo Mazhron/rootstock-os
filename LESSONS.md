@@ -25,6 +25,12 @@ that stops being true is marked SUPERSEDED with the date and the reason.
 
 ENTRY SHAPE (each `## ` heading is the task shape, in the words a prompt
 would use):
+- THE HEADING CAP (grown in a receiving install, from 2026-11-30):
+  a heading is 160 characters at most, date included: the owner's words or the
+  rule, in fewer words, and the rest in the Tags line's brief.
+  `python tools/lesson_log.py --check` prints a WARN for a longer one dated
+  2026-11-30 or later; the older ones are left as written (a heading
+  is an anchor other files link to).
 - `Tags: lessons, <area> | <brief>` so KNOWLEDGE_INDEX.md lists it.
 - `Keys: a, b c, d` - the terms the prompt hook matches against a prompt
   (a multi-word key hits only when all its words appear).

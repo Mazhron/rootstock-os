@@ -8,7 +8,7 @@ INTENT: an installed Rootstock is an adaptation, not a copy, so the kit must
   never update a project by overwriting its files; this log is the one place
   updates travel as grafts instead.
 
-CURRENT KIT VERSION: **v1.71** (this file is the single source of truth for
+CURRENT KIT VERSION: **v1.72** (this file is the single source of truth for
 the kit's version; entries below are append-only, oldest first).
 
 Search keys: updates, upgrade, graft, version, pull changes, kit update.
@@ -3628,3 +3628,130 @@ entry's Keys phrases makes the prompt hook print a line that starts
 "[HOOK prompt_gauge] CKM: ".
 README: README.md (the version line, eleven skills, the CKM_METHOD.md
 row, 47 working scripts); README_FULL.md (the skills paragraph).
+
+### v1.72 - 2026-11-30 - What a receiving install grew comes home: lesson reminders skip read-only commands, a failed check writes its cause, a cap on lesson headings, a tag index of shared tags only, a name grep before a brief, and the Matrix's Git test
+WHAT: IN PLAIN WORDS, FOR THE OWNER: a project that installed this kit
+ran a systems audit of its own tooling and built the answers there. This
+version brings them home, so every install can have them. (a) The lesson
+reminder at a tool call no longer speaks when the call only reads (a
+grep, a tail, an ls). The words in such a call are a search pattern's,
+not an action's, and they brought up unrelated lessons on nearly every
+call of a standup. (b) When a step of the check loop fails, the ledger
+line now says why: the last line the step printed sits beside FAIL, so
+the cause is on record and not only in the scrollback. (c) A lesson's
+heading is capped at 160 characters from 2026-11-30 on: a longer new one
+gets a warning, the older ones are counted and left as written. (d) The
+index of tags lists only the tags two entries or more share. The tags
+one entry carries move to a second file on the cold shelf, and the
+prompt hook reads both files and names each entry once. (e) Before a
+brief goes to an employee, every existing name it mentions is searched
+for in the tree and written as the search printed it. (f) The Matrix
+method carries the owner's test for what may be filed there. (g) Two
+entries of the security knowledge base are brought level with what was
+built.
+WHAT WAS OFF. (1) hooks/lesson_guard.py matched every shell call against
+LESSONS.md, a read-only one included. (2) reference tools/run_all.py
+wrote "FAIL (<step> (exit N))" in the loop ledger and nothing of what
+the step had printed. (3) Nothing limited the length of a lesson's
+heading, and a heading is a search key that every index repeats. (4)
+reference tools/export_tag_index.py gave every tag a section of the
+index, so a tag one entry carried was a section of one line, and
+reference tools/route_index.py could name the same entry once for each
+tag that listed it. (5) The brief skill did not ask for the names in a
+brief to be checked against the tree.
+WHAT CHANGED. (a) hooks/lesson_guard.py: is_read_only(tool_name, text)
+proves that every command of a shell call only reads and that nothing is
+written to a file, and main() skips the match for such a call. A
+redirect to a file, a substitution, a here-document, a quote that never
+closes, a verb the list does not name, or a call cut at TEXT_CAP all
+stay matched as before. The prompt-time lesson line is unchanged, so a
+lesson about a read verb is still named at the prompt. (b) reference
+tools/run_all.py: fail_cause(out, cap=160) returns the last line of a
+failed step's output that says anything, a pipe made a slash, cut to 160
+characters; a line that names a credential is withheld and the ledger
+says so. _append_loop_line takes the cause and writes it after " - ".
+The runner has a --selftest (pure cases, no group run, no ledger line),
+and the check group lists the --selftest of seven kit scripts, this
+runner among them. (c) reference tools/lesson_log.py: HEADING_CAP (160),
+HEADING_CAP_SINCE ("2026-11-30") and long_headings(); --check prints one
+WARN line for each heading past the cap whose closing date is on or
+after that day, and one count line for the older ones. A WARN never
+fails the check. (d) reference tools/export_tag_index.py: THE SHARED-TAG
+FLOOR (TAG_FLOOR). KNOWLEDGE_INDEX.md keeps the tags two entries or more
+carry and every entry stays in it; the tags under the floor go to
+docs/cold/KNOWLEDGE_INDEX_SINGLES.md, and the generator writes that
+file's one line in docs/cold/INDEX.md, once. --dry-run prints the counts
+on its last line. (e) reference tools/route_index.py reads both index
+files and prints one line an entry however many tags list it. (f)
+skills/brief/SKILL.md, step 2: THE NAME GREP. (g) CKM_METHOD.md,
+"Writing to it": THE GIT TEST, the owner's words with their date, his
+why, and one reading marked as a reading. (h) HOOKS_METHOD.md (THE
+READ-ONLY SKIP; the two index files in the route's line), WIKI_METHOD.md
+(THE SHARED-TAG FLOOR), LESSONS.md (THE HEADING CAP in the entry shape),
+SECURITY_KNOWLEDGE.md (K-2: where the key of a keyed hash lives and what
+a restart costs; K-3: a wrong second-factor code is counted against the
+account and the address).
+CARRIES: hooks/lesson_guard.py (is_read_only, _unquoted, the reader
+lists, the skip in main(), nineteen selftest cases, the header);
+reference tools/run_all.py (import re, _CREDENTIAL_RE, fail_cause, the
+cause argument of _append_loop_line, _selftest, the --selftest flag, the
+two lines in main(), seven lines in the check group, the header);
+reference tools/lesson_log.py (HEADING_CAP, HEADING_CAP_SINCE,
+_HEADING_DATE, long_headings, the lines in the check, one selftest case,
+the header); reference tools/export_tag_index.py (the floor, the second
+file, the cold shelf line, the selftest, the header); reference
+tools/route_index.py (the two index paths, one line an entry, the
+selftest, the header); skills/brief/SKILL.md (one sentence in step 2);
+CKM_METHOD.md (one paragraph); HOOKS_METHOD.md (one paragraph and one
+sentence); WIKI_METHOD.md (one sentence); LESSONS.md (one bullet of the
+entry shape); SECURITY_KNOWLEDGE.md (K-2 and K-3); README.md (the
+version line); this file (this entry).
+GRAFT: each part stands alone, except (4), whose two scripts go
+together. (1) THE READ-ONLY SKIP. An install whose
+tools/hooks/lesson_guard.py is the kit's file takes the new one. An
+edited one grafts is_read_only, _unquoted and the lists they read, the
+skip in main() and the selftest cases, none left behind. (2) THE FAIL
+CAUSE. tools/run_all.py is never copied, because its GROUPS are the
+install's own. Graft import re, _CREDENTIAL_RE, fail_cause, the cause
+argument of _append_loop_line and the " - " line in it, _selftest and
+the --selftest flag. Where the runner reads a failed step's exit code,
+set cause = fail_cause(<that step's stdout and stderr>) and pass it to
+_append_loop_line; a runner that does not capture a step's output must
+capture it first, or the cause is always empty. Then add a --selftest
+line to the check group for each of these the install has: run_all.py,
+hooks/lesson_guard.py, keepwarm.py, output_shape.py, lesson_log.py,
+export_tag_index.py, route_index.py. (3) THE HEADING CAP.
+tools/lesson_log.py is an adapted file in most installs: graft
+HEADING_CAP, HEADING_CAP_SINCE, _HEADING_DATE, long_headings, the lines
+in the check and the selftest case. An install may set HEADING_CAP_SINCE
+to the day it grafts, so that the headings it already has are counted
+and not warned about. Add THE HEADING CAP bullet to the entry shape at
+the head of the install's LESSONS.md. (4) THE INDEX, BOTH SCRIPTS
+TOGETHER. Take reference tools/export_tag_index.py and reference
+tools/route_index.py in the same graft. A new generator with an old
+reader leaves every single-tag section out of what the prompt hook can
+find. After both are in, regenerate (the install's regen group, or
+`python tools/export_tag_index.py`) and commit the two generated files
+and the new line in docs/cold/INDEX.md. Never edit either index file by
+hand, and read the counts (`python tools/export_tag_index.py --dry-run`,
+its last line) before changing TAG_FLOOR. An install that keeps the path
+of its index in a known-links list or a link checker baseline adds the
+cold shelf file there. (5) THE NAME GREP: an unedited
+.claude/skills/brief/SKILL.md takes the kit's file; an edited one gains
+the sentence at the end of step 2. (6) THE METHOD FILES: an install
+that carries CKM_METHOD.md, HOOKS_METHOD.md or WIKI_METHOD.md gains the
+paragraphs named under CARRIES, word for word. (7) THE SECURITY
+ENTRIES: an install that carries SECURITY_KNOWLEDGE.md takes the new
+text of K-2 and K-3 where it has not written its own.
+VERIFY: each of `python tools/hooks/lesson_guard.py --selftest`, `python
+tools/run_all.py --selftest`, `python tools/lesson_log.py --selftest`,
+`python tools/export_tag_index.py --selftest` and `python
+tools/route_index.py --selftest` ends with a line "<name> selftest: 0
+failed". After the regenerate, KNOWLEDGE_INDEX.md and
+docs/cold/KNOWLEDGE_INDEX_SINGLES.md both exist and docs/cold/INDEX.md
+names the second one once. `python tools/lesson_log.py --check` on a
+book with a heading past 160 characters prints a line that starts
+"  headings past 160 characters:". A check group made to fail on
+purpose leaves a loop ledger line whose result reads "FAIL (<step>
+(exit N)) - <the step's last line>".
+README: README.md (the version line).

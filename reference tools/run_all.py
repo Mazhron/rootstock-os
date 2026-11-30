@@ -8,6 +8,7 @@ Usage:
   python tools/run_all.py regen check metrics  # several, in the order given
   python tools/run_all.py session            # the standard end-of-session chain
   python tools/run_all.py --stale            # last run + age (days) per group
+  python tools/run_all.py --selftest         # fail_cause's pure cases; runs no group, writes no ledger
 
 THE LOOP LEDGER (the CEO's ruling 2026-09-14, "any script that should be run
 multiple times must be called by the main looping script"): every group run
@@ -16,10 +17,15 @@ so a stale habitual script shows up instead of silently drifting (metrics_
 report.py's ledger once stalled at 09-03 while sibling scripts in the same
 group ran by hand). tools/hooks/session_start.py reads this ledger's
 `last_run("session")` to decide whether to run the session group itself.
+A failed run's result names the step and its exit code, then " - " and
+the last line the step printed (fail_cause, cut to 160 characters; a line
+that names a credential is withheld), so the cause is in the ledger and
+not only in the scrollback.
 
 Groups (edit GROUPS to add a script - the Script Rule applies to this file
 too: changed only to add or fix):
   check    library/index sanity (check_claude_md) + the lesson lint (lesson_log --check)
+           + the --selftest cases of seven kit scripts (this runner among them)
   regen    every generated design artifact (sheets + all webs + wiki view)
   tests    the full sweepable test roster (run_tests --all; slow, ~25 min)
   metrics  the company scorecard (parses SUBAGENTS.md, appends its ledger)
@@ -38,7 +44,9 @@ just chains them, prints each one's tail, and stops on the first failure.
 
 PURPOSE: Chain habitual scripts by named group (check/regen/tests/metrics/
   probes/builds/backup/session/standup) and ledger every group run so
-  staleness is visible instead of silent. The members listed in GROUPS
+  staleness is visible instead of silent, a failed run with its cause
+  beside FAIL (fail_cause: the failed step's last output line, a line
+  that names a credential withheld). The members listed in GROUPS
   are the origin project's own (its exporters and probes, core_diet.py
   --move at the head of check, a fork watch in metrics that reads the
   public repo's forks, backup_push.py and then ckm.py --sync in backup
@@ -48,12 +56,13 @@ INTENT: any script that should be run multiple times must be called by the
   main looping script - never chained by hand a second time.
 
 Search keys: run all, parent script, session chain, script groups, loop
-ledger, stale groups.
+ledger, stale groups, fail cause, cause beside FAIL.
 See also: REPORTING_METHOD.md; tools/run_tests.py; docs/systems/testing.md;
 docs/history/loop_runs.txt; tools/hooks/session_start.py (THE LOOP).
 """
 import datetime
 import os
+import re
 import subprocess
 import sys
 import time
@@ -76,7 +85,14 @@ GROUPS = {
                 ["tools/split_knowledge.py", "--check"],   # THE KNOWLEDGE SPLIT (2026-10-13, NS-38 phase 2): the kit's knowledge/ tree in step with LESSONS.md; STALE is a refresh_kit reminder, never a FAIL
                 ["tools/law_gaps.py"],   # THE LAW LEDGERS (2026-09-29): the archive sweep + the workflow-rule proxy, WARN lines only
                 ["tools/guard_replay.py", "--days", "7", "--record"],   # THE GUARD REPLAY (2026-09-30, a serio-focus take): the guards over the last week of recorded calls, WARN on a LOST rule
-                ["tools/grain_scan.py", "--quiet"]],   # THE GRAIN SCAN (2026-10-12): every sliced ladder as the player sees it, WARN on a stage under the grain line or the cut floor
+                ["tools/grain_scan.py", "--quiet"],   # THE GRAIN SCAN (2026-10-12): every sliced ladder as the player sees it, WARN on a stage under the grain line or the cut floor
+                ["tools/run_all.py", "--selftest"],   # THE FAIL CAUSE (P2 of the systems audit of 2026-11-26 in a receiving install, built 2026-11-29): the cause beside FAIL in loop_runs.txt, pure cases, no ledger written
+                ["tools/hooks/lesson_guard.py", "--selftest"],   # THE READ-ONLY SKIP (P1 of the same audit): a shell call that only reads is not matched against LESSONS.md
+                ["tools/keepwarm.py", "--selftest"],   # THE KEEP-WARM PARSER (F1 of the systems audit of 2026-11-26 in a receiving install, added 2026-11-29): the ping turns, the MISS and the verdict line on canned lines in memory
+                ["tools/output_shape.py", "--selftest"],   # THE OUTPUT SHAPE'S COUNT (F1 of the same audit): a repeated message id metered once, the hidden share, the CHECK verdict
+                ["tools/lesson_log.py", "--selftest"],   # THE LESSON LINT'S OWN CASES (K4 of the systems audit of 2026-11-26 in a receiving install, added 2026-11-29): the match, the signals and the heading cap of 160 characters
+                ["tools/export_tag_index.py", "--selftest"],   # THE SHARED-TAG FLOOR (K3 of the systems audit of 2026-11-26 in a receiving install, built 2026-11-30): the knowledge index's split into the hot file and the cold shelf file on canned entries; no project file written
+                ["tools/route_index.py", "--selftest"]],   # THE ROUTE'S READER (the same K3): one line an entry however many tags list it, both files of the knowledge index read; the hook's matcher had no place in the loop before
     "regen":   [["tools/export_upgrades.py"],
                 ["tools/memory_chains.py"],   # THE MEMORIES SHOP's chain table (2026-09-21)
                 ["tools/export_upgrade_web.py"],
@@ -110,8 +126,31 @@ def which_ws():
     return "WS2" if "travis" in home else ("WS1" if "owner" in home else "WS?")
 
 
-def _append_loop_line(group, seconds, failed_script=""):
-    """One line per group run: date time | ws | group | seconds | result."""
+_CREDENTIAL_RE = re.compile(r"(password|passwd|secret|token|api[_-]?key)\s*[=:]|://[^/\s:@]+:[^@\s]+@", re.I)
+
+
+def fail_cause(out, cap=160):
+    """Pure: the last line of a failed step's output that says anything, made
+    safe for one pipe-delimited ledger line (P2 of the systems audit of
+    2026-11-26 in a receiving install: a FAIL line named the step and its
+    exit code, never the
+    cause). A line that names a credential is withheld (secrets never enter
+    git)."""
+    for ln in reversed((out or "").splitlines()):
+        ln = " ".join(ln.split())
+        if not ln:
+            continue
+        if _CREDENTIAL_RE.search(ln):
+            return "(line withheld: it names a credential)"
+        ln = ln.replace("|", "/")
+        return (ln[:cap - 3] + "...") if len(ln) > cap else ln
+    return ""
+
+
+def _append_loop_line(group, seconds, failed_script="", cause=""):
+    """One line per group run: date time | ws | group | seconds | result.
+    A failed run's result is FAIL (step (exit N)), then " - " and the cause
+    (fail_cause) when the step printed one."""
     os.makedirs(os.path.dirname(LOOP_LEDGER), exist_ok=True)
     fresh = not os.path.isfile(LOOP_LEDGER)
     with open(LOOP_LEDGER, "a", encoding="utf-8") as fh:
@@ -119,6 +158,8 @@ def _append_loop_line(group, seconds, failed_script=""):
             fh.write("# THE LOOP (append-only): one line per run_all group "
                       "run. date time | ws | group | seconds | result\n")
         result = "FAIL (%s)" % failed_script if failed_script else "ok"
+        if failed_script and cause:
+            result += " - " + cause
         stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
         fh.write("%s | %s | %s | %.1f | %s\n" % (
             stamp, which_ws(), group, seconds, result))
@@ -164,6 +205,30 @@ def print_stale():
                 group, dt.strftime("%Y-%m-%d %H:%M"), age))
 
 
+def _selftest():
+    """Pure cases on fail_cause; never runs a group, never writes the ledger."""
+    fails = 0
+    cases = [
+        ("the last line that says anything, a pipe made a slash",
+         "a\nERROR: 3 checks failed | see log\n\n", "ERROR: 3 checks failed / see log"),
+        ("no output gives no cause", "", ""),
+        ("a line that names a password is withheld",
+         "x\npassword = made-up\n", "(line withheld: it names a credential)"),
+        ("a line with a login inside an address is withheld",
+         "fetch https://user:word@host/x failed", "(line withheld: it names a credential)"),
+    ]
+    for label, out, want in cases:
+        good = fail_cause(out) == want
+        print(("PASS  " if good else "FAIL  ") + label)
+        fails += not good
+    long_cause = fail_cause("w " * 200)
+    good = len(long_cause) == 160 and long_cause.endswith("...")
+    print(("PASS  " if good else "FAIL  ") + "a long line is cut to 160 characters")
+    fails += not good
+    print("run_all selftest: %d failed" % fails)
+    return 1 if fails else 0
+
+
 def main():
     args = [a for a in sys.argv[1:]]
     if not args or "--list" in args:
@@ -172,6 +237,8 @@ def main():
     if "--stale" in args:
         print_stale()
         return
+    if "--selftest" in args:
+        sys.exit(_selftest())
     for a in args:
         if a not in GROUPS:
             sys.exit("Unknown group '%s' (see --list)." % a)
@@ -181,6 +248,7 @@ def main():
     for group in args:
         t0 = time.time()
         failed_label = ""
+        cause = ""
         for step in GROUPS[group]:
             label = " ".join(step)
             print("== %s" % label)
@@ -192,8 +260,9 @@ def main():
                 print("   " + ln)
             if r.returncode != 0:
                 failed_label = "%s (exit %d)" % (label, r.returncode)
+                cause = fail_cause(r.stdout + r.stderr)
                 break
-        _append_loop_line(group, time.time() - t0, failed_label)
+        _append_loop_line(group, time.time() - t0, failed_label, cause)
         if failed_label:
             sys.exit("STOPPED: %s failed." % failed_label)
     print("\nALL GROUPS COMPLETE (%d)." % len(args))

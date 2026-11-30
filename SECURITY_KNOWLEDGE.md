@@ -97,9 +97,13 @@ Tags: security, sign-in, password | How a password is kept and how a sign-in pag
   pretends it sent.
   The hash is a keyed one (an HMAC with a server secret) where it can
   be: a plain hash of six digits is walked in a million tries by
-  anyone holding the table. The program this grew in stores a plain
-  one, so there the short life and the count of tries are what
-  protect it.
+  anyone holding the table. In the program this grew in the key is
+  32 random bytes made when the server starts and held in memory
+  only, in no file, no table and no env line: there is no secret to
+  store or to leak, and the cost is that a restart voids the codes
+  sent in the ten minutes before it (the person asks for a new one).
+  A test reads the stored hash of a sent code and finds it is not
+  the plain hash of that code.
 - CHECK: a test spends five wrong tries and then offers the right code.
 - GROWN: 2026-11, a multi-company business web program.
 
@@ -114,9 +118,10 @@ Tags: security, sign-in, password | How a password is kept and how a sign-in pag
   has a window (four wrong tries inside fifteen minutes), a wrong
   e-mail counts the same as a wrong password, and a right password
   clears it. The block is K-9's timed block, not K-7's standing one.
-  A wrong second-factor code is counted against the account only in
-  the program this grew in; counting it by address too is a known
-  next step there.
+  A wrong second-factor code after a right password is counted the
+  same way, against the account and against the address, and the
+  right password does not clear the address's count until the code
+  is right too.
   The count per account stays beside the new one, and it has a cost
   to keep in view: anyone who knows a person's e-mail can lock that
   person out for the length of the account's lock by typing it

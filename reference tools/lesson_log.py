@@ -28,7 +28,9 @@ line goes through tools/_ledger.py so an unchanged rerun does not grow it.
 PURPOSE: Serve the lesson loop's three ends: match a prompt against the
   Keys lines of LESSONS.md entries and name the ones to read first; scan a
   transcript slice for trial-and-error signals so the Stop hook can advise
-  a lesson; lint the entries' shape and ledger the counts for the check loop.
+  a lesson; lint the entries' shape and ledger the counts for the check loop,
+  with a WARN on a heading past HEADING_CAP characters dated on or after
+  HEADING_CAP_SINCE (the older ones counted and left as written).
 INTENT: the CEO 2026-09-20: a lesson is written the moment it is learned
   and met again before the next attempt at the same task shape, so the one
   right way runs first and trial and error is not paid for twice.
@@ -155,6 +157,27 @@ def lint(text=None):
         if missing:
             probs.append("%s: missing %s" % (e["heading"], ", ".join(missing)))
     return probs
+
+
+# THE HEADING CAP (K4 of the systems audit of 2026-11-26 in a receiving install, built 2026-11-29): a heading is a search key, and 76 of
+# the book's 219 ran past 160 characters. No mass rewrite: a heading dated before HEADING_CAP_SINCE is counted and
+# left as written; one dated on or after it gets a WARN line of its own (never a FAIL).
+HEADING_CAP = 160
+HEADING_CAP_SINCE = "2026-11-30"
+_HEADING_DATE = re.compile(r"(\d{4}-\d{2}-\d{2})\)?\s*$")
+
+
+def long_headings(text=None):
+    """(new, old): the headings past HEADING_CAP characters; new = its closing date is HEADING_CAP_SINCE or later.
+    A long heading with no date at its end is counted as old (it cannot be dated)."""
+    new, old = [], []
+    for e in entries(text):
+        h = e["heading"]
+        if len(h) <= HEADING_CAP:
+            continue
+        m = _HEADING_DATE.search(h)
+        (new if m and m.group(1) >= HEADING_CAP_SINCE else old).append(h)
+    return new, old
 
 
 # -------------------------------------------------------- transcript --
@@ -366,6 +389,13 @@ def check():
           % (len(ents), adv, wr, mt, verdict))
     for p in probs:
         print("  FAIL " + p)
+    new_long, old_long = long_headings()
+    for h in new_long:
+        print("  WARN a heading of %d characters (the cap is %d; the lesson in fewer words, the rest in its Tags line): %s..."
+              % (len(h), HEADING_CAP, h[:90]))
+    if new_long or old_long:
+        print("  headings past %d characters: %d dated %s or later, %d older (left as written)"
+              % (HEADING_CAP, len(new_long), HEADING_CAP_SINCE, len(old_long)))
     line = "%s | %s | CHECK | entries %d | advised7d %d | written7d %d | matched7d %d | %s%s" % (
         _now(), workstation(), len(ents), adv, wr, mt, verdict,
         (" (" + "; ".join(probs)[:160] + ")") if probs else "")
@@ -443,6 +473,11 @@ def _selftest():
     ok("a result the harness records twice is one run, not a repeat after an error",
        not any("ran 2 times" in s for s in signals(twice)))
     ok("the slice starts at the last typed prompt", user_text_indexes(recs) == [0, 17])
+    long_book = ("# T\n\n## " + "a " * 90 + "(an old long one, 2026-11-20)\nx\n\n## " + "b " * 90 + "(a new long one, 2026-11-30)\nx\n\n"
+                 "## A short one (2026-11-30)\nx\n\n## " + "c " * 90 + "with no date\nx\n")
+    new_long, old_long = long_headings(long_book)
+    ok("a heading past the cap warns only when dated on or after the cap's day; an older or undated one is counted, a short one is neither",
+       len(new_long) == 1 and new_long[0].startswith("b ") and len(old_long) == 2)
     print("lesson_log selftest: %d failed" % fails)
     return 1 if fails else 0
 

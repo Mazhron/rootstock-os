@@ -148,6 +148,18 @@ Mazhron 2026-11-29: "if the lesson was learned, it was learned." So:
 - A project that USES an entry marks it: + when it worked, - with the
   reason when it did not.
 
+THE GIT TEST (the owner, 2026-11-30): "if it wouldn't go to Git, it doesn't
+go to CKM." A reading, not his words: before an entry is filed, ask whether
+its text could be committed to a repository; if it names a secret, a
+client's data or anything private to one project, it stays in that
+project's book, and only the craft that holds in any project is filed.
+He gave the why with it, verbatim: "The intent of CKM is to have a place to
+strore knowledge, lessons, workflows, gotchas, intent and more. In this way
+any project can reference what was learned in other projects and add it to
+their own knowledge. As they learn, they can share. Every project should
+maintain the wiki method, refencing other parts, indexes, etc so everything
+remains efficient."
+
 See also: LESSONS.md "the lesson law"; SECURITY_METHOD.md (secrets).
 
 ## Sharing it between machines (why two machines never collide)

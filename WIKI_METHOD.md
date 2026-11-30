@@ -129,7 +129,13 @@ law covers memories too; a wrong memory is marked superseded in place.
   at their fingertips, and new files/tags grow the index automatically
   (reference implementation: Everwood's tools/export_tag_index.py ->
   KNOWLEDGE_INDEX.md). Tag new hard-won sections as they are written -
-  same incremental law as headings.
+  same incremental law as headings. THE SHARED-TAG FLOOR (2026-11-30, grown in
+  a receiving install): a tag is a section of the index only when two
+  entries or more carry it; the generator writes the tags under that
+  floor to docs/cold/KNOWLEDGE_INDEX_SINGLES.md (on the day it was made,
+  most of the tags, each a section of one line whose entry a shared tag
+  already listed), and every entry stays in the hot file. So a new section takes
+  at least one tag that exists.
 
 ## The expansion doctrine (files are cheap - grow fearlessly)
 Tags: process, architecture | Default to new topic files and indexes; storage and tail-reads are nearly free, cramming is not

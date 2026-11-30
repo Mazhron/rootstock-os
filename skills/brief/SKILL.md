@@ -29,7 +29,10 @@ appending/auditing). Then compose the brief with ALL of:
    not wander the repo discovering things. A task type with a standing
    contract (the mockup: mock/BRIEF.md) is pointed at by path, never pasted;
    the brief then holds only the task, the data each verb must change, the
-   probe lines and the pointers.
+   probe lines and the pointers. THE NAME GREP (2026-11-29): every existing
+   function, file, route, table and column the brief or its contract names
+   is grepped in the tree first, in one call, and written as the grep
+   printed it with its file; a name the task makes new is marked NEW.
 3. THE RULES BLOCK (the diet, 2026-11-03): four lines, verbatim, the root
    filled in, that point at the fixed text and keep the tokens the brief
    guard checks for (STAMP:, TOOLS:, WORKFLOW:, INTENT:, "STOP and report",
