@@ -1,8 +1,8 @@
 # Lessons - harness (the one-right-way book, the harness slice)
 THE SOURCE: a lesson is written in this file, under its own `## ` heading. This header, the manifest and the pointer index are refreshed by `python "reference tools/split_knowledge.py"`; no entry is ever rewritten.
 
-PURPOSE: The harness slice of the one-right-way book, 73 entries whose Tags
-  name asks, balance, budget, checkpoint and 52 more:
+PURPOSE: The harness slice of the one-right-way book, 75 entries whose Tags
+  name asks, balance, budget, checkpoint and 53 more:
   each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO
   INSTEAD, in the words of the session that learned it, so a project in
   this domain reads only what applies to it.
@@ -2669,3 +2669,47 @@ place no function level check covers.
   selftest list names the failure line as well as the success line.
 
 See also: the lesson "A push skipped for a missing remote is not a ship"; SUBAGENT_METHOD.md (verify cheap: tests, then the diff, then a read on smell); CKM_METHOD.md.
+
+## Copy a kit's exact bytes on Windows (git archive and checkout both apply core.autocrlf, the Infiniquarry install, 2026-11-30)
+Tags: lessons, kit, install, git | `git archive` is not "the bytes git publishes" when core.autocrlf is true; set autocrlf false in the kit clone and copy from its working tree
+Keys: copy the kit, exact bytes, git archive, crlf, autocrlf, line endings, checksums fail, sha256sums mismatch, anchor not found, patch anchor
+
+THE ONE RIGHT WAY: in the project's kit clone set core.autocrlf to false
+(the clone's own config, not the global one), then `git rm --cached -r -q .`
+and `git reset -q --hard <tag>`; the working tree is now LF, SHA256SUMS
+holds on disk, and every copy, diff and patch anchor is taken from that clone.
+
+- TRIED: verifying the clone's SHA256SUMS on the working tree. FAILED
+  BECAUSE: all 124 lines mismatched; the machine's global autocrlf=true had
+  checked out CRLF. DO INSTEAD: verify against `git show <tag>:<path>`
+  (0 bad), then fix the clone as above.
+- TRIED: `git archive <tag> | tar -x` as "the exact released bytes" for the
+  copy. FAILED BECAUSE: git archive applies the same autocrlf conversion;
+  the copies were CRLF and the installer's LF anchors found nothing (it
+  stopped on its first multi-line anchor). DO INSTEAD: copy from the LF
+  clone; the assert-replace installer then ran clean on the first try.
+- NUANCE: rootstock_update_check.py reads UPGRADES.md from the clone;
+  normalizing CRLF to LF there too keeps a clone on another machine with
+  autocrlf still on verifiable.
+See also: the lesson "Checksums are hashed from the bytes git publishes, never from the working copy"; 0 - READ ME FIRST.md STEP 1; the lesson "Install Rootstock into a new project from a sibling install's patch map"
+
+## A replace that adds a trailing comment takes the whole line as its anchor (the version reader that lost its .read(), 2026-11-30)
+Tags: lessons, scripts, install, patching | an anchor that ends mid-expression puts the comment in front of the rest of the line; anchor on the full line or append the comment after the line's end
+Keys: assert replace, patch script, add a comment, trailing comment, anchor ends mid line, installer patch, read inside comment, hook broke
+
+THE ONE RIGHT WAY: when a replacement adds a `# comment`, the anchor is the
+whole line (up to its newline), so the comment lands after everything the
+line still does; then run the selftest of every caller, not only the file.
+
+- TRIED: anchoring `open(os.path.join(ROOT, "project.godot"), encoding="utf-8")`
+  in hooks/_hooklib.py and appending a comment (a receiving project moving
+  the version file to game/). FAILED BECAUSE: the original line went on with
+  `.read()`, which ended up inside the comment; txt became a file object and
+  re.search would raise TypeError in pre_compact and session_end (the except
+  caught only OSError). Every selftest passed because none calls
+  project_version. DO INSTEAD: the whole-line anchor; a read-only purpose
+  audit employee caught it by reading the diff against the kit.
+- NUANCE: after an install, a read-only audit of every patched kit thing
+  (diff against the kit original, flag each) is the check that finds what
+  the selftests do not exercise.
+See also: the lesson "A selftest that calls the functions has not run the command line"; the lesson "Install Rootstock into a new project from a sibling install's patch map"; CONTRIBUTING.md "THE PURPOSE AUDIT"
