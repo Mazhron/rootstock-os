@@ -8,7 +8,7 @@ INTENT: an installed Rootstock is an adaptation, not a copy, so the kit must
   never update a project by overwriting its files; this log is the one place
   updates travel as grafts instead.
 
-CURRENT KIT VERSION: **v1.72** (this file is the single source of truth for
+CURRENT KIT VERSION: **v1.73** (this file is the single source of truth for
 the kit's version; entries below are append-only, oldest first).
 
 Search keys: updates, upgrade, graft, version, pull changes, kit update.
@@ -3755,3 +3755,75 @@ book with a heading past 160 characters prints a line that starts
 purpose leaves a loop ledger line whose result reads "FAIL (<step>
 (exit N)) - <the step's last line>".
 README: README.md (the version line).
+
+### v1.73 - 2026-12-01 - Vacation mode: a session keeps a project moving for days with the owner away, a private GitHub issue as the mailbox and a wake every 30 minutes inside a working window
+WHAT: IN PLAIN WORDS, FOR THE OWNER: overnight mode kept one unattended
+night's context small, but nothing woke a session up, and nothing let
+the owner talk to it from a phone. Vacation mode does both, for days.
+One command turns it on: overnight mode, a working window (09:00 to
+21:00 by default) and one issue in a PRIVATE GitHub repo as the
+mailbox. The session sets one recurring schedule that wakes it every 30
+minutes inside the window. Each wake runs one script that reads the
+owner's new comments, honours STOP and RESUME, runs the project's cheap
+checks, stamps a heartbeat into the issue and prints what this wake must
+do: the owner's messages first, then the project's own intake of its
+users' requests, then the next queue item that needs nobody's answer. A
+question parks its item, never the session: it is posted with a tag
+(Q1, Q2, ...) and the session takes the next buildable item. The owner
+answers from the GitHub app ("Q1: yes"). A wake with no news is one
+short turn, and a 30-minute beat keeps the prompt cache warm, so it
+reads the context at a tenth of the price. One command turns it off and
+reports the trip.
+WHAT WAS OFF. Nothing in the kit woke a session on a schedule or carried
+the owner's words into it while they were away. The harness's own
+scheduler (CronCreate) existed, but no kit script told a wake what to
+read, what to skip and when to stop, and no file said which comments
+are instructions.
+WHAT CHANGED. (a) New reference tools/vacation.py: --on (the mailbox
+issue made or reused, the owner's login from gh, the window and beat,
+the checks, overnight mode switched on through compact_gate's
+overnight_switch, the CronCreate line printed), --tick (the window, the
+first wake of a day, the wind-down one beat before the window closes,
+the owner's new comments shown word for word and anyone else's only
+counted, STOP and RESUME, the checks, the heartbeat in the issue body,
+a GAP line when a wake inside the window came more than three beats
+after the last, one TICK line in docs/history/vacation_runs.txt, and a
+DO line), --post and --post-file (one comment, carrying the invisible
+mark `<!-- rootstock-vacation -->` so the tick never reads the session's
+own words back: gh posts as the signed-in account, usually the owner's
+own), --status, --off (the report, overnight mode off) and --selftest.
+Bodies go to gh on standard input (`--body-file -`), so the script
+makes no temporary file; it writes only .claude/vacation.json (its
+state) and docs/history/vacation_runs.txt. --on refuses a repo that gh
+does not call private, and --off switches overnight mode off only when
+vacation mode was on. (b) New skills/vacation/SKILL.md: on, tick
+(the work order, the limits while away), off, status. (c)
+skills/overnight/SKILL.md: the offer section names /vacation for days
+away. (d) reference tools/run_all.py: the check group runs
+`tools/vacation.py --selftest`. (e) SKILLS.md, README.md and
+README_FULL.md: twelve skills.
+CARRIES: reference tools/vacation.py (new); skills/vacation/SKILL.md
+(new); skills/overnight/SKILL.md (one sentence at the end of "Offer
+it"); reference tools/run_all.py (one line in the check group, the
+docstring's count); SKILLS.md (the PURPOSE list, the /vacation entry,
+the history line);
+README.md and README_FULL.md (the skill lists);
+knowledge/lessons/harness.md (one new entry: a script that posts to
+GitHub sends the text on stdin and marks its own comments); LESSONS.md
+and knowledge/MANIFEST.md (regenerated).
+GRAFT: copy reference tools/vacation.py to tools/vacation.py and
+skills/vacation/ to .claude/skills/vacation/; the install needs
+tools/compact_gate.py (kit v1.68) and the gh CLI signed in. An unedited
+.claude/skills/overnight/SKILL.md takes the kit's file; an edited one
+gains the sentence. An install whose run_all.py is its own adds the one
+check line. Nothing switches on: the mode stays off until the owner runs
+/vacation on, and with it off the kit changes no harness default. THE
+LESSON: a project that seeded its book from knowledge/lessons/harness.md
+may take the new entry verbatim.
+VERIFY: `python tools/vacation.py --selftest` ends with "vacation
+selftest: 0 failed". `python tools/vacation.py --status` prints
+"VACATION is OFF" on an install that never turned it on. With the mode
+on, one `--tick` by hand prints a block whose last line starts "DO:",
+and the mailbox issue's body reads "Heartbeat: last wake <now>".
+README: README.md (the version line, the skills row); README_FULL.md
+(the skills paragraph).

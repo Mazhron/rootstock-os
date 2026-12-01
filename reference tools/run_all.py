@@ -25,7 +25,7 @@ not only in the scrollback.
 Groups (edit GROUPS to add a script - the Script Rule applies to this file
 too: changed only to add or fix):
   check    library/index sanity (check_claude_md) + the lesson lint (lesson_log --check)
-           + the --selftest cases of seven kit scripts (this runner among them)
+           + the --selftest cases of eight kit scripts (this runner among them)
   regen    every generated design artifact (sheets + all webs + wiki view)
   tests    the full sweepable test roster (run_tests --all; slow, ~25 min)
   metrics  the company scorecard (parses SUBAGENTS.md, appends its ledger)
@@ -92,7 +92,8 @@ GROUPS = {
                 ["tools/output_shape.py", "--selftest"],   # THE OUTPUT SHAPE'S COUNT (F1 of the same audit): a repeated message id metered once, the hidden share, the CHECK verdict
                 ["tools/lesson_log.py", "--selftest"],   # THE LESSON LINT'S OWN CASES (K4 of the systems audit of 2026-11-26 in a receiving install, added 2026-11-29): the match, the signals and the heading cap of 160 characters
                 ["tools/export_tag_index.py", "--selftest"],   # THE SHARED-TAG FLOOR (K3 of the systems audit of 2026-11-26 in a receiving install, built 2026-11-30): the knowledge index's split into the hot file and the cold shelf file on canned entries; no project file written
-                ["tools/route_index.py", "--selftest"]],   # THE ROUTE'S READER (the same K3): one line an entry however many tags list it, both files of the knowledge index read; the hook's matcher had no place in the loop before
+                ["tools/route_index.py", "--selftest"],   # THE ROUTE'S READER (the same K3): one line an entry however many tags list it, both files of the knowledge index read; the hook's matcher had no place in the loop before
+                ["tools/vacation.py", "--selftest"]],   # THE VACATION TICK (kit v1.73): the window, the cron line, STOP and RESUME, the owner-only mailbox filter, each command once through main; sends nothing
     "regen":   [["tools/export_upgrades.py"],
                 ["tools/memory_chains.py"],   # THE MEMORIES SHOP's chain table (2026-09-21)
                 ["tools/export_upgrade_web.py"],

@@ -46,7 +46,9 @@ without being asked, in plain words:
 - how it starts: the owner says "overnight on", or types /overnight.
 An offer is a sentence, never the switch: the mode stays off until the
 owner's word (step 1 below). An owner who has said no is not asked again
-in that session.
+in that session. Away for DAYS rather than a night (a trip, a holiday):
+offer /vacation instead (kit v1.73), which turns this mode on and adds a
+mailbox and a wake every 30 minutes.
 
 ## /overnight on
 

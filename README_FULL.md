@@ -672,10 +672,11 @@ because context lives in files, not in the conversation.
   project's measurements, a cleared session re-arms in about 15-20k
   tokens instead of dragging hundreds of thousands.
 
-Eleven rituals ship as Claude Code skills, invocable as slash commands:
+Twelve rituals ship as Claude Code skills, invocable as slash commands:
 `/standup`, `/checkpoint`, `/ship`, `/brief`, `/runaway`, `/preserve`,
 `/intent`, `/correct`, `/flag`, `/overnight` (the one switch for
-unattended work, off unless its owner turns it on) and `/ckm` (search,
+unattended work, off unless its owner turns it on), `/vacation` (its
+multi-day sibling: a mailbox issue and a wake every 30 minutes) and `/ckm` (search,
 file, mark and sync the Claude Knowledge Matrix, the owner's private
 knowledge repo shared by every project; optional, CKM_METHOD.md). Most also fire on plain phrases ("that's
 wrong" runs `/correct`, "get rid of" runs `/preserve`), and `/ship`,

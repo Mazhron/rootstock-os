@@ -1,8 +1,8 @@
 # Lessons - harness (the one-right-way book, the harness slice)
 THE SOURCE: a lesson is written in this file, under its own `## ` heading. This header, the manifest and the pointer index are refreshed by `python "reference tools/split_knowledge.py"`; no entry is ever rewritten.
 
-PURPOSE: The harness slice of the one-right-way book, 73 entries whose Tags
-  name asks, balance, budget, checkpoint and 52 more:
+PURPOSE: The harness slice of the one-right-way book, 74 entries whose Tags
+  name asks, balance, budget, checkpoint and 54 more:
   each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO
   INSTEAD, in the words of the session that learned it, so a project in
   this domain reads only what applies to it.
@@ -2669,3 +2669,29 @@ place no function level check covers.
   selftest list names the failure line as well as the success line.
 
 See also: the lesson "A push skipped for a missing remote is not a ship"; SUBAGENT_METHOD.md (verify cheap: tests, then the diff, then a read on smell); CKM_METHOD.md.
+
+## A script that posts to GitHub sends the text on stdin and marks its own comments (a temp file's removal refused; gh posts as the owner, 2026-12-01)
+Tags: lessons, scripts, github, preservation, vacation | A script that writes a GitHub comment or issue body passes the text to gh on standard input (`--body-file -`), so it makes and removes no file, and marks every comment it writes so a later read can tell them from the owner's: gh posts as the signed-in account, usually the owner's own login
+Keys: gh issue comment, gh issue edit, gh issue create, body-file, temp file, tempfile, os.remove, preserve guard refusal, deletion code, mailbox, owner login, own comments, read back, bot posts as owner, vacation
+
+THE ONE RIGHT WAY: `subprocess.run(["gh", "issue", "comment", N, "--repo",
+R, "--body-file", "-"], input=text, ...)`, the same for `issue edit` and
+`issue create`. Every comment the script writes starts with an invisible
+mark (`<!-- rootstock-vacation -->` in tools/vacation.py), and the reader
+skips a comment that carries it before it looks at the login.
+
+- TRIED (2026-12-01, the first write of tools/vacation.py): a gh helper
+  that wrote the body to a temp file and removed the file afterwards.
+  FAILED BECAUSE: the preserve guard refuses any write that puts
+  deletion code into a script, the script's own temp file included, and
+  the whole file had to be written again. DO INSTEAD: stdin, as above;
+  no file is made, so none is removed.
+- TRIED (the same write): the tick told the owner's words from anyone
+  else's by the comment's login alone. FAILED BECAUSE: gh is signed in
+  as the owner, so every comment the session posted carried the owner's
+  login and would have come back at the next wake as a new instruction.
+  Found by the manager's read before the selftest ran. DO INSTEAD: the
+  mark, and a selftest case with a marked comment by the owner's login
+  that must not be shown.
+
+See also: tools/vacation.py (gh, post, split_comments); skills/vacation/SKILL.md; hooks/preserve_guard.py; the lesson "A selftest that calls the functions has not run the command line".

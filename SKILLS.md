@@ -1,7 +1,7 @@
 # SKILLS.md - the skills shelf (PORTABLE, part of the future-project kit)
 
 PURPOSE: The skills shelf: catalogs each ritual, standup, checkpoint, ship,
-  brief, runaway, preserve, intent, correct, flag, overnight, as an invocable Claude Code
+  brief, runaway, preserve, intent, correct, flag, overnight, vacation, as an invocable Claude Code
   skill in .claude/skills/, so a ritual runs from a script instead of from
   memory.
 INTENT: Mazhron's ruling 2026-09-03: rituals that live only as law text get
@@ -63,6 +63,19 @@ the skills operationalize).
   talks about work while they sleep or work without their input (kit
   v1.70; an offer is a sentence, never the switch). Only the owner turns it on; with it off the kit
   changes no harness default.
+- **/vacation** - overnight mode's multi-day sibling (Mazhron 2026-12-01:
+  "it's imperative that session is able to continue working when I'm
+  gone, so the project doesn't halt just because I'm gone"). On:
+  `tools/vacation.py --on --repo OWNER/NAME` turns overnight mode on,
+  names a working window (09:00 to 21:00) and makes one private GitHub
+  issue the mailbox; the session then makes one recurring CronCreate job
+  that sends "/vacation tick" every 30 minutes inside the window. Each
+  wake runs `--tick` (the owner's new comments only, STOP and RESUME, the
+  checks, a heartbeat in the issue body) and follows its DO line: the
+  owner's messages, the project's intake, the next queue item that needs
+  nobody's answer; a question parks its item, never the session. Off
+  reports the trip and puts overnight mode back. Only the owner turns it
+  on.
 - **/preserve** - THE PRESERVATION LAW's front (Mazhron 2026-09-11: the
   law lived in prose plus three loose scripts). Takes a target and offers
   the three lawful moves in order: RETIRE a file (`tools/retire.py`, to
@@ -181,3 +194,6 @@ Everwood-specific except named examples (marked "in Everwood").
 - 2026-11-30 (kit v1.71): /ckm added, the front of the Claude Knowledge
   Matrix (tools/ckm.py, CKM_METHOD.md): search, file, mark, sync, set up.
   Eleven skills.
+- 2026-12-01 (kit v1.73): /vacation added, the front of vacation mode
+  (tools/vacation.py): days away, a mailbox issue, a wake every 30
+  minutes inside a working window. Twelve skills.

@@ -33,7 +33,7 @@ tools/format_lint.py (the header the SAYS line comes from); skills/flag
 ## The tally (generated - never hand-edit this block)
 
 <!-- tally:start -->
-Updated 2026-11-30 10:41 | items 120 | GREEN 106 | YELLOW 14 | RED 0 | unflagged 0 | stale 0
+Updated 2026-12-01 13:44 | items 122 | GREEN 108 | YELLOW 14 | RED 0 | unflagged 0 | stale 0
 
 | item | flag | state | by | when |
 |---|---|---|---|---|
@@ -52,14 +52,14 @@ Updated 2026-11-30 10:41 | items 120 | GREEN 106 | YELLOW 14 | RED 0 | unflagged
 | GODOT_FIELD_NOTES.md | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
 | HOOKS_METHOD.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | INTENT_METHOD.md | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:47 |
-| LESSONS.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
+| LESSONS.md | GREEN | ok | sonnet-flag-1201b | 2026-12-01 13:44 |
 | REPORTING_METHOD.md | GREEN | ok | fable | 2026-10-06 11:21 |
 | SECURITY.md | GREEN | ok | fable (author, v1.63) | 2026-11-15 15:07 |
 | SECURITY_KNOWLEDGE.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | SECURITY_METHOD.md | GREEN | ok | sonnet-flag-1126 | 2026-11-26 11:32 |
-| SKILLS.md | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:12 |
+| SKILLS.md | GREEN | ok | sonnet-flag-1201 | 2026-12-01 13:42 |
 | SUBAGENT_METHOD.md | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
-| UPGRADES.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
+| UPGRADES.md | GREEN | ok | sonnet-flag-1201b | 2026-12-01 13:44 |
 | WIKI_METHOD.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | WORKED_EXAMPLE.md | GREEN | ok | fable | 2026-10-15 22:06 |
 | WORKFLOW_METHOD.md | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:22 |
@@ -93,10 +93,10 @@ Updated 2026-11-30 10:41 | items 120 | GREEN 106 | YELLOW 14 | RED 0 | unflagged
 | hooks/settings.standard.json | GREEN | ok | sonnet-flag-1129c | 2026-11-29 11:12 |
 | hooks/stop_tick.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
 | hooks/verify_advisor.py | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:48 |
-| knowledge/MANIFEST.md | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:12 |
+| knowledge/MANIFEST.md | GREEN | ok | sonnet-flag-1201b | 2026-12-01 13:44 |
 | knowledge/lessons/2d.md | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
 | knowledge/lessons/godot.md | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
-| knowledge/lessons/harness.md | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:12 |
+| knowledge/lessons/harness.md | GREEN | ok | sonnet-flag-1201b | 2026-12-01 13:44 |
 | reference tools/_ledger.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/backup_push.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/big_reads.py | GREEN | ok | sonnet-fmt2 | 2026-09-13 11:50 |
@@ -133,7 +133,7 @@ Updated 2026-11-30 10:41 | items 120 | GREEN 106 | YELLOW 14 | RED 0 | unflagged
 | reference tools/retrieval_eval.py | GREEN | ok | sonnet-flag-1116c | 2026-11-16 01:17 |
 | reference tools/rootstock_update_check.py | GREEN | ok | sonnet-flag-1129f | 2026-11-29 13:01 |
 | reference tools/route_index.py | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:41 |
-| reference tools/run_all.py | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:41 |
+| reference tools/run_all.py | GREEN | ok | sonnet-flag-1201 | 2026-12-01 13:42 |
 | reference tools/security_audit.py | GREEN | ok | fable | 2026-09-29 14:23 |
 | reference tools/segment_ledger.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
 | reference tools/split_knowledge.py | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
@@ -141,6 +141,7 @@ Updated 2026-11-30 10:41 | items 120 | GREEN 106 | YELLOW 14 | RED 0 | unflagged
 | reference tools/systems_audit.py | GREEN | ok | sonnet-fmt3 | 2026-09-13 11:52 |
 | reference tools/usage_report.py | GREEN | ok | sonnet-flag-1116b | 2026-11-16 01:15 |
 | reference tools/usage_window.py | GREEN | ok | fable | 2026-09-30 11:57 |
+| reference tools/vacation.py | GREEN | ok | sonnet-flag-1201b | 2026-12-01 13:44 |
 | reference tools/version_hint.py | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:48 |
 | reference tools/wiki_heat.py | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
 | reference tools/workstation_survey.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:57 |
@@ -152,11 +153,12 @@ Updated 2026-11-30 10:41 | items 120 | GREEN 106 | YELLOW 14 | RED 0 | unflagged
 | skills/correct/SKILL.md | GREEN | ok | sonnet-fmt4 | 2026-09-13 11:48 |
 | skills/flag/SKILL.md | GREEN | ok | fable (author, v1.63) | 2026-11-15 15:07 |
 | skills/intent/SKILL.md | GREEN | ok | sonnet-fmt4 | 2026-09-13 11:48 |
-| skills/overnight/SKILL.md | GREEN | ok | sonnet-flag-1129f | 2026-11-29 12:51 |
+| skills/overnight/SKILL.md | GREEN | ok | sonnet-flag-1201 | 2026-12-01 13:42 |
 | skills/preserve/SKILL.md | GREEN | ok | sonnet-fmt4 | 2026-09-13 11:48 |
 | skills/runaway/SKILL.md | GREEN | ok | sonnet-fmt4 | 2026-09-13 11:48 |
 | skills/ship/SKILL.md | GREEN | ok | fable (author, v1.63) | 2026-11-15 15:07 |
 | skills/standup/SKILL.md | GREEN | ok | fable | 2026-11-06 15:00 |
+| skills/vacation/SKILL.md | GREEN | ok | sonnet-flag-1201b | 2026-12-01 13:44 |
 | 0 - READ ME FIRST, CLAUDE.md | GREEN | GONE | sonnet-fd1 | 2026-09-13 12:20 |
 | README.md | YELLOW | GONE | sonnet-flag-1129f | 2026-11-29 12:56 |
 <!-- tally:end -->
@@ -3037,3 +3039,63 @@ FLAG: Re-read after repair: line 93 now reads 'K3 of the systems audit of 2026-1
 SAYS: Chain habitual scripts by named group (check/regen/tests/metrics/ probes/builds/backup/session/standup) and ledger every group run so staleness is visible instead of silent, a failed run with its cause beside FAIL (fail_cause: the failed step's last output line, a line that names a credential withheld). The members listed in GROUPS are the origin project's own (its exporters and probes, core_diet.py --move at the head of check, a fork watch in metrics that reads the public repo's forks, backup_push.py and then ckm.py --sync in backup and therefore in session): a receiving project rewrites GROUPS with the scripts it has, because a member whose script is missing stops its group.
 DOES: Chains named script groups and ledgers each run; a failed step's ledger line carries fail_cause; has --selftest and seven --selftest lines in the check group. Selftest: 5 passed, 0 failed.
 FLAG: Re-read after repair: the fail_cause docstring (lines 134-135) now says 'in a receiving install'. Lines 90, 92 and 95 ('P1/F1 of the same audit', 'the same K3') were judged: each sits in one list directly under a line (89, 91, 94) that names the audit as of 2026-11-26 in a receiving install, so 'the same audit' resolves to it; not a drift. No dashes.
+
+### 2026-12-01 13:42 | reference tools/vacation.py | YELLOW | sonnet-flag-1201 | WS1 | a7cda1a4
+SAYS: switch vacation mode on and off (--on, --off, --status); on each scheduled wake (--tick) read the mailbox issue's new comments (only the owner's are shown as words to act on), honour STOP and RESUME, run the configured checks, stamp a heartbeat into the issue body, ledger the tick and print what this wake must do (the window, the first wake of a day, the wind-down before the window closes); post the session's answers and questions to the mailbox (--post, --post-file).
+DOES: Switches vacation mode on/off, ticks, posts to a private-repo issue mailbox; owner-only filter by exact login (case-insensitive), own posts skipped by MARK, STOP/RESUME only from owner comments, cron fires only in [start,end), wind-down one beat before close, no deletion code, state and ledger appended/written, checks run via shell=True.
+FLAG: Substance matches PURPOSE; selftest 0 failed, --status prints VACATION is OFF. Off-spec: (1) cmd_off calls overnight_switch(off) unconditionally, even if state was never on, so it can switch off an overnight mode the owner set separately; (2) SKILL says the repo MUST be private but the script never checks (owner filter still protects acting, but the issue body and heartbeat would be public); (3) PURPOSE omits writing .claude/vacation.json and that --on creates/edits the issue and posts; (4) selftest mkdtemp dirs are left behind; (5) a non-owner comment containing MARK is skipped silently (safe direction). Fix: say (1) and (3) in PURPOSE or guard (1) on state==on; optionally warn when gh repo view says not private.
+
+### 2026-12-01 13:42 | skills/vacation/SKILL.md | YELLOW | sonnet-flag-1201 | WS1 | 71be0ce2
+SAYS: Run a session unattended for days: one command turns vacation mode on (overnight mode, a working window, a mailbox issue), the harness's scheduler wakes the session on a fixed beat, every wake runs one script and follows its DO line, and one command turns it all off and reports.
+DOES: Work order for on, tick, off, status; every command, flag and output word it names (--on --repo --label --check --issue --hours --every --floor, --tick, --post, --post-file, --off, --status, DO, OWNER, GAP, wind-down, the ledger path) exists in vacation.py and nothing contradicts the script.
+FLAG: Matches the script. Yellow only for two unverified premises it states as fact: 'the prompt cache lives an hour' (30-minute beat reads at a tenth of the price; the default cache lifetime is shorter, so this depends on the harness using the 1-hour cache) and 'the job fires only while the session is idle'. Neither is testable from the repo; soften or source them. Also the private-repo MUST is advice, not enforced (see vacation.py).
+
+### 2026-12-01 13:42 | skills/overnight/SKILL.md | GREEN | sonnet-flag-1201 | WS1 | 4cefe25d
+SAYS: Turn overnight mode on, off, or show it: one command sets the compaction gate, the floor from which the harness may ask for a compaction, and the window line the segment ledger reads; one command puts all three back.
+DOES: Overnight skill with one sentence added to Offer it: for days away offer /vacation instead (kit v1.73), which turns this mode on and adds a mailbox and a 30-minute wake.
+FLAG: The diff is that one sentence; it is true against vacation.py (cmd_on calls overnight_switch on), keeps 'an offer is a sentence, never the switch', twin .claude copy identical (cmp), no em or en dashes.
+
+### 2026-12-01 13:42 | reference tools/run_all.py | GREEN | sonnet-flag-1201 | WS1 | 6a426858
+SAYS: Chain habitual scripts by named group (check/regen/tests/metrics/ probes/builds/backup/session/standup) and ledger every group run so staleness is visible instead of silent, a failed run with its cause beside FAIL (fail_cause: the failed step's last output line, a line that names a credential withheld). The members listed in GROUPS are the origin project's own (its exporters and probes, core_diet.py --move at the head of check, a fork watch in metrics that reads the public repo's forks, backup_push.py and then ckm.py --sync in backup and therefore in session): a receiving project rewrites GROUPS with the scripts it has, because a member whose script is missing stops its group.
+DOES: Runner: one line added to the check group running tools/vacation.py --selftest, docstring count seven to eight.
+FLAG: Diff is exactly that; the check group now has 8 --selftest entries, matching the docstring; the install twin tools/run_all.py also lists tools/vacation.py --selftest; the selftest sends nothing (main-path cases run only while this install's mode is off).
+
+### 2026-12-01 13:42 | SKILLS.md | GREEN | sonnet-flag-1201 | WS1 | 58781f8e
+SAYS: The skills shelf: catalogs each ritual, standup, checkpoint, ship, brief, runaway, preserve, intent, correct, flag, overnight, vacation, as an invocable Claude Code skill in .claude/skills/, so a ritual runs from a script instead of from memory.
+DOES: Shelf catalog: vacation added to the PURPOSE list, a /vacation entry and a history line, Twelve skills.
+FLAG: Entry matches the script and skill (overnight on, window, mailbox, CronCreate every 30 minutes, tick contents, off reports and puts overnight mode back, owner-only). skills/ has 12 dirs. No em or en dashes.
+
+### 2026-12-01 13:42 | UPGRADES.md | YELLOW | sonnet-flag-1201 | WS1 | f8da3d54
+SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
+DOES: Append-only graft log: the v1.73 entry and CURRENT KIT VERSION v1.73.
+FLAG: Each sentence of WHAT CHANGED, CARRIES, GRAFT and VERIFY checks out against the code and the README, README_FULL, SKILLS and run_all diffs, and the VERIFY outputs match what the script prints (0 failed; VACATION is OFF; DO line; Heartbeat line). One inaccurate sentence: 'so the script makes and deletes no file'. True of body temp files only; the script writes .claude/vacation.json and appends docs/history/vacation_runs.txt. Reword to 'makes no temporary file'.
+
+### 2026-12-01 13:44 | reference tools/vacation.py | GREEN | sonnet-flag-1201b | WS1 | 68928202
+SAYS: switch vacation mode on and off (--on, --off, --status); on each scheduled wake (--tick) read the mailbox issue's new comments (only the owner's are shown as words to act on), honour STOP and RESUME, run the configured checks, stamp a heartbeat into the issue body, ledger the tick and print what this wake must do (the window, the first wake of a day, the wind-down before the window closes); post the session's answers and questions to the mailbox (--post, --post-file). It keeps its state in .claude/vacation.json, appends to docs/history/vacation_runs.txt, refuses a mailbox repo gh does not call private, and switches overnight mode only on its own on and off.
+DOES: Vacation switch/tick/mailbox script; --off now switches overnight mode only when state was on, --on refuses unless gh reports PRIVATE, PURPOSE names state file, ledger, private check and overnight rule, selftest uses one fixed temp folder.
+FLAG: Re-read: cmd_off guards on was_on and ledgers 'was on/was not on'; cmd_on runs gh repo view --json visibility and refuses unless PRIVATE; PURPOSE now states all four; selftest run twice, 0 failed both; twin cmp identical. All three round-one yellows repaired.
+
+### 2026-12-01 13:44 | skills/vacation/SKILL.md | GREEN | sonnet-flag-1201b | WS1 | 5b7a03d5
+SAYS: Run a session unattended for days: one command turns vacation mode on (overnight mode, a working window, a mailbox issue), the harness's scheduler wakes the session on a fixed beat, every wake runs one script and follows its DO line, and one command turns it all off and reports.
+DOES: Work order for vacation on, tick, off, status.
+FLAG: Idle premise quotes the CronCreate description and the cache premise says normally an hour, five minutes in usage overage, names docs/history/cache_miss_runs.txt (exists) as the rehearsal measure: source and limit are stated. I cannot see the harness text, so the quotes are taken on the manager's word, not verified by me. Twin cmp identical.
+
+### 2026-12-01 13:44 | UPGRADES.md | GREEN | sonnet-flag-1201b | WS1 | 7aea0665
+SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
+DOES: Graft log v1.73 entry.
+FLAG: The 'makes and deletes no file' sentence now reads 'makes no temporary file; it writes only .claude/vacation.json ...', true against the code; CARRIES and GRAFT name the lesson, which exists in harness.md. Nothing else changed.
+
+### 2026-12-01 13:44 | knowledge/lessons/harness.md | GREEN | sonnet-flag-1201b | WS1 | 8bd0144d
+SAYS: The harness slice of the one-right-way book, 74 entries whose Tags name asks, balance, budget, checkpoint and 54 more: each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO INSTEAD, in the words of the session that learned it, so a project in this domain reads only what applies to it.
+DOES: New entry: a GitHub-posting script sends text on stdin and marks its own comments.
+FLAG: Claims match: gh() takes input= with --body-file - for post, heartbeat and issue create; split_comments skips id<=after or MARK before it compares the login; selftest has a MARK comment by the owner login that must not be shown; hooks/preserve_guard.py WRITE rule refuses content adding os.remove, rmtree and unlink style deletion calls. Entry has Tags, Keys, ONE RIGHT WAY, TRIED/DO INSTEAD and See also.
+
+### 2026-12-01 13:44 | LESSONS.md | GREEN | sonnet-flag-1201b | WS1 | 8c4657dc
+SAYS: The lesson law and the entry shape of the one-right-way book, plus a pointer index: every one of the book's 82 entries under the knowledge/lessons/<domain>.md file that holds it verbatim, so a project seeds its own LESSONS.md from the slices the manifest matched.
+DOES: Generated index of the lesson book.
+FLAG: Generated, not hand-edited: split_knowledge.py --check prints 'in step with knowledge/lessons/'; the new entry has its index line at LESSONS.md:139.
+
+### 2026-12-01 13:44 | knowledge/MANIFEST.md | GREEN | sonnet-flag-1201b | WS1 | 0dfa8208
+SAYS: One row per knowledge file in the kit (path, kind, domain, size in tokens, entries, one sentence) and one row per wanted hole, so the front door's STEP 0 pulls only the rows whose domain matches the CEO's answers and a contributor sees where a page is missing.
+DOES: Generated manifest of knowledge files.
+FLAG: Header says GENERATED by split_knowledge.py; --check says in step; entry counts agree (82 total: harness 74, godot 6, 2d 2, matching the ## counts).
