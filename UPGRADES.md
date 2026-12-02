@@ -8,7 +8,7 @@ INTENT: an installed Rootstock is an adaptation, not a copy, so the kit must
   never update a project by overwriting its files; this log is the one place
   updates travel as grafts instead.
 
-CURRENT KIT VERSION: **v1.73** (this file is the single source of truth for
+CURRENT KIT VERSION: **v1.74** (this file is the single source of truth for
 the kit's version; entries below are append-only, oldest first).
 
 Search keys: updates, upgrade, graft, version, pull changes, kit update.
@@ -3827,3 +3827,64 @@ on, one `--tick` by hand prints a block whose last line starts "DO:",
 and the mailbox issue's body reads "Heartbeat: last wake <now>".
 README: README.md (the version line, the skills row); README_FULL.md
 (the skills paragraph).
+
+### v1.74 - 2026-12-02 - The keep-warm cap comes from the measured break-even for the session's model, and a ping loop is armed only when it can pay
+WHAT: IN PLAIN WORDS, FOR THE OWNER: after a checkpoint the kit arms a
+ping every 55 minutes so a long pause reads the cache instead of
+rewriting it. The number of pings was fixed by hand: 25 on Fable, 9 on
+any other model. The 2026-12-01 night measured it on a 0.1x model: nine
+pings cost 136% of the one rewrite they were meant to save, and the
+owner came back after ten hours, past the nine pings, so the rewrite
+was paid as well. Now the cap is read from the newest measurement for
+the session's model, rounded down (on the 2026-12-02 measurement, 5 on a
+0.1x model and 18 on Fable; the number moves with every recorded
+report), and one command, `keepwarm.py --should-arm`, says ARM or SKIP
+before any loop is armed. Vacation mode inside its window, before the
+wind-down wake, is a SKIP (its own wakes keep the cache warm). At its wind-down the command
+counts the pings to the next morning and says SKIP when one morning
+rewrite costs less, which on a 0.1x model it always does.
+WHAT WAS OFF. (1) The checkpoint skill's step 6 and the method entry
+named fixed caps, 25 and 9; a ping turn re-reads the context about three
+times, so the true break-even was 22.3 and 6.6 pings. (2) Nothing asked
+whether a pause of known length could be covered at all: vacation
+mode's twelve-hour night would have been pinged eight or nine hours and
+then rewritten anyway, every night. (3) The report's verdict line said
+"never after a checkpoint", which contradicted the checkpoint skill's
+step 6 (the owner's yes of 2026-10-31, UPGRADES.md v1.57).
+WHAT CHANGED. reference tools/keepwarm.py: model_class(),
+current_model() (the newest assistant record's model in the newest
+transcript), _cap_of() (a printed break-even to a cap always below it),
+measured_caps() (the newest REPORT line's two break-evens, else
+CAP_FALLBACK, 18 and 5, the trial's break-even with its closing report
+turn counted), decide_arm() (pure: vacation inside its window before
+the wind-down SKIP; a known gap, or the night until vacation's window opens, ARM with
+just enough pings or SKIP past the cap; no known gap ARM to the cap),
+resolve_cap(), should_arm() (prints and ledgers one SHOULD-ARM line).
+--cap now defaults to auto; --should-arm and --gap-hours are new. The
+report prints the break-even to one decimal and its verdict names both
+models and the bet a ping after a checkpoint is. The selftest gains 15
+cases. skills/checkpoint/SKILL.md step 6 asks --should-arm first;
+WORKFLOW_METHOD.md "Keep the cache warm across a pause" gains THE CAP
+FROM DATA and step 0, and its ping prompt takes N from the ARM line;
+skills/vacation/SKILL.md's wind-down names the check.
+CARRIES: reference tools/keepwarm.py; skills/checkpoint/SKILL.md (step
+6); skills/vacation/SKILL.md (step 7); WORKFLOW_METHOD.md (the keep-warm
+entry); README.md (the version line); knowledge/lessons/harness.md (one
+new entry: a loop's cap is read from its measured break-even); LESSONS.md
+and knowledge/MANIFEST.md (regenerated).
+GRAFT: copy reference tools/keepwarm.py to tools/keepwarm.py. An
+unedited .claude/skills/checkpoint/SKILL.md or
+.claude/skills/vacation/SKILL.md takes the kit's file; an edited one
+takes the new text of step 6 or step 7 word for word. An install whose
+WORKFLOWS.md carries "Keep the cache warm across a pause" takes THE CAP
+FROM DATA paragraph and step 0 and changes its ping prompt's "N = 25 on
+Fable, 9 on any other model" to "N is the cap step 0's ARM line
+printed". A ping loop already armed with the old cap runs out as it is.
+THE LESSON: a project that seeded its book from
+knowledge/lessons/harness.md may take the new entry verbatim.
+VERIFY: `python tools/keepwarm.py --selftest` ends "keepwarm selftest:
+0 failed". `python tools/keepwarm.py --should-arm --gap-hours 12` on a
+0.1x model prints a line that starts "KEEP-WARM SKIP: a pause of 12.0
+hours takes 14 pings". With no REPORT line in the ledger the cap is 18
+on Fable and 5 elsewhere.
+README: README.md (the version line).

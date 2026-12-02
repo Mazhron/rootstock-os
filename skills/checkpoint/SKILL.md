@@ -83,9 +83,12 @@ SEQUENCE
    ~925k (25% used); 0 task(s)). Nothing in this chat exists only in this chat."
 6. ARM THE KEEP-WARM (kit v1.57, the owner's yes 2026-10-31) when this
    reply leaves the session open (the owner has not said they are
-   clearing now): one ScheduleWakeup per WORKFLOWS.md "Keep the cache
-   warm across a pause" (delaySeconds 3300, noop true, the ping prompt
-   from the entry; cap 25 on Fable, 9 elsewhere). A /clear ends it for
+   clearing now): first `python tools/keepwarm.py --should-arm`; on SKIP
+   arm nothing and say why in one line. On ARM, one ScheduleWakeup per
+   WORKFLOWS.md "Keep the cache warm across a pause" (delaySeconds 3300,
+   noop true, the ping prompt from the entry, the cap its ARM line
+   printed; the fixed 25 and 9 were retired in kit v1.74, after nine
+   pings on a 0.1x model cost 136% of one rewrite). A /clear ends it for
    free; a pause of an hour or more is one cache rewrite saved (~90k-230k
    weighted each on the origin's ledger). The old WHEN line (never after
    a checkpoint) is kept in the entry; to go back, skip this step.

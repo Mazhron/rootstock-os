@@ -105,7 +105,12 @@ order and no further:
    lines at most: built since yesterday, waiting on whom, the open Q tags,
    the checks, today's next item.
 7. **WIND-DOWN:** no new build. Finish or park the task in hand, hand it
-   off, post the day's summary (the same five lines), end the turn.
+   off, post the day's summary (the same five lines), end the turn. A
+   checkpoint here arms a keep-warm only on `python tools/keepwarm.py
+   --should-arm`'s ARM: it counts the pings to the window's opening and
+   says SKIP when one morning rewrite is cheaper (kit v1.74). Earlier in
+   the window, before the wind-down wake, it says SKIP: the wakes still to
+   come keep the cache warm.
 8. **PAUSED (the owner wrote STOP):** answer the owner if they wrote
    more; build nothing, run nothing else, until RESUME.
 

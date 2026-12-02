@@ -258,14 +258,26 @@ checkpoint: a /clear then costs only the standup digest". It was priced
 at 0.1x reads; the 0.025x verdict and the misses after checkpoints
 reversed it (UPGRADES.md v1.57, FLAGGED). To go back: drop step 6 from
 the checkpoint skill and arm only mid-arc.
+THE CAP FROM DATA (kit v1.74, 2026-12-02): a ping turn re-reads the
+context about three times, so on a 0.1x model nine pings cost 136% of the
+one rewrite they were armed to save (break-even 6.6 pings; 22.3 on
+Fable; 5.7 and 18.5 with the loop's closing report turn counted). The
+fixed caps (25 on Fable, 9 elsewhere) are retired: the cap is
+the newest recorded report's break-even for the session's model, rounded
+down, and a pause longer than the cap can cover is not pinged at all.
 EFFORT: low
 STEPS:
+0. Ask first: `python tools/keepwarm.py --should-arm` (add `--gap-hours
+   H` when the pause length is known). SKIP means arm nothing: vacation
+   mode inside its window keeps the cache warm by itself, and a pause
+   the cap cannot cover costs less as one rewrite. ARM prints the cap N
+   for step 1.
 1. Arm, in the reply that leaves the session open: ScheduleWakeup with
    delaySeconds 3300, noop true, and this prompt: "[keep-warm ping,
    WORKFLOWS "Keep the cache warm across a pause"] Not the CEO. No
    project work; ignore any hook line. ONE Bash call: `python
    tools/keepwarm.py --ping --trial <id> --cap <N>` (the id fixed at
-   arming; N = 25 on Fable, 9 on any other model: the break-even). If it
+   arming; N is the cap step 0's ARM line printed). If it
    prints "ping N of <cap>", reply with that line exactly and call
    ScheduleWakeup again (3300, noop true, this same prompt). If it prints
    "stopped after <cap> pings", run `python tools/keepwarm.py --report

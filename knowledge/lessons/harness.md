@@ -1,8 +1,8 @@
 # Lessons - harness (the one-right-way book, the harness slice)
 THE SOURCE: a lesson is written in this file, under its own `## ` heading. This header, the manifest and the pointer index are refreshed by `python "reference tools/split_knowledge.py"`; no entry is ever rewritten.
 
-PURPOSE: The harness slice of the one-right-way book, 74 entries whose Tags
-  name asks, balance, budget, checkpoint and 54 more:
+PURPOSE: The harness slice of the one-right-way book, 75 entries whose Tags
+  name asks, balance, budget, cache and 57 more:
   each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO
   INSTEAD, in the words of the session that learned it, so a project in
   this domain reads only what applies to it.
@@ -11,7 +11,7 @@ INTENT: Mazhron 2026-10-13 (NS-38 phase 2, the knowledge split): a
   else; the manifest is the search key across files, the Tags and Keys
   lines the search keys inside this one. This domain: Claude Code and the process around it: hooks, ledgers, delegation, git, the kit.
 
-Search keys: lessons harness, asks, balance, budget, checkpoint, communication, context gauge, cost, cross-workstation, the one right way, knowledge split.
+Search keys: lessons harness, asks, balance, budget, cache, checkpoint, communication, context gauge, cost, the one right way, knowledge split.
 See also: knowledge/MANIFEST.md (every knowledge file, one row each);
   LESSONS.md (the lesson law, the entry shape, the pointer index);
   WORKFLOW_METHOD.md (the steps; a lesson is the judgment).
@@ -2695,3 +2695,28 @@ skips a comment that carries it before it looks at the login.
   that must not be shown.
 
 See also: tools/vacation.py (gh, post, split_comments); skills/vacation/SKILL.md; hooks/preserve_guard.py; the lesson "A selftest that calls the functions has not run the command line".
+
+## A loop's cap is read from its measured break-even, never written by hand (nine keep-warm pings cost 136% of the rewrite they saved, 2026-12-02)
+Tags: lessons, cost, cache, keep-warm, measurement | A fixed cap on a cost-saving loop goes stale the day the model, the price or the turn shape changes; the cap is computed from the newest measurement for the model in use, rounded below the break-even, and a pause the cap cannot cover is not started at all
+Keys: keep-warm, keepwarm, ping cap, break-even, cache rewrite, cache read price, model price, 0.1x, fable 0.025x, should-arm, ping loop, overnight gap, vacation night, cap auto
+
+THE ONE RIGHT WAY: `python tools/keepwarm.py --should-arm` before any ping
+loop. It reads the newest recorded report's break-even for the session's
+model, rounds it down to the cap, and says SKIP when the pause is longer
+than the cap can cover or when something else (vacation mode's wakes)
+already keeps the cache warm. The ping takes `--cap auto` or the ARM
+line's number.
+
+- TRIED (2026-12-01): the checkpoint armed nine pings, the cap the kit
+  wrote down for any model but Fable. FAILED BECAUSE: a ping turn reads
+  the whole context about three times, not once, so on a 0.1x model the
+  break-even was 6.6 pings; nine cost 136% of the one rewrite, and the
+  owner came back after ten hours, past the nine, so the rewrite was paid
+  too. The cap had been set from the price, not from a measured ping.
+  DO INSTEAD: the measured cap, as above; the report already printed the
+  true break-even, and nothing read it.
+- NUANCE (the same fix): a pause of known length is checked before it is
+  pinged. Vacation mode's twelve-hour night needs fourteen pings; on a
+  0.1x model one morning rewrite is cheaper, on Fable the pings are.
+
+See also: tools/keepwarm.py (decide_arm, measured_caps); WORKFLOW_METHOD.md "Keep the cache warm across a pause"; skills/checkpoint/SKILL.md step 6; the lesson "A script that posts to GitHub sends the text on stdin".

@@ -33,7 +33,7 @@ tools/format_lint.py (the header the SAYS line comes from); skills/flag
 ## The tally (generated - never hand-edit this block)
 
 <!-- tally:start -->
-Updated 2026-12-01 13:44 | items 122 | GREEN 108 | YELLOW 14 | RED 0 | unflagged 0 | stale 0
+Updated 2026-12-02 10:33 | items 122 | GREEN 109 | YELLOW 13 | RED 0 | unflagged 0 | stale 0
 
 | item | flag | state | by | when |
 |---|---|---|---|---|
@@ -52,17 +52,17 @@ Updated 2026-12-01 13:44 | items 122 | GREEN 108 | YELLOW 14 | RED 0 | unflagged
 | GODOT_FIELD_NOTES.md | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
 | HOOKS_METHOD.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | INTENT_METHOD.md | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:47 |
-| LESSONS.md | GREEN | ok | sonnet-flag-1201b | 2026-12-01 13:44 |
+| LESSONS.md | GREEN | ok | sonnet-flag-1202b | 2026-12-02 10:33 |
 | REPORTING_METHOD.md | GREEN | ok | fable | 2026-10-06 11:21 |
 | SECURITY.md | GREEN | ok | fable (author, v1.63) | 2026-11-15 15:07 |
 | SECURITY_KNOWLEDGE.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | SECURITY_METHOD.md | GREEN | ok | sonnet-flag-1126 | 2026-11-26 11:32 |
 | SKILLS.md | GREEN | ok | sonnet-flag-1201 | 2026-12-01 13:42 |
 | SUBAGENT_METHOD.md | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
-| UPGRADES.md | GREEN | ok | sonnet-flag-1201b | 2026-12-01 13:44 |
+| UPGRADES.md | GREEN | ok | sonnet-flag-1202b | 2026-12-02 10:33 |
 | WIKI_METHOD.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | WORKED_EXAMPLE.md | GREEN | ok | fable | 2026-10-15 22:06 |
-| WORKFLOW_METHOD.md | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:22 |
+| WORKFLOW_METHOD.md | GREEN | ok | sonnet-flag-1202b | 2026-12-02 10:33 |
 | WORKSTATION_METHOD.md | GREEN | ok | fable | 2026-09-28 23:13 |
 | agents/explore.md | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
 | agents/lookup.md | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
@@ -93,10 +93,10 @@ Updated 2026-12-01 13:44 | items 122 | GREEN 108 | YELLOW 14 | RED 0 | unflagged
 | hooks/settings.standard.json | GREEN | ok | sonnet-flag-1129c | 2026-11-29 11:12 |
 | hooks/stop_tick.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
 | hooks/verify_advisor.py | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:48 |
-| knowledge/MANIFEST.md | GREEN | ok | sonnet-flag-1201b | 2026-12-01 13:44 |
+| knowledge/MANIFEST.md | GREEN | ok | sonnet-flag-1202b | 2026-12-02 10:33 |
 | knowledge/lessons/2d.md | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
 | knowledge/lessons/godot.md | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
-| knowledge/lessons/harness.md | GREEN | ok | sonnet-flag-1201b | 2026-12-01 13:44 |
+| knowledge/lessons/harness.md | GREEN | ok | sonnet-flag-1202b | 2026-12-02 10:33 |
 | reference tools/_ledger.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/backup_push.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/big_reads.py | GREEN | ok | sonnet-fmt2 | 2026-09-13 11:50 |
@@ -115,7 +115,7 @@ Updated 2026-12-01 13:44 | items 122 | GREEN 108 | YELLOW 14 | RED 0 | unflagged
 | reference tools/guard_replay.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/intent_log.py | GREEN | ok | sonnet-fmt2 | 2026-09-13 11:51 |
 | reference tools/intent_report.py | GREEN | ok | sonnet-fmt2 | 2026-09-13 11:51 |
-| reference tools/keepwarm.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
+| reference tools/keepwarm.py | GREEN | ok | sonnet-flag-1202b | 2026-12-02 10:33 |
 | reference tools/law_gaps.py | GREEN | ok | fable-manager | 2026-09-29 16:36 |
 | reference tools/ledger_trends.py | GREEN | ok | sonnet-flag-1116b | 2026-11-16 01:14 |
 | reference tools/lesson_ladder.py | YELLOW | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
@@ -148,7 +148,7 @@ Updated 2026-12-01 13:44 | items 122 | GREEN 108 | YELLOW 14 | RED 0 | unflagged
 | rules/wiki.md | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:47 |
 | skills/brief/EMPLOYEE_RULES.md | GREEN | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
 | skills/brief/SKILL.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
-| skills/checkpoint/SKILL.md | YELLOW | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
+| skills/checkpoint/SKILL.md | GREEN | ok | sonnet-flag-1202 | 2026-12-02 10:31 |
 | skills/ckm/SKILL.md | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:15 |
 | skills/correct/SKILL.md | GREEN | ok | sonnet-fmt4 | 2026-09-13 11:48 |
 | skills/flag/SKILL.md | GREEN | ok | fable (author, v1.63) | 2026-11-15 15:07 |
@@ -158,7 +158,7 @@ Updated 2026-12-01 13:44 | items 122 | GREEN 108 | YELLOW 14 | RED 0 | unflagged
 | skills/runaway/SKILL.md | GREEN | ok | sonnet-fmt4 | 2026-09-13 11:48 |
 | skills/ship/SKILL.md | GREEN | ok | fable (author, v1.63) | 2026-11-15 15:07 |
 | skills/standup/SKILL.md | GREEN | ok | fable | 2026-11-06 15:00 |
-| skills/vacation/SKILL.md | GREEN | ok | sonnet-flag-1201b | 2026-12-01 13:44 |
+| skills/vacation/SKILL.md | GREEN | ok | sonnet-flag-1202b | 2026-12-02 10:33 |
 | 0 - READ ME FIRST, CLAUDE.md | GREEN | GONE | sonnet-fd1 | 2026-09-13 12:20 |
 | README.md | YELLOW | GONE | sonnet-flag-1129f | 2026-11-29 12:56 |
 <!-- tally:end -->
@@ -3099,3 +3099,63 @@ FLAG: Generated, not hand-edited: split_knowledge.py --check prints 'in step wit
 SAYS: One row per knowledge file in the kit (path, kind, domain, size in tokens, entries, one sentence) and one row per wanted hole, so the front door's STEP 0 pulls only the rows whose domain matches the CEO's answers and a contributor sees where a page is missing.
 DOES: Generated manifest of knowledge files.
 FLAG: Header says GENERATED by split_knowledge.py; --check says in step; entry counts agree (82 total: harness 74, godot 6, 2d 2, matching the ## counts).
+
+### 2026-12-02 10:31 | reference tools/keepwarm.py | GREEN | sonnet-flag-1202 | WS1 | 32768ecd
+SAYS: Run and measure the cache keep-warm ping. `--ping` is what the scheduled ping turn calls: it appends one line to the ledger (time, ping N of 16, live context tokens, the trial id) and prints the exact reply the ping turn gives, or the stop line at the cap. `--report` reads the session's transcript and prices every ping turn from the harness's own usage records: cache read, cache write, output, the weighted cost, the context growth each ping left behind (the residue), hit or MISS, and the break-even against the one cache rewrite the pings exist to prevent, at both cache-read multipliers (0.025 on Fable 5.1, 0.1 on every other model), so the short-pause and the long-pause cases each get a number. `--should-arm` (kit v1.74) answers ARM with a cap, or SKIP, before a ping loop is armed: the cap is the newest recorded report's break-even for the session's model, rounded down (`--cap auto` uses the same number); vacation mode inside its window is a SKIP (its own wakes keep the cache warm), and a pause of known length (`--gap-hours`, or the night until vacation mode's window opens) is a SKIP when covering it takes more pings than the cap. Each answer is ledgered. Mazhron 2026-12-02, after nine pings on a 0.1x model cost 136% of the rewrite they were meant to save: "Ok, do what you need to do to fix his. We need it figured out by tomorrow."
+DOES: Adds --should-arm and --cap auto: the cap is the newest REPORT line's break-even rounded strictly below, vacation inside its window is SKIP, a known or overnight gap past the cap is SKIP, else ARM; each answer is ledgered.
+FLAG: Selftest 0 failed (25 cases). decide_arm worked by hand and run: 14:07 SKIP; 20:45 cap 6 SKIP, cap 22 ARM 14; 07:00 ARM 3; boundary: 20:29 SKIP, 20:30 ARM, which matches vacation.py wind_down (close minus every). _cap_of 6.6->6, 7->6, 22.3->22. measured_caps parses the report's own line and the old whole-number REPORT (22->21, 7->6, conservative). current_model reads the newest assistant record, '' with no transcript. Caveat: it takes the newest transcript in the project, which may be another session. Twin identical.
+
+### 2026-12-02 10:31 | skills/checkpoint/SKILL.md | GREEN | sonnet-flag-1202 | WS1 | f75d868a
+SAYS: Close an arc safely: push, refresh the day file's WHERE WE LEFT OFF section with both sides of the final exchange verbatim, reset the task counter, and emit the safe-to-clear marker.
+DOES: Step 6 now runs --should-arm first, arms on ARM with the printed cap, arms nothing on SKIP.
+FLAG: Agrees with the code and the method entry; the retired 25 and 9 appear only as history. Twin identical.
+
+### 2026-12-02 10:31 | skills/vacation/SKILL.md | YELLOW | sonnet-flag-1202 | WS1 | e99726fe
+SAYS: Run a session unattended for days: one command turns vacation mode on (overnight mode, a working window, a mailbox issue), the harness's scheduler wakes the session on a fixed beat, every wake runs one script and follows its DO line, and one command turns it all off and reports.
+DOES: Step 7 says a checkpoint at wind-down arms keep-warm only on --should-arm ARM; matches the code except one sentence.
+FLAG: 'Inside the window it always says SKIP' is false in the wind-down interval itself (close minus every to close): decide_arm gives ARM there (20:30 -> ARM 14 with cap 22), and step 7 is that interval. Say 'before the wind-down wake'. Twin identical.
+
+### 2026-12-02 10:31 | WORKFLOW_METHOD.md | GREEN | sonnet-flag-1202 | WS1 | b8142593
+SAYS: A portable process registry method: every repeatable multi-step process gets one runbook entry, WHEN, STEPS, VERIFY, in a single registry file, so the choreography between scripts and ledgers is never lost to context clearing or memory.
+DOES: The keep-warm entry gains THE CAP FROM DATA, step 0 (--should-arm) and the ping prompt's N from the ARM line.
+FLAG: Agrees with the code and checkpoint step 6. The 25 and 9 appear only as retired. 6.6 recomputes from the ledger (449.5/68.1); 22.3 recomputes to about 22.2 from the printed rounded figures, harmless since the cap is 22 either way.
+
+### 2026-12-02 10:31 | UPGRADES.md | YELLOW | sonnet-flag-1202 | WS1 | 378f6c28
+SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
+DOES: The v1.74 entry and the version line describe the change accurately and every VERIFY line holds when run.
+FLAG: VERIFY holds: selftest 0 failed; --should-arm --gap-hours 12 on opus printed 'KEEP-WARM SKIP: a pause of 12.0 hours takes 14 pings'; fallback 22/6 true. But 'WHAT: 22 on Fable as of this release' is not what the ledger yields: the newest REPORT is the whole-number one (22 -> cap 21), so Fable gets 21 until a new report is recorded. Say 'about 22' or 21. No stray dashes found.
+
+### 2026-12-02 10:33 | reference tools/keepwarm.py | GREEN | sonnet-flag-1202b | WS1 | 1d876467
+SAYS: Run and measure the cache keep-warm ping. `--ping` is what the scheduled ping turn calls: it appends one line to the ledger (time, ping N of 16, live context tokens, the trial id) and prints the exact reply the ping turn gives, or the stop line at the cap. `--report` reads the session's transcript and prices every ping turn from the harness's own usage records: cache read, cache write, output, the weighted cost, the context growth each ping left behind (the residue), hit or MISS, and the break-even against the one cache rewrite the pings exist to prevent, at both cache-read multipliers (0.025 on Fable 5.1, 0.1 on every other model), so the short-pause and the long-pause cases each get a number. `--should-arm` (kit v1.74) answers ARM with a cap, or SKIP, before a ping loop is armed: the cap is the newest recorded report's break-even for the session's model, rounded down (`--cap auto` uses the same number); vacation mode inside its window, before its wind-down wake, is a SKIP (its own wakes keep the cache warm), and a pause of known length (`--gap-hours`, or the night until vacation mode's window opens) is a SKIP when covering it takes more pings than the cap. Each answer is ledgered. Mazhron 2026-12-02, after nine pings on a 0.1x model cost 136% of the rewrite they were meant to save: "Ok, do what you need to do to fix his. We need it figured out by tomorrow."
+DOES: Same tool; the fallback caps are now 18 and 5 and the PURPOSE says SKIP only before the wind-down wake.
+FLAG: Selftest 0 failed; --should-arm printed ARM --cap 5, --gap-hours 12 printed SKIP, 14 pings past cap 5; cap taken from the 10:32 report (18.5 and 5.7 parse to 18 and 5, matching the fallback). Premise on the re-record checked: parse_pings sums every assistant record until the next human prompt, so ping 9's turn, which also ran the report and the stop, is counted whole; true, and it biases the cap a little low (conservative). Twin identical.
+
+### 2026-12-02 10:33 | skills/vacation/SKILL.md | GREEN | sonnet-flag-1202b | WS1 | 80150772
+SAYS: Run a session unattended for days: one command turns vacation mode on (overnight mode, a working window, a mailbox issue), the harness's scheduler wakes the session on a fixed beat, every wake runs one script and follows its DO line, and one command turns it all off and reports.
+DOES: Step 7 now says only earlier in the window, before the wind-down wake, is a SKIP; the wind-down interval can ARM.
+FLAG: Matches decide_arm and vacation.py wind_down; the round-one yellow is repaired. Twin identical.
+
+### 2026-12-02 10:33 | UPGRADES.md | GREEN | sonnet-flag-1202b | WS1 | 7db85420
+SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
+DOES: v1.74 entry and version line; numbers now 5 and 18 labelled as the 2026-12-02 measurement, fallback 18 and 5, VERIFY 18 on Fable and 5 elsewhere.
+FLAG: Round-one yellow repaired: 18 and 5 match the newest REPORT and the fallback; the 25 and 9 and 22.3 and 6.6 appear only as dated history. No dashes in the diff.
+
+### 2026-12-02 10:33 | WORKFLOW_METHOD.md | GREEN | sonnet-flag-1202b | WS1 | 0c73c50e
+SAYS: A portable process registry method: every repeatable multi-step process gets one runbook entry, WHEN, STEPS, VERIFY, in a single registry file, so the choreography between scripts and ledgers is never lost to context clearing or memory.
+DOES: Keep-warm entry: THE CAP FROM DATA now also names 5.7 and 18.5 with the closing report turn counted.
+FLAG: Numbers true against the newest REPORT; the old figures are labelled as the first record; agrees with the code and the checkpoint step 6.
+
+### 2026-12-02 10:33 | knowledge/lessons/harness.md | GREEN | sonnet-flag-1202b | WS1 | d26f3f4d
+SAYS: The harness slice of the one-right-way book, 75 entries whose Tags name asks, balance, budget, cache and 57 more: each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO INSTEAD, in the words of the session that learned it, so a project in this domain reads only what applies to it.
+DOES: New lesson: a loop's cap is read from its measured break-even, never hand-written; the one right way is --should-arm.
+FLAG: Checked against code and ledger: the 6.6 and 136% are dated first-record history; 'fourteen pings' for the 12-hour night holds (SKIP at cap 5, ARM at Fable's 18). Dash-free. Tags, Keys and See also present.
+
+### 2026-12-02 10:33 | LESSONS.md | GREEN | sonnet-flag-1202b | WS1 | 51d73748
+SAYS: The lesson law and the entry shape of the one-right-way book, plus a pointer index: every one of the book's 83 entries under the knowledge/lessons/<domain>.md file that holds it verbatim, so a project seeds its own LESSONS.md from the slices the manifest matched.
+DOES: Generated index of the lessons book, now carrying the new lesson.
+FLAG: split_knowledge.py --check prints 'in step with knowledge/lessons/', so it is the generator's output, not hand-edited.
+
+### 2026-12-02 10:33 | knowledge/MANIFEST.md | GREEN | sonnet-flag-1202b | WS1 | e04b0b2b
+SAYS: One row per knowledge file in the kit (path, kind, domain, size in tokens, entries, one sentence) and one row per wanted hole, so the front door's STEP 0 pulls only the rows whose domain matches the CEO's answers and a contributor sees where a page is missing.
+DOES: Generated manifest of the lesson files.
+FLAG: Same check: in step with knowledge/lessons/; generated.
