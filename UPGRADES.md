@@ -8,7 +8,7 @@ INTENT: an installed Rootstock is an adaptation, not a copy, so the kit must
   never update a project by overwriting its files; this log is the one place
   updates travel as grafts instead.
 
-CURRENT KIT VERSION: **v1.75** (this file is the single source of truth for
+CURRENT KIT VERSION: **v1.76** (this file is the single source of truth for
 the kit's version; entries below are append-only, oldest first).
 
 Search keys: updates, upgrade, graft, version, pull changes, kit update.
@@ -3987,4 +3987,41 @@ selftest: 0 failed" (it scans no real drive); `python
 tools/hooks/preserve_guard.py --selftest` ends "0 failed" and includes
 "THE ONE EXCEPTION: the scratch cleaner may hold deletion code";
 `python tools/run_all.py --list` names the `clean` group.
+README: README.md (the version line).
+
+### v1.76 - 2026-12-08 - The scratch cleaner's floor and the guard's three fixes: an age of at least 1, the age flag no longer refused, and the library shapes through a package
+WHAT: IN PLAIN WORDS, FOR THE OWNER: the non-author audit of v1.75 passed
+it with small nits, and these close them. (1) The cleaner took any age,
+so `--days 0 --apply` would have emptied the sessions running right now;
+`--days`, `--build-hours` and `--stray-hours` must now each be a number of
+at least 1, and a smaller or unreadable one (0, 0.5, -1, nan, a word, a
+missing value) is refused with a message before anything runs. (2) The
+guard read the cleaner's own age flag `--stray-hours` as the forbidden
+`--stray`, so a harmless `--stray-hours 2` was wrongly refused; the flag
+is now read whole. (3) The pin's refusal said a change must be committed
+"so it is reviewed"; a commit is a record in git history, not a review,
+so it says "so it is on record". (4) The check for code that loads the
+cleaner as a library now also catches the cleaner named through its
+package (`tools.scratch_clean`), a from-line that lists it, and a comma
+list of modules; a module of a longer name is not mistaken for it.
+CARRIES: reference tools/scratch_clean.py (the floor in main, the usage
+text, selftest checks through main); hooks/preserve_guard.py (the flag
+regex, the pin's message, four library patterns in CODE, selftest checks
+for six shapes, one negative and the age-flag pass); README.md (the
+version line). Since v1.75 is not released yet, this entry also names
+what v1.75 carries, for the carries gate: LESSONS.md; knowledge/MANIFEST.md;
+knowledge/lessons/harness.md; reference tools/run_all.py;
+skills/brief/EMPLOYEE_RULES.md.
+GRAFT: in the project's tools/scratch_clean.py replace `num` in main with
+the kit's floor loop (each of --days, --build-hours, --stray-hours is a
+number of at least 1, else print a refusal and return 2) and read the
+three ages from it. In the project's preserve_guard.py end the cleaner
+flag regex with `(?![\w-])` instead of `\b`, change the pin's message to
+"so it is on record", and replace the two library patterns for the cleaner
+with the kit's four (copy them from the kit's hooks/preserve_guard.py).
+The selftest builds the library shapes by concatenation so the guard does
+not refuse its own file; keep that.
+VERIFY: `python tools/scratch_clean.py --selftest` ends "scratch_clean
+selftest: 0 failed"; `python tools/hooks/preserve_guard.py --selftest`
+ends "0 failed" (some checks print SKIP in the kit's own layout).
 README: README.md (the version line).

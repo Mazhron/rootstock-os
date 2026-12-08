@@ -28,7 +28,8 @@ A folder in use (the session running now, a copy an employee builds) is newer th
 Usage:
   python tools/scratch_clean.py              dry run: lists what would go
   python tools/scratch_clean.py --apply      deletes, one ledger line in docs/history
-  --quiet (one line), --days N, --build-hours N, --stray-hours N,
+  --quiet (one line), --days N, --build-hours N, --stray-hours N (each a number of at least 1:
+  0 would empty the session running now; a smaller or unreadable number is refused),
   --root PATH and --stray PATH (the selftest's own calls only: refused from the command line, so
   no caller can aim the cleaner at another folder; the purpose audit's RED, v1.75), --selftest
 Search keys: scratch clean, disk full, build folder, target folder, CACHEDIR.TAG, temp folder,
@@ -376,6 +377,20 @@ def selftest():
         check(rc == 0 and os.path.isfile(os.path.join(stray2, "x", "y.txt")),
               "the command line runs (a dry run through main deletes nothing)")
         check(_free([os.path.join(tmp, "gone", "x")]) > 0, "a deleted folder's drive is still measured")
+        # THE FLOOR through main: an age under 1 or not a number is refused, nothing goes
+        floor_root = os.path.join(tmp, "floor")
+        floor_old = os.path.join(floor_root, "h1", "sess", "scratchpad")
+        make(floor_old, ["keep.txt"])
+        age(floor_old, 2 * 3600)
+        for bad in (["--days", "0"], ["--build-hours", "0.5"], ["--stray-hours", "-1"],
+                    ["--days", "nan"], ["--days", "x"], ["--days"]):
+            rc = main(["--root", floor_root, "--stray", stray2, "--apply", "--quiet"] + bad, testing=True)
+            check(rc == 2 and os.path.isfile(os.path.join(floor_old, "keep.txt")),
+                  "%s is refused and deletes nothing" % " ".join(bad))
+        rc = main(["--root", floor_root, "--stray", stray2, "--quiet", "--days", "1",
+                   "--stray-hours", "1"], testing=True)
+        check(rc == 0 and os.path.isfile(os.path.join(floor_old, "keep.txt")),
+              "the floor itself (1) runs (a dry run through main)")
     print("scratch_clean selftest: %d failed" % fails)
     return 1 if fails else 0
 
@@ -388,16 +403,29 @@ def main(argv, testing=False):
               "(the cleaner works on Claude Code's temp folder and the drives' claude_scratch folders)")
         return 2
 
-    def num(flag, default):
-        return float(argv[argv.index(flag) + 1]) if flag in argv else default
+    # THE FLOOR: --days 0 --apply would take the live sessions' scratch and every private copy;
+    # each age is at least 1 (a day, or an hour), or the run is refused
+    ages = {}
+    for flag, default in (("--days", 3), ("--build-hours", 12), ("--stray-hours", 1)):
+        if flag not in argv:
+            ages[flag] = default
+            continue
+        try:
+            ages[flag] = float(argv[argv.index(flag) + 1])
+        except (IndexError, ValueError):
+            ages[flag] = None
+        if ages[flag] is None or not ages[flag] >= 1:
+            print("SCRATCH CLEAN: refused, %s needs a number of at least 1 (0 would take folders "
+                  "in use now)" % flag)
+            return 2
 
     root = argv[argv.index("--root") + 1] if "--root" in argv else temp_root()
     if "--stray" in argv:
         strays = [argv[argv.index("--stray") + 1]]
     else:
         strays = [] if "--root" in argv else None  # a test root never scans the real drives
-    run(root, apply="--apply" in argv, days=num("--days", 3), build_hours=num("--build-hours", 12),
-        quiet="--quiet" in argv, strays=strays, stray_hours=num("--stray-hours", 1))
+    run(root, apply="--apply" in argv, days=ages["--days"], build_hours=ages["--build-hours"],
+        quiet="--quiet" in argv, strays=strays, stray_hours=ages["--stray-hours"])
     return 0
 
 
