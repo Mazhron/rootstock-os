@@ -2735,9 +2735,13 @@ narrow exception (`reference tools/scratch_clean.py`, graft it to
 `tools/`): it deletes only inside Claude Code's own temp folder, only a
 `scratchpad` folder unused 3 days or a cargo `target` build folder unused 12
 hours, and a `claude_scratch` folder at the top of a local drive (unused 1
-hour, then the empty folder). It never follows a link, refuses any path
-outside those roots, and ledgers each run. The preserve guard names it in
-EXEMPT_SCRIPTS (one file, a sibling script is still refused), and
+hour, then the empty folder). It never follows a link, takes only a
+folder named claude_scratch as a stray folder, refuses --root and
+--stray from the command line (its selftest's alone) and any path
+outside those roots, and ledgers each run. The preserve guard names it
+in EXEMPT_SCRIPTS (one file, a sibling script is still refused; a
+command aiming it with --root or --stray is refused, and its own
+writes are scanned like any script's), and
 `run_all.py session` runs it at every session start through the `clean`
 group, so nobody has to remember.
 - TRIED (2026-12-08): a night of private copies with no cleanup; the owner

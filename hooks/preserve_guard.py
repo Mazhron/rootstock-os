@@ -386,8 +386,17 @@ def script_body_to_scan(path):
 def executed_script_reason(cmd, cwd, grant, consume):
     """Deny reason if the command executes a script that deletes, else None."""
     for sp in executed_scripts(cmd, cwd):
+        # THE ONE EXCEPTION: the scratch cleaner, run on its own folders only. A command that aims
+        # it elsewhere (--root, --stray: the selftest's own calls) is refused outright, since a
+        # tracked script's committed body is never rescanned (the purpose audit's RED, v1.75)
         if is_exempt_script(sp):
-            continue  # THE ONE EXCEPTION: the scratch cleaner
+            # the flag in the same command as the script (a heredoc or a later command that
+            # only mentions it is not aimed at anything)
+            names = "|".join(re.escape(os.path.basename(e)) for e in EXEMPT_SCRIPTS)
+            if re.search(r"(%s)[\"']?[^\n;&|]*\s--(root|stray)\b" % names, cmd):
+                return (LAW + "This command aims the scratch cleaner at a folder of its own "
+                        "choosing (--root or --stray, the selftest's alone); run it bare or with --apply.")
+            continue
         found = scan_text(script_body_to_scan(sp))
         if not found:
             continue
@@ -471,8 +480,8 @@ def evaluate(data, grant=None, consume=True):
         target = tin.get("file_path") or tin.get("notebook_path") or "?"
         if target.lower().endswith(PROSE_EXT):
             return None  # prose cannot run; the law is about scripts
-        if is_exempt_script(target):
-            return None  # THE ONE EXCEPTION: the scratch cleaner
+        # the scratch cleaner's own text is scanned like any script's: new deletion code in it
+        # needs a grant, so nothing can be written there and then run past the guard (the purpose audit's RED, v1.75)
         if tool == "Write":
             texts = [tin.get("content") or ""]
         elif tool == "Edit":
@@ -557,8 +566,18 @@ def selftest():
           run("Bash", command="bash <<'EOF'\nrm -rf docs/x\nEOF") is not None)
     check("Write with os.remove is refused",
           run("Write", file_path="tools/x.py", content="import os\nos.remove(p)\n") is not None)
-    check("THE ONE EXCEPTION: the scratch cleaner may hold deletion code",
-          run("Write", file_path=os.path.join(ROOT, "tools", "scratch_clean.py"),
+    check("the scratch cleaner run on its own folders passes",
+          run("Bash", command="python tools/scratch_clean.py --apply --quiet") is None)
+    check("the scratch cleaner aimed elsewhere (--stray) is refused",
+          run("Bash", command="python tools/scratch_clean.py --stray D:/photos --apply") is not None)
+    check("the scratch cleaner aimed elsewhere (--root) is refused",
+          run("Bash", command="python tools/scratch_clean.py --root D:/work --apply") is not None)
+    check("a heredoc naming the cleaner with --stray on another line passes",
+          run("Bash", command="cat >> notes.md <<'EOF'\nsee tools/scratch_clean.py main\nthe --stray flag\nEOF") is None)
+    check("the cleaner then a separate command naming --stray passes",
+          run("Bash", command="python tools/scratch_clean.py --apply && echo --stray") is None)
+    check("new deletion code written into the scratch cleaner is scanned and refused",
+          not run("Write", file_path=os.path.join(ROOT, "tools", "scratch_clean.py"),
               content="import shutil\nshutil." + "rmtree(p)\n") is None)
     check("the exception is that one file only (a sibling is still refused)",
           run("Write", file_path=os.path.join(ROOT, "tools", "scratch_clean2.py"),

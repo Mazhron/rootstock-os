@@ -29,7 +29,8 @@ Usage:
   python tools/scratch_clean.py              dry run: lists what would go
   python tools/scratch_clean.py --apply      deletes, one ledger line in docs/history
   --quiet (one line), --days N, --build-hours N, --stray-hours N,
-  --root PATH and --stray PATH (tests only; --root alone scans no drive), --selftest
+  --root PATH and --stray PATH (the selftest's own calls only: refused from the command line, so
+  no caller can aim the cleaner at another folder; the purpose audit's RED, v1.75), --selftest
 Search keys: scratch clean, disk full, build folder, target folder, CACHEDIR.TAG, temp folder,
   scratchpad, private copy, the one exception, preservation law, claude_scratch
 See also: hooks/preserve_guard.py EXEMPT_SCRIPTS; tools/run_all.py group "clean";
@@ -139,6 +140,9 @@ def find_strays(strays, stray_hours, now):
     cut = now - stray_hours * 3600
     out = []
     for r in strays:
+        # only a folder NAMED claude_scratch is a stray folder, whoever passed it (the purpose audit's RED, v1.75)
+        if os.path.basename(os.path.normpath(r)).lower() != STRAY_NAME:
+            continue
         if is_link(r) or not os.path.isdir(r):
             continue
         try:
@@ -334,7 +338,14 @@ def selftest():
         stray2 = os.path.join(tmp, "drive2", STRAY_NAME)
         make(os.path.join(stray2, "x"), ["y.txt"])
         age(stray2, 3 * 3600)
-        rc = main(["--root", os.path.join(tmp, "none"), "--stray", stray2])
+        refused = main(["--stray", stray2, "--apply", "--stray-hours", "0"])
+        check(refused == 2 and os.path.isfile(os.path.join(stray2, "x", "y.txt")),
+              "the command line's --stray is refused and touches nothing")
+        named = os.path.join(tmp, "drive3", "not_scratch")
+        make(os.path.join(named, "x"), ["y.txt"])
+        age(named, 3 * 3600)
+        check(find_strays([named], 1, time.time()) == [], "a folder of another name is never a stray folder")
+        rc = main(["--root", os.path.join(tmp, "none"), "--stray", stray2], testing=True)
         check(rc == 0 and os.path.isfile(os.path.join(stray2, "x", "y.txt")),
               "the command line runs (a dry run through main deletes nothing)")
         check(_free([os.path.join(tmp, "gone", "x")]) > 0, "a deleted folder's drive is still measured")
@@ -342,9 +353,13 @@ def selftest():
     return 1 if fails else 0
 
 
-def main(argv):
+def main(argv, testing=False):
     if "--selftest" in argv:
         return selftest()
+    if not testing and ("--root" in argv or "--stray" in argv):
+        print("SCRATCH CLEAN: refused, --root and --stray are for the selftest only "
+              "(the cleaner works on Claude Code's temp folder and the drives' claude_scratch folders)")
+        return 2
 
     def num(flag, default):
         return float(argv[argv.index(flag) + 1]) if flag in argv else default

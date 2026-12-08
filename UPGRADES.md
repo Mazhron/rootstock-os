@@ -3907,15 +3907,17 @@ inside a scratchpad unused 12 hours; and anything inside a
 `claude_scratch` folder at the top of a local drive unused 1 hour, then
 the empty folder (the owner, of build files left on the backup drive:
 "Yes, this needs to be done with the same scratch cleaner we made"). It
-never follows a link, refuses every path outside those roots, and
+never follows a link, takes only a folder named claude_scratch as a
+stray folder, refuses --root and --stray from the command line (its
+selftest's alone) and every path outside those roots, and
 ledgers each run in docs/history/scratch_clean_runs.txt. It runs at every
 session start through run_all's `clean` group (part of `session`). The
 employee rules gain the other half: an employee writes only inside its
 own copy and the scratchpad, never another drive, and a full disk is a
 STOP and report.
 CARRIES: reference tools/scratch_clean.py (new, with --selftest);
-hooks/preserve_guard.py (EXEMPT_SCRIPTS and is_exempt_script, three
-call sites, two selftest checks); reference tools/run_all.py (the `clean`
+hooks/preserve_guard.py (EXEMPT_SCRIPTS and is_exempt_script, the
+executed-script exemption with its argument refusal, six selftest checks); reference tools/run_all.py (the `clean`
 group, joined to `session`); skills/brief/EMPLOYEE_RULES.md (rule 4, the
 write-only-inside line); knowledge/lessons/harness.md (one new entry: a
 no-delete rule keeps Claude's own build output too); LESSONS.md and
@@ -3926,11 +3928,17 @@ the exemption names a file that is absent). In the project's
 preserve_guard.py add, after WRITE_TOOLS, `EXEMPT_SCRIPTS =
 ("tools/scratch_clean.py",)` and `is_exempt_script(path)` (true when the
 absolute path equals ROOT plus an EXEMPT_SCRIPTS entry, case folded,
-slashes forward); add `if is_exempt_script(sp): continue` at the head of
-the loop in executed_script_reason, and `if is_exempt_script(target):
-return None` in evaluate's write-tool branch right after the prose
-check; add the two selftest checks (the cleaner may hold deletion code,
-a sibling script still refused). In the project's tools/run_all.py add
+slashes forward); at the head of the loop in executed_script_reason,
+for the exempt script, refuse the command outright when --root or
+--stray follows the script in that same command (a tracked script's
+committed body is never rescanned), else `continue`. The write-tool
+branch is NOT exempted: the cleaner's own writes are scanned like any
+script's, so new deletion code in it needs a grant. Add the selftest
+checks: run bare it passes; aimed with --stray or --root it is refused;
+a heredoc naming both on different lines passes; new deletion code
+written into it is refused; a sibling script is still refused. (The
+first cut exempted any arguments and every write; the purpose audit
+flagged both RED before the merge.) In the project's tools/run_all.py add
 the group `"clean": [["tools/scratch_clean.py", "--apply", "--quiet"]]`
 and append it to the `session` group and to COMPOSITES["session"]. An
 unedited .claude/skills/brief/EMPLOYEE_RULES.md takes the kit's file; an
