@@ -139,7 +139,7 @@ knowledge/lessons/harness.md (79):
 - A script that posts to GitHub sends the text on stdin and marks its own comments (a temp file's removal refused; gh posts as the owner, 2026-12-01)
 - A loop's cap is read from its measured break-even, never written by hand (nine keep-warm pings cost 136% of the rewrite they saved, 2026-12-02)
 - A no-delete rule keeps Claude's own build output too: 150 GB of private copies filled the disk until one cleanup tool was the exception (2026-12-08)
-- Copy a kit's exact bytes on Windows (git archive and checkout both apply core.autocrlf, the Infiniquarry install, 2026-11-30)
+- Copy a kit's exact bytes on Windows (git archive and checkout both apply core.autocrlf, a receiving install, 2026-11-30)
 - A replace that adds a trailing comment takes the whole line as its anchor (the version reader that lost its .read(), 2026-11-30)
 - An unattended run that stops working to wait for the auto-compaction stalls for hours (the compaction only comes when the context fills, 2026-12-04)
 

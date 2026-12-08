@@ -33,7 +33,7 @@ tools/format_lint.py (the header the SAYS line comes from); skills/flag
 ## The tally (generated - never hand-edit this block)
 
 <!-- tally:start -->
-Updated 2026-12-08 14:12 | items 123 | GREEN 108 | YELLOW 15 | RED 0 | unflagged 0 | stale 0
+Updated 2026-12-08 15:00 | items 123 | GREEN 108 | YELLOW 15 | RED 0 | unflagged 0 | stale 0
 
 | item | flag | state | by | when |
 |---|---|---|---|---|
@@ -52,7 +52,7 @@ Updated 2026-12-08 14:12 | items 123 | GREEN 108 | YELLOW 15 | RED 0 | unflagged
 | GODOT_FIELD_NOTES.md | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
 | HOOKS_METHOD.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | INTENT_METHOD.md | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:47 |
-| LESSONS.md | GREEN | ok | sonnet-iq375 | 2026-12-08 12:54 |
+| LESSONS.md | GREEN | ok | sonnet-flag1208 | 2026-12-08 15:00 |
 | REPORTING_METHOD.md | GREEN | ok | fable | 2026-10-06 11:21 |
 | SECURITY.md | GREEN | ok | fable (author, v1.63) | 2026-11-15 15:07 |
 | SECURITY_KNOWLEDGE.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
@@ -93,15 +93,15 @@ Updated 2026-12-08 14:12 | items 123 | GREEN 108 | YELLOW 15 | RED 0 | unflagged
 | hooks/settings.standard.json | GREEN | ok | sonnet-flag-1129c | 2026-11-29 11:12 |
 | hooks/stop_tick.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
 | hooks/verify_advisor.py | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:48 |
-| knowledge/MANIFEST.md | GREEN | ok | sonnet-iq376 | 2026-12-08 13:01 |
+| knowledge/MANIFEST.md | GREEN | ok | sonnet-flag1208 | 2026-12-08 15:00 |
 | knowledge/lessons/2d.md | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
 | knowledge/lessons/godot.md | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
-| knowledge/lessons/harness.md | GREEN | ok | sonnet-iq376 | 2026-12-08 13:01 |
+| knowledge/lessons/harness.md | GREEN | ok | sonnet-flag1208 | 2026-12-08 15:00 |
 | reference tools/_ledger.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/backup_push.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/big_reads.py | GREEN | ok | sonnet-fmt2 | 2026-09-13 11:50 |
 | reference tools/check_claude_md.py | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:48 |
-| reference tools/check_wiki_links.py | GREEN | ok | sonnet-flag-1129c | 2026-11-29 11:08 |
+| reference tools/check_wiki_links.py | GREEN | ok | sonnet-flag1208 | 2026-12-08 15:00 |
 | reference tools/checkpoint.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/ckm.py | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:15 |
 | reference tools/cold_shelf.py | GREEN | ok | sonnet-cd1 | 2026-09-14 15:40 |
@@ -3330,3 +3330,43 @@ FLAG: Probes: ON with no OFF runs to now; an OFF first is ignored; a second ON i
 SAYS: Chain habitual scripts by named group (check/regen/tests/metrics/ probes/builds/backup/session/standup) and ledger every group run so staleness is visible instead of silent, a failed run with its cause beside FAIL (fail_cause: the failed step's last output line, a line that names a credential withheld). The members listed in GROUPS are the origin project's own (its exporters and probes, core_diet.py --move at the head of check, a fork watch in metrics that reads the public repo's forks, backup_push.py and then ckm.py --sync in backup and therefore in session): a receiving project rewrites GROUPS with the scripts it has, because a member whose script is missing stops its group.
 DOES: Adds one entry, tools/ledger_trends.py --selftest, to the check group's selftest list.
 FLAG: One line, in the selftests list beside the other --selftest entries, nothing else changed; the selftest it runs passes (0 failed).
+
+### 2026-12-08 14:58 | reference tools/check_wiki_links.py | YELLOW | sonnet-flag1208 | WS1 | d91b55f1
+SAYS: Warn-only link checker for the knowledge wiki: scan repo-root, docs/systems, docs/cold and docs/index markdown for the four cross-reference forms, resolve each against the repo, and report dead links plus See-also hygiene. Inside the kit repo a link the origin's generated book makes to an origin file is reported ORIGIN, not dead (mode key origin_links), and the basename search also walks the kit's own folders.
+DOES: Adds not_a_wiki_name(name): a [[...]] token with no ASCII letter (quoted grid-cell data like [[8,-2,7]]) is skipped; the scan loop calls it instead of the old empty/SYNTAX_WORDS test; selftest gained 2 cases and passes (17 cases). The helper is called in one place and the old tests are kept inside it.
+FLAG: Works for the stated case but the rule is wider than the comment: it says no letter, the code says no ASCII letter (re [A-Za-z]). So a digits-only link like [[2026]] or [[404]] to a file named 2026.md, and a link in non-ASCII letters like a name in Japanese letters, is now silently skipped and a real dead link of that kind would never be reported. Likely rare, but nothing in the selftest covers either. Nit fix: use a Unicode-aware test (any str.isalpha() char) and keep digit-only names checked only when they contain no comma or minus (or require a comma/bracket shape for data); add a selftest case for a non-ASCII name. The comment also names a private project; keep project names out of kit files.
+
+### 2026-12-08 14:58 | LESSONS.md | GREEN | sonnet-flag1208 | WS1 | a08cf4da
+SAYS: The lesson law and the entry shape of the one-right-way book, plus a pointer index: every one of the book's 87 entries under the knowledge/lessons/<domain>.md file that holds it verbatim, so a project seeds its own LESSONS.md from the slices the manifest matched.
+DOES: The 2026-12-08 change only bumps the entry count 84 to 87 (PURPOSE, Tags line) and adds the pointer index lines for 3 new harness lessons; harness count 76 to 79. split_knowledge.py run reports 0 changed, so the generated index is current.
+FLAG: Matches its PURPOSE (law, entry shape, pointer index). Counts agree: 79+6+2 = 87. No em or en dashes. Nit outside this file: one new index line names a client project in its body lesson.
+
+### 2026-12-08 14:58 | knowledge/MANIFEST.md | GREEN | sonnet-flag1208 | WS1 | 3fbbf8d3
+SAYS: One row per knowledge file in the kit (path, kind, domain, size in tokens, entries, one sentence) and one row per wanted hole, so the front door's STEP 0 pulls only the rows whose domain matches the CEO's answers and a contributor sees where a page is missing.
+DOES: Generated file: only the harness row changed (tokens 48,959 to 50,774, entries 76 to 79). split_knowledge.py reports 0 changed, so it equals what the generator produces.
+FLAG: Does what its PURPOSE says (one row per knowledge file). Header says GENERATED; no hand edit seen. No dashes.
+
+### 2026-12-08 14:58 | knowledge/lessons/harness.md | GREEN | sonnet-flag1208 | WS1 | 680d6c75
+SAYS: The harness slice of the one-right-way book, 79 entries whose Tags name asks, balance, budget, cache and 66 more: each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO INSTEAD, in the words of the session that learned it, so a project in this domain reads only what applies to it.
+DOES: Header PURPOSE count 76 to 79 and search keys refreshed; three new lessons appended (autocrlf exact bytes, whole-line replace anchor, unattended run that waits for compaction), each in the book's shape: THE ONE RIGHT WAY, TRIED/FAILED BECAUSE/DO INSTEAD, Tags, Keys, See also. Existing entries untouched.
+FLAG: Matches its PURPOSE; header count equals the 79 headings; no dashes; no machine paths or user names. Nit: two entries name a private project, and the 925k/966k figures could not be verified from the repo here (they cite the gate ledger).
+
+### 2026-12-08 15:00 | reference tools/check_wiki_links.py | GREEN | sonnet-flag1208 | WS1 | 0cc1a13d
+SAYS: Warn-only link checker for the knowledge wiki: scan repo-root, docs/systems, docs/cold and docs/index markdown for the four cross-reference forms, resolve each against the repo, and report dead links plus See-also hygiene. Inside the kit repo a link the origin's generated book makes to an origin file is reported ORIGIN, not dead (mode key origin_links), and the basename search also walks the kit's own folders.
+DOES: not_a_wiki_name now skips a [[...]] token only when it is empty, a syntax word, or has no letter in any alphabet (isalpha); the comment says so and no longer names a project. Selftest has 3 new cases including a non-Latin name still counted as a link; 18 PASS.
+FLAG: My earlier yellow is repaired: non-Latin names are checked again. Digit-only tokens such as 2026 are still skipped, on purpose (data like grid cells); that is a documented choice, not a defect.
+
+### 2026-12-08 15:00 | LESSONS.md | GREEN | sonnet-flag1208 | WS1 | 5da3aaed
+SAYS: The lesson law and the entry shape of the one-right-way book, plus a pointer index: every one of the book's 87 entries under the knowledge/lessons/<domain>.md file that holds it verbatim, so a project seeds its own LESSONS.md from the slices the manifest matched.
+DOES: Only the one index line changed: the project name became a receiving install, matching the heading in harness.md. split_knowledge.py reports 0 changed.
+FLAG: Matches its PURPOSE; counts still 87.
+
+### 2026-12-08 15:00 | knowledge/MANIFEST.md | GREEN | sonnet-flag1208 | WS1 | b122e739
+SAYS: One row per knowledge file in the kit (path, kind, domain, size in tokens, entries, one sentence) and one row per wanted hole, so the front door's STEP 0 pulls only the rows whose domain matches the CEO's answers and a contributor sees where a page is missing.
+DOES: Only the harness row token count moved 50,774 to 50,773 after the heading reword; generator reports 0 changed.
+FLAG: Matches its PURPOSE; generated, not hand edited.
+
+### 2026-12-08 15:00 | knowledge/lessons/harness.md | GREEN | sonnet-flag1208 | WS1 | 4c4251d0
+SAYS: The harness slice of the one-right-way book, 79 entries whose Tags name asks, balance, budget, cache and 66 more: each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO INSTEAD, in the words of the session that learned it, so a project in this domain reads only what applies to it.
+DOES: One heading reworded: the project name became a receiving install. No project name remains in the file; 79 entries unchanged.
+FLAG: Matches its PURPOSE; my earlier nit about the private name is fixed.

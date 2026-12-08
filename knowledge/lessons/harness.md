@@ -2767,7 +2767,7 @@ group, so nobody has to remember.
 
 See also: reference tools/scratch_clean.py; hooks/preserve_guard.py (EXEMPT_SCRIPTS); skills/brief/EMPLOYEE_RULES.md rule 4; UPGRADES.md v1.75.
 
-## Copy a kit's exact bytes on Windows (git archive and checkout both apply core.autocrlf, the Infiniquarry install, 2026-11-30)
+## Copy a kit's exact bytes on Windows (git archive and checkout both apply core.autocrlf, a receiving install, 2026-11-30)
 Tags: lessons, kit, install, git | `git archive` is not "the bytes git publishes" when core.autocrlf is true; set autocrlf false in the kit clone and copy from its working tree
 Keys: copy the kit, exact bytes, git archive, crlf, autocrlf, line endings, checksums fail, sha256sums mismatch, anchor not found, patch anchor
 

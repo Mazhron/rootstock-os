@@ -88,6 +88,16 @@ WIKILINK_RE = re.compile(r"\[\[([^\]|#]+)")
 # A double-bracket token that is the syntax's own placeholder word is prose ABOUT the
 # syntax ("banked memory bodies quote [[links]] to files"), never a link (2026-11-15).
 SYNTAX_WORDS = {"name", "names", "link", "links"}
+
+
+# A double-bracket token with no letter in it (any alphabet) is data, never a file
+# name: a quoted list of grid cells "[[8,-2,7], [8,-1,7]]" in a test failure (a
+# receiving install, 2026-12-08). A name in a non-Latin alphabet is still a link.
+def not_a_wiki_name(name):
+    return (not name or name.lower() in SYNTAX_WORDS
+            or not any(ch.isalpha() for ch in name))
+
+
 MDLINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 SKIP_ROOT_WALK = {".git", ".godot", "__pycache__"}
 SEARCH_ROOTS = ["docs", "tools", "scripts", "shaders", "data", "scenes", "Future Project MDs",
@@ -303,7 +313,7 @@ def scan_file(path, bmap, wiki_basenames, is_claude_md):
             continue
         for m in WIKILINK_RE.finditer(ln):
             name = strip_punct(m.group(1))
-            if not name or name.lower() in SYNTAX_WORDS:
+            if not_a_wiki_name(name):
                 continue
             key = (idx, "[[%s]]" % name)
             if key in seen_on_line:
@@ -404,6 +414,12 @@ def selftest():
         with open(os.path.join(tmp, ".claude", "rootstock_modes.json"), "w", encoding="utf-8") as fh:
             fh.write('{"origin_links": "dead"}')
         book.append(("the switch on the old way: the book is checked", origin_exempt("LESSONS.md"), False))
+        book.append(("a quoted list of grid cells is data, not a link",
+                     not_a_wiki_name(strip_punct("8,-2,7")), True))
+        book.append(("a real double-bracket name is still a link",
+                     not_a_wiki_name(strip_punct("feedback-x")), False))
+        book.append(("a name in a non-Latin alphabet is still a link",
+                     not_a_wiki_name(strip_punct("日本語")), False))
         for name, got, want in book:
             if got != want:
                 fails.append("%s -> %r, wanted %r" % (name, got, want))
