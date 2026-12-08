@@ -40,6 +40,7 @@ import os
 import shutil
 import stat
 import sys
+import tempfile
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -87,21 +88,25 @@ def inside(root, p):
     return q.startswith(r + os.sep) and q != r
 
 
-# Roots the selftest makes (its own temp folder); nothing else ever adds one.
-_TEST_ROOTS = set()
+# The selftest's sandbox: a folder directly inside the system temp folder whose name starts with
+# this prefix (tempfile makes it). A fixed rule, never a set a caller could add a root to.
+TEST_PREFIX = "scratch_clean_selftest_"
 
 
 def allowed_root(root):
     """Whether `root` is one the cleaner may work inside, whoever calls it: Claude Code's temp
-    folder, a claude_scratch folder at a drive's top, or the selftest's own temp folder (a caller
-    that imported the module could otherwise pass any root to delete or run)."""
+    folder, a claude_scratch folder at a drive's top, or inside the selftest's own sandbox (a
+    caller that imported the module could otherwise pass any root to delete or run)."""
     r = os.path.normcase(os.path.realpath(root)).rstrip("\\/")
     if r == os.path.normcase(os.path.realpath(temp_root())).rstrip("\\/"):
         return True
     head, name = os.path.split(r)
     if name == STRAY_NAME and os.path.splitdrive(head)[1] in ("\\", "/"):
         return True
-    return any(r == t or r.startswith(t + os.sep) for t in _TEST_ROOTS)
+    tmp = os.path.normcase(os.path.realpath(tempfile.gettempdir())).rstrip("\\/")
+    if not r.startswith(tmp + os.sep):
+        return False
+    return r[len(tmp) + 1:].split(os.sep)[0].startswith(TEST_PREFIX)
 
 
 def newest(p, depth=3):
@@ -295,8 +300,7 @@ def selftest():
         make(os.path.join(other, "x"), ["y.txt"])
         check(delete(other, os.path.join(other, "x")) is False and os.path.isfile(os.path.join(other, "x", "y.txt")),
               "a root that is not the cleaner's own is refused, whoever calls delete")
-    with tempfile.TemporaryDirectory() as tmp:
-        _TEST_ROOTS.add(os.path.normcase(os.path.realpath(tmp)).rstrip("\\/"))
+    with tempfile.TemporaryDirectory(prefix=TEST_PREFIX) as tmp:
         root = os.path.join(tmp, "claude")
         old = os.path.join(root, "h1", "sess-old", "scratchpad")
         make(os.path.join(old, "job-1", "core", "target", "debug", "deps"), ["a.rlib"])

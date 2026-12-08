@@ -8,6 +8,13 @@ script is written that deletes. Knowledge is never lost: files RETIRE
 (tools/retire.py -> _retired/), wiki sections go to the COLD SHELF
 (tools/cold_shelf.py -> docs/cold/), both indexed.
 
+THE LIMIT (kit v1.75, the third audit of the scratch cleaner): this guard reads
+text. It stops the shapes an agent writes when it deletes by mistake or by habit, and it
+reads the scripts a command runs; it cannot stop code built to hide from it (a name
+assembled from pieces, a file's text run through exec, a copy edited and run in one
+command). That limit is the whole guard's, older than the cleaner: THE PRESERVATION LAW
+binds such code, and an audit judges this guard by the shapes, never by a disguise.
+
 What this guard refuses (Tier 2d):
   SHELL (Bash, PowerShell): delete verbs with a path argument (rm, rmdir,
     rd, del, erase, unlink, shred, Remove-Item, ri, Clear-Content, format,
@@ -425,7 +432,8 @@ def executed_script_reason(cmd, cwd, grant, consume):
             if re.search(r"\b(TEMP|TMP|TMPDIR|LOCALAPPDATA)\s*=", cmd):
                 return (LAW + "This command sets a temp folder variable beside the scratch cleaner, "
                         "which would move the folder it cleans; run it with the environment as it is.")
-            # THE PIN: the cleaner runs only as committed; an edit that changes where it works
+            # THE PIN: an uncommitted edit of the cleaner cannot run (a commit is a record in git
+            # history, not a review); an edit that changes where it works
             # (a folder name, a root) holds no deletion shape for the write scan to see
             if cleaner_changed(sp) and not (grant and grant_covers(grant, sp)):
                 return (LAW + "This command runs the scratch cleaner with changes git has not committed "

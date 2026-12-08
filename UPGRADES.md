@@ -3911,10 +3911,17 @@ never follows a link, takes only a folder named claude_scratch as a
 stray folder, refuses --root and --stray from the command line (its
 selftest's alone), and its delete refuses any root that is not its own
 (allowed_root: Claude Code's temp folder, a claude_scratch folder at a
-drive's top, or the selftest's own temp folder) whoever calls it, so a
-caller that loads the module gets no wider reach. The guard also treats
-loading the cleaner as a library as a deletion shape, refuses a temp
-folder variable set beside it, and runs it only as committed (the pin).
+drive's top, or inside the selftest's sandbox, a system temp folder named
+scratch_clean_selftest_*: a fixed rule, never a set a caller could add a
+root to) whoever calls it by name. The guard also treats the plain
+shapes of loading the cleaner as a library as deletion shapes, refuses a
+temp folder variable set beside it, and refuses to run it with
+uncommitted changes (the pin; a commit is a record in git history, not a
+review). THE LIMIT, now in the guard's docstring: the guard reads text;
+it stops the shapes an agent writes when it deletes by mistake or by
+habit, and cannot stop code built to hide from it (a name assembled from
+pieces, a file's text run through exec, a copy edited and run in one
+command), a limit older than the cleaner.
 It ledgers each run in docs/history/scratch_clean_runs.txt. It runs at every
 session start through run_all's `clean` group (part of `session`). The
 employee rules gain the other half: an employee writes only inside its
@@ -3946,7 +3953,9 @@ shapes: a plain import statement or a from-import naming the cleaner
 module, and an import_module, __import__, run_path, run_module or
 spec_from_file_location call naming it (copy the three patterns from the
 kit's hooks/preserve_guard.py). In the cleaner itself graft `allowed_root`
-and the `_TEST_ROOTS` set, and make `delete` return False for a root that
+and `TEST_PREFIX` (the selftest makes its sandbox with
+`tempfile.TemporaryDirectory(prefix=TEST_PREFIX)`; `import tempfile` at the
+top), and make `delete` return False for a root that
 `allowed_root` does not accept. The write-tool branch is NOT exempted: the
 cleaner's own writes are scanned like any script's for deletion shapes,
 and the pin covers the edits that hold none (a changed folder name or
@@ -3957,7 +3966,12 @@ refused; changed since commit, a temp variable beside it, and loading it
 as a library (a command and a written script) are refused. (The first
 cut exempted any arguments and every write; the purpose audit flagged
 both RED before the merge, and a second audit flagged the library and
-non-deletion edit holes RED again.) The scan sees the cleaner's text only
+non-deletion edit holes RED again; a third found a caller could add a
+root to the selftest's set, which became the fixed TEST_PREFIX rule, and
+that disguised code passes any text guard, which the guard's docstring
+now states as THE LIMIT. The four guard checks that run the installed
+cleaner print SKIP in the kit's own repo, where it lives under
+reference tools/.) The scan sees the cleaner's text only
 for deletion shapes and the pin only for the committed file: nothing here
 checks a path in a command that does not name the cleaner. In the project's tools/run_all.py add
 the group `"clean": [["tools/scratch_clean.py", "--apply", "--quiet"]]`
