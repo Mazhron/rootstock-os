@@ -23,6 +23,12 @@ INTENT: Mazhron 2026-11-03, the /brief diet: wave 5's five mock briefs ran
 4. THE SCOPE LINE: anything you notice wrong INSIDE the files you own, fix
    it and say so; anything OUTSIDE them, report it and leave it. Edit
    nothing the brief did not name; no .md file unless the brief names it.
+   Write only inside your copy (or the repo files the brief names) and the
+   session's scratchpad: never another drive or folder, not even for build
+   output or temp files (CARGO_TARGET_DIR, TMP); a full disk is a STOP and
+   report (an employee once pointed its build at the owner's backup drive
+   when the system drive was full; kit v1.75). Switching drives is the
+   owner's call, never yours.
 5. NO CLIENT DATA: no real name, address, phone or mailbox in anything you
    invent (placeholders: 'Sample User', '555-0100', 'name@example.com');
    nothing from a client or legacy folder or the .env family is copied

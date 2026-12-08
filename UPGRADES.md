@@ -8,7 +8,7 @@ INTENT: an installed Rootstock is an adaptation, not a copy, so the kit must
   never update a project by overwriting its files; this log is the one place
   updates travel as grafts instead.
 
-CURRENT KIT VERSION: **v1.74** (this file is the single source of truth for
+CURRENT KIT VERSION: **v1.75** (this file is the single source of truth for
 the kit's version; entries below are append-only, oldest first).
 
 Search keys: updates, upgrade, graft, version, pull changes, kit update.
@@ -3887,4 +3887,104 @@ VERIFY: `python tools/keepwarm.py --selftest` ends "keepwarm selftest:
 0.1x model prints a line that starts "KEEP-WARM SKIP: a pause of 12.0
 hours takes 14 pings". With no REPORT line in the ledger the cap is 18
 on Fable and 5 elsewhere.
+README: README.md (the version line).
+
+### v1.75 - 2026-12-08 - The scratch cleaner: Claude's own build leftovers are deleted over time, as the one narrow exception to the preservation law
+WHAT: IN PLAIN WORDS, FOR THE OWNER: the preservation law keeps the
+owner's work, and it was never meant to keep Claude's own throwaway
+build output. A project that ran parallel employees, each in a private
+copy with its own 2 to 3 GB build folder, kept every one: about 150 GB
+piled up over a week, the system drive reached 0 bytes free and every
+build, test and git commit failed. Facing the full disk, one employee
+also pointed its build at the owner's backup drive on its own. The
+owner's words: "Any files/folders you create to use your tools should be
+deleted over time when no longer used or useful", and to the narrow
+exception: "I agree with your narrow exception." Now one tool,
+`scratch_clean.py`, is the single exception. It deletes only inside
+Claude Code's own temp folder, by three rules: a `scratchpad` folder
+unused 3 days; a cargo `target` build folder (it holds CACHEDIR.TAG)
+inside a scratchpad unused 12 hours; and anything inside a
+`claude_scratch` folder at the top of a local drive unused 1 hour, then
+the empty folder (the owner, of build files left on the backup drive:
+"Yes, this needs to be done with the same scratch cleaner we made"). It
+never follows a link, takes only a folder named claude_scratch as a
+stray folder, refuses --root and --stray from the command line (its
+selftest's alone), and its delete refuses any root that is not its own
+(allowed_root: Claude Code's temp folder, a claude_scratch folder at a
+drive's top, or inside the selftest's sandbox, a system temp folder named
+scratch_clean_selftest_*: a fixed rule, never a set a caller could add a
+root to) whoever calls it by name. The guard also treats the plain
+shapes of loading the cleaner as a library as deletion shapes, refuses a
+temp folder variable set beside it, and refuses to run it with
+uncommitted changes (the pin; a commit is a record in git history, not a
+review). THE LIMIT, now in the guard's docstring: the guard reads text;
+it stops the shapes an agent writes when it deletes by mistake or by
+habit, and cannot stop code built to hide from it (a name assembled from
+pieces, a file's text run through exec, a copy edited and run in one
+command), a limit older than the cleaner.
+It ledgers each run in docs/history/scratch_clean_runs.txt. It runs at every
+session start through run_all's `clean` group (part of `session`). The
+employee rules gain the other half: an employee writes only inside its
+own copy and the scratchpad, never another drive, and a full disk is a
+STOP and report.
+CARRIES: reference tools/scratch_clean.py (new, with --selftest);
+hooks/preserve_guard.py (EXEMPT_SCRIPTS and is_exempt_script, the
+executed-script exemption with its argument refusal, the library shapes,
+the temp variable refusal and the pin, ten selftest checks); reference tools/run_all.py (the `clean`
+group, joined to `session`); skills/brief/EMPLOYEE_RULES.md (rule 4, the
+write-only-inside line); knowledge/lessons/harness.md (one new entry: a
+no-delete rule keeps Claude's own build output too); LESSONS.md and
+knowledge/MANIFEST.md (regenerated); README.md (the version line).
+GRAFT: copy reference tools/scratch_clean.py to tools/scratch_clean.py
+(a project that grafts hooks/preserve_guard.py needs it there first, or
+the exemption names a file that is absent). In the project's
+preserve_guard.py add, after WRITE_TOOLS, `EXEMPT_SCRIPTS =
+("tools/scratch_clean.py",)` and `is_exempt_script(path)` (true when the
+absolute path equals ROOT plus an EXEMPT_SCRIPTS entry, case folded,
+slashes forward); at the head of the loop in executed_script_reason,
+for the exempt script, refuse the command outright when --root or
+--stray follows the script in that same command (a tracked script's
+committed body is never rescanned), refuse it when TEMP, TMP, TMPDIR or
+LOCALAPPDATA is set in the same command, and refuse it when git shows the
+cleaner changed or untracked (the pin: `cleaner_changed`, which asks
+`git ls-files` and `git diff HEAD`; a delete grant covering the script
+lifts it), else `continue`. Add to the deletion-shape list the library
+shapes: a plain import statement or a from-import naming the cleaner
+module, and an import_module, __import__, run_path, run_module or
+spec_from_file_location call naming it (copy the three patterns from the
+kit's hooks/preserve_guard.py). In the cleaner itself graft `allowed_root`
+and `TEST_PREFIX` (the selftest makes its sandbox with
+`tempfile.TemporaryDirectory(prefix=TEST_PREFIX)`; `import tempfile` at the
+top), and make `delete` return False for a root that
+`allowed_root` does not accept. The write-tool branch is NOT exempted: the
+cleaner's own writes are scanned like any script's for deletion shapes,
+and the pin covers the edits that hold none (a changed folder name or
+root). Add the selftest checks: run bare it passes; aimed with --stray or
+--root it is refused; a heredoc naming both on different lines passes;
+new deletion code written into it is refused; a sibling script is still
+refused; changed since commit, a temp variable beside it, and loading it
+as a library (a command and a written script) are refused. (The first
+cut exempted any arguments and every write; the purpose audit flagged
+both RED before the merge, and a second audit flagged the library and
+non-deletion edit holes RED again; a third found a caller could add a
+root to the selftest's set, which became the fixed TEST_PREFIX rule, and
+that disguised code passes any text guard, which the guard's docstring
+now states as THE LIMIT. The four guard checks that run the installed
+cleaner print SKIP in the kit's own repo, where it lives under
+reference tools/.) The scan sees the cleaner's text only
+for deletion shapes and the pin only for the committed file: nothing here
+checks a path in a command that does not name the cleaner. In the project's tools/run_all.py add
+the group `"clean": [["tools/scratch_clean.py", "--apply", "--quiet"]]`
+and append it to the `session` group and to COMPOSITES["session"]. An
+unedited .claude/skills/brief/EMPLOYEE_RULES.md takes the kit's file; an
+edited one takes the new sentences of rule 4 word for word. The cleaner's
+first run on a machine that already holds old private copies deletes
+them: read its dry run (`python tools/scratch_clean.py`, no flag) first.
+THE LESSON: a project that seeded its book from
+knowledge/lessons/harness.md may take the new entry verbatim.
+VERIFY: `python tools/scratch_clean.py --selftest` ends "scratch_clean
+selftest: 0 failed" (it scans no real drive); `python
+tools/hooks/preserve_guard.py --selftest` ends "0 failed" and includes
+"THE ONE EXCEPTION: the scratch cleaner may hold deletion code";
+`python tools/run_all.py --list` names the `clean` group.
 README: README.md (the version line).

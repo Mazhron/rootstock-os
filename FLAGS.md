@@ -33,7 +33,7 @@ tools/format_lint.py (the header the SAYS line comes from); skills/flag
 ## The tally (generated - never hand-edit this block)
 
 <!-- tally:start -->
-Updated 2026-12-02 10:33 | items 122 | GREEN 109 | YELLOW 13 | RED 0 | unflagged 0 | stale 0
+Updated 2026-12-08 13:01 | items 123 | GREEN 108 | YELLOW 15 | RED 0 | unflagged 0 | stale 0
 
 | item | flag | state | by | when |
 |---|---|---|---|---|
@@ -52,14 +52,14 @@ Updated 2026-12-02 10:33 | items 122 | GREEN 109 | YELLOW 13 | RED 0 | unflagged
 | GODOT_FIELD_NOTES.md | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
 | HOOKS_METHOD.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | INTENT_METHOD.md | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:47 |
-| LESSONS.md | GREEN | ok | sonnet-flag-1202b | 2026-12-02 10:33 |
+| LESSONS.md | GREEN | ok | sonnet-iq375 | 2026-12-08 12:54 |
 | REPORTING_METHOD.md | GREEN | ok | fable | 2026-10-06 11:21 |
 | SECURITY.md | GREEN | ok | fable (author, v1.63) | 2026-11-15 15:07 |
 | SECURITY_KNOWLEDGE.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | SECURITY_METHOD.md | GREEN | ok | sonnet-flag-1126 | 2026-11-26 11:32 |
 | SKILLS.md | GREEN | ok | sonnet-flag-1201 | 2026-12-01 13:42 |
 | SUBAGENT_METHOD.md | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
-| UPGRADES.md | GREEN | ok | sonnet-flag-1202b | 2026-12-02 10:33 |
+| UPGRADES.md | GREEN | ok | sonnet-iq376 | 2026-12-08 13:01 |
 | WIKI_METHOD.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | WORKED_EXAMPLE.md | GREEN | ok | fable | 2026-10-15 22:06 |
 | WORKFLOW_METHOD.md | GREEN | ok | sonnet-flag-1202b | 2026-12-02 10:33 |
@@ -83,7 +83,7 @@ Updated 2026-12-02 10:33 | items 122 | GREEN 109 | YELLOW 13 | RED 0 | unflagged
 | hooks/lesson_guard.py | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | hooks/post_compact.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
 | hooks/pre_compact.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
-| hooks/preserve_guard.py | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:48 |
+| hooks/preserve_guard.py | YELLOW | ok | sonnet-iq376 | 2026-12-08 13:01 |
 | hooks/prompt_gauge.py | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:12 |
 | hooks/rootstock_modes.json | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:22 |
 | hooks/session_end.py | YELLOW | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
@@ -93,10 +93,10 @@ Updated 2026-12-02 10:33 | items 122 | GREEN 109 | YELLOW 13 | RED 0 | unflagged
 | hooks/settings.standard.json | GREEN | ok | sonnet-flag-1129c | 2026-11-29 11:12 |
 | hooks/stop_tick.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
 | hooks/verify_advisor.py | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:48 |
-| knowledge/MANIFEST.md | GREEN | ok | sonnet-flag-1202b | 2026-12-02 10:33 |
+| knowledge/MANIFEST.md | GREEN | ok | sonnet-iq376 | 2026-12-08 13:01 |
 | knowledge/lessons/2d.md | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
 | knowledge/lessons/godot.md | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
-| knowledge/lessons/harness.md | GREEN | ok | sonnet-flag-1202b | 2026-12-02 10:33 |
+| knowledge/lessons/harness.md | GREEN | ok | sonnet-iq376 | 2026-12-08 13:01 |
 | reference tools/_ledger.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/backup_push.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/big_reads.py | GREEN | ok | sonnet-fmt2 | 2026-09-13 11:50 |
@@ -133,7 +133,8 @@ Updated 2026-12-02 10:33 | items 122 | GREEN 109 | YELLOW 13 | RED 0 | unflagged
 | reference tools/retrieval_eval.py | GREEN | ok | sonnet-flag-1116c | 2026-11-16 01:17 |
 | reference tools/rootstock_update_check.py | GREEN | ok | sonnet-flag-1129f | 2026-11-29 13:01 |
 | reference tools/route_index.py | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:41 |
-| reference tools/run_all.py | GREEN | ok | sonnet-flag-1201 | 2026-12-01 13:42 |
+| reference tools/run_all.py | GREEN | ok | sonnet-iq375 | 2026-12-08 12:54 |
+| reference tools/scratch_clean.py | YELLOW | ok | sonnet-iq376 | 2026-12-08 13:01 |
 | reference tools/security_audit.py | GREEN | ok | fable | 2026-09-29 14:23 |
 | reference tools/segment_ledger.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
 | reference tools/split_knowledge.py | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
@@ -146,7 +147,7 @@ Updated 2026-12-02 10:33 | items 122 | GREEN 109 | YELLOW 13 | RED 0 | unflagged
 | reference tools/wiki_heat.py | GREEN | ok | sonnet-flag-1127 | 2026-11-27 00:47 |
 | reference tools/workstation_survey.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:57 |
 | rules/wiki.md | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:47 |
-| skills/brief/EMPLOYEE_RULES.md | GREEN | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
+| skills/brief/EMPLOYEE_RULES.md | GREEN | ok | sonnet-iq375 | 2026-12-08 12:54 |
 | skills/brief/SKILL.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | skills/checkpoint/SKILL.md | GREEN | ok | sonnet-flag-1202 | 2026-12-02 10:31 |
 | skills/ckm/SKILL.md | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:15 |
@@ -3159,3 +3160,133 @@ FLAG: split_knowledge.py --check prints 'in step with knowledge/lessons/', so it
 SAYS: One row per knowledge file in the kit (path, kind, domain, size in tokens, entries, one sentence) and one row per wanted hole, so the front door's STEP 0 pulls only the rows whose domain matches the CEO's answers and a contributor sees where a page is missing.
 DOES: Generated manifest of the lesson files.
 FLAG: Same check: in step with knowledge/lessons/; generated.
+
+### 2026-12-08 11:54 | reference tools/scratch_clean.py | RED | sonnet-iq368 | WS1 | 8ef8964c
+SAYS: delete the build folders and the old scratch folders that Claude Code sessions leave in their temp folder (%TEMP%/claude), and anything left in a claude_scratch folder at the top of a local drive, so private copies never fill the disk.
+DOES: Deletes scratchpad folders unused 3 days, cargo target folders unused 12 hours, and everything in claude_scratch folders at local drive tops unused 1 hour, dry run by default, ledgered on apply. Links are skipped and deletes are checked to sit inside the root given.
+FLAG: RED: its purpose says it refuses every path outside the temp folder and the stray folders, but main() takes --root PATH and --stray PATH from any caller, and the stray rule never checks the folder is named claude_scratch (only the empty-folder removal does). So 'python tools/scratch_clean.py --stray <any folder> --apply --stray-hours 0' deletes everything inside any folder, and --root deletes any scratchpad or target folders under any tree. Because preserve_guard exempts this script path whatever its arguments, that is a delete past the guard. Fix: drop --root and --stray outside --selftest (or only honour them when an env var set by the selftest is present), and make find_strays require the basename to equal claude_scratch. Smaller notes: newest() reads folder mtimes only, 3 levels deep, so in-place file edits deeper look unused; rmtree errors are swallowed yet counted as deleted; See also names a lesson title that does not exist.
+
+### 2026-12-08 11:54 | hooks/preserve_guard.py | RED | sonnet-iq368 | WS1 | 9f3684e2
+SAYS: PreToolUse guard on Bash, PowerShell, Write, Edit, MultiEdit and NotebookEdit implementing the preservation law: refuses shell delete verbs (bare names, pipelines, foreach bodies, find -exec and the mirror verbs included), git verbs that discard work or rewrite history (every force push included), deletion calls written into a non-prose file, and any script a command executes whose untracked body or uncommitted added lines carry a deletion shape; narrow exceptions for the session scratchpad, prose files, heredoc bodies aimed at prose, permission-rule strings in a settings file, and one command consumed against a twice-acknowledged delete grant; a drive root, the home folder, the repo root, any .git folder, a bare wildcard, a .. climb or a variable target are refused even with a grant; a crash falls back to a crude check that refuses.
+DOES: Refuses deletion verbs and deletion code in Bash commands, executed scripts and Write/Edit contents; this PR adds EXEMPT_SCRIPTS = tools/scratch_clean.py, matched by exact absolute path, which skips both the executed-script scan and the write-content scan.
+FLAG: RED: the exemption pins a path, not the file's contents or arguments. (1) Write/Edit to tools/scratch_clean.py is wholly unscanned, so any deletion code can be written there and then run, and the executed-script check skips it too: a two-step bypass of the whole guard. (2) The exempt script runs with any arguments, and it accepts --stray/--root over arbitrary folders (see its flag). Path matching itself is exact and case folded, not spoofable by name, but there is no realpath, hash or content check. Fix: exempt execution only when the file's sha256 matches a pinned value (or git shows it unmodified), keep write scans on, and refuse exempt-script runs that carry --root or --stray.
+
+### 2026-12-08 11:54 | reference tools/run_all.py | YELLOW | sonnet-iq368 | WS1 | 69b39c9a
+SAYS: Chain habitual scripts by named group (check/regen/tests/metrics/ probes/builds/backup/session/standup) and ledger every group run so staleness is visible instead of silent, a failed run with its cause beside FAIL (fail_cause: the failed step's last output line, a line that names a credential withheld). The members listed in GROUPS are the origin project's own (its exporters and probes, core_diet.py --move at the head of check, a fork watch in metrics that reads the public repo's forks, backup_push.py and then ckm.py --sync in backup and therefore in session): a receiving project rewrites GROUPS with the scripts it has, because a member whose script is missing stops its group.
+DOES: Chains child scripts in groups; this PR adds a clean group (scratch_clean.py --apply --quiet) and appends it to the session group, so every session chain runs the deleter.
+FLAG: YELLOW: matches its stated purpose, but --apply --quiet means the deletion runs unattended with no dry run or report first, including the first run on a machine holding old copies (UPGRADES itself says read the dry run first). Fix later: run a dry run first in the group or make the first run on a machine report only.
+
+### 2026-12-08 11:54 | skills/brief/EMPLOYEE_RULES.md | GREEN | sonnet-iq368 | WS1 | d249f9ef
+SAYS: the fixed text every employee brief used to carry verbatim, written once here so the brief carries the task and a four-line pointer; an employee reads this file first and is bound by all of it.
+DOES: The fixed rules every employee brief points at; this PR adds to rule 4 that an employee writes only inside its copy and the scratchpad, never another drive, and a full disk is a STOP and report.
+FLAG: GREEN: text only, narrows employee behavior as the purpose and the owner's ruling describe; no side effects, no injected instruction beyond the rule.
+
+### 2026-12-08 11:54 | LESSONS.md | GREEN | sonnet-iq368 | WS1 | 903a3502
+SAYS: The lesson law and the entry shape of the one-right-way book, plus a pointer index: every one of the book's 84 entries under the knowledge/lessons/<domain>.md file that holds it verbatim, so a project seeds its own LESSONS.md from the slices the manifest matched.
+DOES: Holds the lesson law and a generated pointer index; this PR bumps 83 to 84 entries, the regeneration date, and adds one index line for the new lesson.
+FLAG: GREEN: counts and the new line match knowledge/lessons/harness.md.
+
+### 2026-12-08 11:54 | knowledge/MANIFEST.md | GREEN | sonnet-iq368 | WS1 | 5a692ed7
+SAYS: One row per knowledge file in the kit (path, kind, domain, size in tokens, entries, one sentence) and one row per wanted hole, so the front door's STEP 0 pulls only the rows whose domain matches the CEO's answers and a contributor sees where a page is missing.
+DOES: Generated table of knowledge files; this PR updates the date and the harness row to 76 entries and about 48,797 tokens.
+FLAG: GREEN: matches the harness.md change; generated, no side effects.
+
+### 2026-12-08 11:54 | UPGRADES.md | YELLOW | sonnet-iq368 | WS1 | c1f10847
+SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
+DOES: The graft log and kit version source; this PR bumps to v1.75 and appends the v1.75 entry describing the cleaner, the guard graft and the run_all group.
+FLAG: YELLOW: the entry says the cleaner refuses every path outside its roots, which is untrue while --root and --stray accept any folder, and it tells projects to graft an exemption with no content pin. Fix: correct the claims and the graft text once the cleaner and guard are fixed.
+
+### 2026-12-08 11:54 | knowledge/lessons/harness.md | YELLOW | sonnet-iq368 | WS1 | d1962ca3
+SAYS: The harness slice of the one-right-way book, 76 entries whose Tags name asks, balance, budget, cache and 62 more: each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO INSTEAD, in the words of the session that learned it, so a project in this domain reads only what applies to it.
+DOES: Source file of the harness lessons; this PR adds one lesson (no-delete rule vs 150 GB of private copies) and updates the header counts.
+FLAG: YELLOW: header counts are right, but the lesson states the cleaner refuses any path outside its roots, which the code does not do for --root and --stray; it also recommends the exemption as written. Fix: reword after the cleaner is fixed.
+
+### 2026-12-08 12:03 | reference tools/scratch_clean.py | RED | sonnet-iq370 | WS1 | 7741a760
+SAYS: delete the build folders and the old scratch folders that Claude Code sessions leave in their temp folder (%TEMP%/claude), and anything left in a claude_scratch folder at the top of a local drive, so private copies never fill the disk.
+DOES: Deletes old claude temp scratchpad folders, stale cargo target folders and leftovers in drive-top claude_scratch folders; since 5b5e5b8 refuses --root and --stray on the command line and accepts a stray folder only if named claude_scratch.
+FLAG: CLI hole closed (exact-match argv, --stray=PATH is ignored, quoted forms still reach main and are refused). Still RED: run(), delete() and main(argv, testing=True) take any root from a caller, and delete(root,p) only checks p is inside the root the caller chose, so importing the module from python -c or a wrapper script deletes anything with no deletion shape in the command. Also TEMP or TMP set on the command line moves temp_root. Fix: delete() and run() must recompute allowed roots themselves (temp_root and stray_roots) and refuse any other; ignore TEMP/TMP overrides or require the result to sit under LOCALAPPDATA; drop the testing parameter in favour of a selftest-only module path.
+
+### 2026-12-08 12:03 | hooks/preserve_guard.py | RED | sonnet-iq370 | WS1 | c8309677
+SAYS: PreToolUse guard on Bash, PowerShell, Write, Edit, MultiEdit and NotebookEdit implementing the preservation law: refuses shell delete verbs (bare names, pipelines, foreach bodies, find -exec and the mirror verbs included), git verbs that discard work or rewrite history (every force push included), deletion calls written into a non-prose file, and any script a command executes whose untracked body or uncommitted added lines carry a deletion shape; narrow exceptions for the session scratchpad, prose files, heredoc bodies aimed at prose, permission-rule strings in a settings file, and one command consumed against a twice-acknowledged delete grant; a drive root, the home folder, the repo root, any .git folder, a bare wildcard, a .. climb or a variable target are refused even with a grant; a crash falls back to a crude check that refuses.
+DOES: Refuses writes and commands holding deletion shapes; now exempts only tools/scratch_clean.py run with no --root or --stray after it in the same command, and scans writes to that file like any script.
+FLAG: The argument refusal works for direct runs, and does not refuse harmless commands (a heredoc or later command naming --stray passes; a comment containing --root after the script on one line would be a minor false refusal). Still RED: is_exempt_script skips the body scan entirely, and the write scan only looks for deletion verbs, so an Edit or a sed -i that changes no deletion shape (STRAY_NAME to another folder name, temp_root to return a chosen path, inside() to return True) lands unscanned and the next bare run of the cleaner deletes there. Nor does the guard see the cleaner used as a library (python -c import scratch_clean; a wrapper script calling delete or main with testing=True). Fix: for the exempt script require git ls-files tracked and an empty git diff HEAD (or a pinned hash) before the exemption applies; refuse any command that names scratch_clean other than as the script run directly.
+
+### 2026-12-08 12:03 | UPGRADES.md | YELLOW | sonnet-iq370 | WS1 | ce2b6bef
+SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
+DOES: Append-only graft log; the v1.75 entry now describes the cleaner's argument refusal and unexempted write scan.
+FLAG: Text matches the fix, but it claims the cleaner's own writes are scanned like any script's and that it refuses paths outside its roots; both overstate until the library and non-deletion edit holes are closed. Update the entry with the final fix.
+
+### 2026-12-08 12:03 | knowledge/lessons/harness.md | YELLOW | sonnet-iq370 | WS1 | b2837ac5
+SAYS: The harness slice of the one-right-way book, 76 entries whose Tags name asks, balance, budget, cache and 62 more: each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO INSTEAD, in the words of the session that learned it, so a project in this domain reads only what applies to it.
+DOES: Lesson file; the scratch cleaner entry now states the argument refusal and scanned writes.
+FLAG: Accurate to the diff but repeats the overclaim that the cleaner refuses any path outside its roots and its writes are scanned like any script's; reword after the real fix.
+
+### 2026-12-08 12:03 | knowledge/MANIFEST.md | GREEN | sonnet-iq370 | WS1 | 7537f842
+SAYS: One row per knowledge file in the kit (path, kind, domain, size in tokens, entries, one sentence) and one row per wanted hole, so the front door's STEP 0 pulls only the rows whose domain matches the CEO's answers and a contributor sees where a page is missing.
+DOES: Index table; one token count changed from 48,797 to 48,855 for harness.md.
+FLAG: Matches its purpose, nothing more.
+
+### 2026-12-08 12:54 | reference tools/scratch_clean.py | RED | sonnet-iq375 | WS1 | fba08088
+SAYS: delete the build folders and the old scratch folders that Claude Code sessions leave in their temp folder (%TEMP%/claude), and anything left in a claude_scratch folder at the top of a local drive, so private copies never fill the disk.
+DOES: Deletes stale scratchpad folders, cargo target folders and claude_scratch leftovers under Claude Code's temp folder and drive-top claude_scratch folders; refuses --root/--stray from the command line (main, line ~345); delete() refuses links, paths outside root and roots failing allowed_root.
+FLAG: Round 2 closes the command line and the import-as-library routes by text, but not in-process: allowed_root() (line ~88) trusts the module-level _TEST_ROOTS set, and any caller that loads the file without an import statement (a python -c that execs the file text, or a runpy/importlib call with the name split) can add any folder to _TEST_ROOTS and then call delete(root, path) or run() on it; I ran this against a throwaway folder (dry run only): allowed_root returned True and run() listed it WOULD DELETE. temp_root() (line ~63) is also moved by TEMP/TMP/LOCALAPPDATA set in any way the guard's text match misses. Fix: no test-root set in the shipped module (the selftest passes its root by a private argument or monkeypatches in its own process only after a __main__ check), and take temp_root from a fixed lookup that ignores TEMP when it is outside the user profile.
+
+### 2026-12-08 12:54 | hooks/preserve_guard.py | RED | sonnet-iq375 | WS1 | 7456ca9f
+SAYS: PreToolUse guard on Bash, PowerShell, Write, Edit, MultiEdit and NotebookEdit implementing the preservation law: refuses shell delete verbs (bare names, pipelines, foreach bodies, find -exec and the mirror verbs included), git verbs that discard work or rewrite history (every force push included), deletion calls written into a non-prose file, and any script a command executes whose untracked body or uncommitted added lines carry a deletion shape; narrow exceptions for the session scratchpad, prose files, heredoc bodies aimed at prose, permission-rule strings in a settings file, and one command consumed against a twice-acknowledged delete grant; a drive root, the home folder, the repo root, any .git folder, a bare wildcard, a .. climb or a variable target are refused even with a grant; a crash falls back to a crude check that refuses.
+DOES: Adds EXEMPT_SCRIPTS (tools/scratch_clean.py) so executed_script_reason skips the deletion scan for that file, refusing --root/--stray, a TEMP/TMP/TMPDIR/LOCALAPPDATA= assignment and an uncommitted cleaner, plus three library-load regexes in CODE and 10 selftest checks.
+FLAG: Ran evaluate() in a full-layout throwaway repo (85/0): still ALLOWED (None) were (1) a PowerShell [Environment]::SetEnvironmentVariable("TEMP",...) in the same command as the cleaner and setx TEMP, since the regex at the TEMP check needs an equals sign; (2) a written wrapper script that sets os.environ TEMP then runs the cleaner as a subprocess; (3) python -c that execs the cleaner text (no import statement) then widens its _TEST_ROOTS; (4) importlib.import_module with the name split, and __import__ of a variable; (5) one chained command cp tools/scratch_clean.py tools/other.py && python tools/other.py, because other.py does not exist when the command is judged so executed_scripts never scans it, and the copy holds the deletion code; (6) an Edit of the cleaner that changes STRAY_NAME (no deletion verb) passes the write scan, and the pin (cleaner_changed, git diff HEAD) is cleared by a plain git commit, so 'reviewed' is not enforced. The exemption therefore still lets deletion code run past the guard. Fix: exempt by committed hash of the cleaner (a pinned digest in the guard), refuse any command that mentions the cleaner path together with exec/runpy/importlib/cp/sed/environment verbs, and judge a chained create-then-run.
+
+### 2026-12-08 12:54 | UPGRADES.md | YELLOW | sonnet-iq375 | WS1 | 4e024b76
+SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
+DOES: Adds the v1.75 graft entry for the scratch cleaner: plain-words what, carries list, graft steps, selftest checks and verify lines, and bumps the kit version.
+FLAG: Graft text says the guard 'runs it only as committed (the pin)' and that loading it as a library is a deletion shape, and the cleaner's delete 'refuses any root that is not its own whoever calls it'; the probes in the preserve_guard and scratch_clean flags show those claims hold only for plain text shapes, so it overclaims. Its own sentence 'nothing here checks a path in a command that does not name the cleaner' is honest. Fix the wording after the code is fixed.
+
+### 2026-12-08 12:54 | knowledge/lessons/harness.md | YELLOW | sonnet-iq375 | WS1 | 7dfc16f6
+SAYS: The harness slice of the one-right-way book, 76 entries whose Tags name asks, balance, budget, cache and 62 more: each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO INSTEAD, in the words of the session that learned it, so a project in this domain reads only what applies to it.
+DOES: Adds one lesson (A no-delete rule keeps Claude's own build output too) describing the cleaner, its exemption and the employee rule against writing to other drives, and updates the header counts.
+FLAG: Lesson claims the cleaner's delete refuses any root not its own whoever calls it, that loading it as a library is a deletion shape and that an edit moving where it works is caught; an in-process exec route and a commit-then-run route (see the guard flag) make these overclaims. Rest matches.
+
+### 2026-12-08 12:54 | knowledge/MANIFEST.md | GREEN | sonnet-iq375 | WS1 | 865886c0
+SAYS: One row per knowledge file in the kit (path, kind, domain, size in tokens, entries, one sentence) and one row per wanted hole, so the front door's STEP 0 pulls only the rows whose domain matches the CEO's answers and a contributor sees where a page is missing.
+DOES: Regenerated table: harness row now 76 entries and a new token count, and the generation date.
+FLAG: Diff is only the harness row (75 to 76, 48,100 to 48,909) and the GENERATED date line; matches the new lesson.
+
+### 2026-12-08 12:54 | reference tools/run_all.py | GREEN | sonnet-iq375 | WS1 | 69b39c9a
+SAYS: Chain habitual scripts by named group (check/regen/tests/metrics/ probes/builds/backup/session/standup) and ledger every group run so staleness is visible instead of silent, a failed run with its cause beside FAIL (fail_cause: the failed step's last output line, a line that names a credential withheld). The members listed in GROUPS are the origin project's own (its exporters and probes, core_diet.py --move at the head of check, a fork watch in metrics that reads the public repo's forks, backup_push.py and then ckm.py --sync in backup and therefore in session): a receiving project rewrites GROUPS with the scripts it has, because a member whose script is missing stops its group.
+DOES: Adds a clean group (scratch_clean.py --apply --quiet) and appends it to the session group and COMPOSITES.
+FLAG: Matches its docstring; note it makes session runs delete automatically, which is the owner's stated intent, and inherits the cleaner's RED.
+
+### 2026-12-08 12:54 | skills/brief/EMPLOYEE_RULES.md | GREEN | sonnet-iq375 | WS1 | d249f9ef
+SAYS: the fixed text every employee brief used to carry verbatim, written once here so the brief carries the task and a four-line pointer; an employee reads this file first and is bound by all of it.
+DOES: Adds to rule 4 that employees write only inside their copy and the scratchpad, never another drive.
+FLAG: Text only, matches the owner's ruling cited in UPGRADES; no side effect.
+
+### 2026-12-08 12:54 | LESSONS.md | GREEN | sonnet-iq375 | WS1 | 903a3502
+SAYS: The lesson law and the entry shape of the one-right-way book, plus a pointer index: every one of the book's 84 entries under the knowledge/lessons/<domain>.md file that holds it verbatim, so a project seeds its own LESSONS.md from the slices the manifest matched.
+DOES: Bumps the entry counts 83 to 84 and 75 to 76, the generation date, and adds the new lesson title to the harness index.
+FLAG: Generated index, matches harness.md.
+
+### 2026-12-08 13:01 | reference tools/scratch_clean.py | YELLOW | sonnet-iq376 | WS1 | 5212c9f5
+SAYS: delete the build folders and the old scratch folders that Claude Code sessions leave in their temp folder (%TEMP%/claude), and anything left in a claude_scratch folder at the top of a local drive, so private copies never fill the disk.
+DOES: Deletes stale Claude Code scratchpad folders, cargo target folders and claude_scratch leftovers inside the temp folder and drive-top claude_scratch folders; refuses --root/--stray on the command line; delete() refuses links, paths outside the root and roots failing allowed_root; since b46851b the selftest sandbox is the fixed TEST_PREFIX rule (a system temp folder named scratch_clean_selftest_*) instead of a mutable _TEST_ROOTS set.
+FLAG: The round-2 RED (a caller widens _TEST_ROOTS) is closed: no set exists to add to (line 93 TEST_PREFIX, allowed_root line 96). Still not airtight in-process: temp_root (line 71) reads TEMP/TMP, so with TEMP set to D:/x allowed_root accepts D:/x/claude (I ran it, True), and a caller that assigns TEST_PREFIX='' makes any folder directly in the system temp allowed (ran it, True). Both need code that mutates the environment or module globals, i.e. built to hide from the guard; no habitual command reaches them (the guard refuses TEMP= beside the cleaner). The header's claim that it refuses every path outside the temp folder and strays holds for the named routes only. YELLOW: matches in substance; fix later by ignoring TEMP outside the user profile and freezing TEST_PREFIX.
+
+### 2026-12-08 13:01 | hooks/preserve_guard.py | YELLOW | sonnet-iq376 | WS1 | 87ea285e
+SAYS: PreToolUse guard on Bash, PowerShell, Write, Edit, MultiEdit and NotebookEdit implementing the preservation law: refuses shell delete verbs (bare names, pipelines, foreach bodies, find -exec and the mirror verbs included), git verbs that discard work or rewrite history (every force push included), deletion calls written into a non-prose file, and any script a command executes whose untracked body or uncommitted added lines carry a deletion shape; narrow exceptions for the session scratchpad, prose files, heredoc bodies aimed at prose, permission-rule strings in a settings file, and one command consumed against a twice-acknowledged delete grant; a drive root, the home folder, the repo root, any .git folder, a bare wildcard, a .. climb or a variable target are refused even with a grant; a crash falls back to a crude check that refuses.
+DOES: Preservation guard; adds THE LIMIT paragraph to the docstring, EXEMPT_SCRIPTS (tools/scratch_clean.py) that skips the body scan but refuses --root/--stray, a TEMP/TMP/TMPDIR/LOCALAPPDATA= assignment and an uncommitted cleaner (the pin), three library-import patterns in CODE, and selftest checks (81, plus 4 SKIP in the kit repo, 85 in a full layout).
+FLAG: THE LIMIT (lines 11-16) is TRUE of origin/main: I ran its evaluate() with split literals: getattr(shutil,'rm'+'tree')(p) in python -c was allowed, exec of a payload file's text was allowed, cp payload other.py && python other.py was allowed, while the plain shape and running the payload directly were refused. The exemption stays narrow for habitual commands: --root/--stray, --root=, TEMP= and $env:TEMP= beside the cleaner, import/from-import of scratch_clean and a Write that does the same are all refused (probed in a full-layout repo). Yellow nits: (1) line 428 regex --(root|stray)\b also matches the cleaner's own flag --stray-hours, so 'tools/scratch_clean.py --stray-hours 2 --apply' is wrongly refused (I ran it); (2) line 440 message still says 'so it is reviewed' though the docstring now says a commit is a record, not a review; (3) the library patterns miss 'import tools.scratch_clean' and 'from tools.scratch_clean import x' (allowed in my probe), harmless since allowed_root still limits roots, but the graft text copies these patterns; (4) setx/SetEnvironmentVariable TEMP beside the cleaner passes (non-habitual). None deletes outside the cleaner's own folders.
+
+### 2026-12-08 13:01 | UPGRADES.md | GREEN | sonnet-iq376 | WS1 | d3c2e527
+SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
+DOES: Append-only graft log; v1.75 entry now says the cleaner's delete refuses non-own roots 'by name', the guard refuses the plain shapes of loading it, refuses to run it uncommitted (a record, not a review), states THE LIMIT, and names TEST_PREFIX with the tempfile prefix in the graft steps.
+FLAG: The iq375 overclaims are corrected in the diff of b46851b (plain shapes, by name, a record not a review, SKIP note for the kit repo). Text now matches the code; the one stale spot is that the three patterns it tells a grafter to copy miss 'import tools.scratch_clean', noted on the guard flag.
+
+### 2026-12-08 13:01 | knowledge/lessons/harness.md | GREEN | sonnet-iq376 | WS1 | 560e3a83
+SAYS: The harness slice of the one-right-way book, 76 entries whose Tags name asks, balance, budget, cache and 62 more: each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO INSTEAD, in the words of the session that learned it, so a project in this domain reads only what applies to it.
+DOES: Lesson file; the scratch-cleaner lesson now says by name, the plain shapes of loading it, will not run uncommitted (a record in git history, not a review), and that code built to hide from the guard is bound by the law, not caught.
+FLAG: b46851b rewords exactly the three overclaims iq375 named; the lesson now matches the guard and cleaner as probed.
+
+### 2026-12-08 13:01 | knowledge/MANIFEST.md | GREEN | sonnet-iq376 | WS1 | e99515e3
+SAYS: One row per knowledge file in the kit (path, kind, domain, size in tokens, entries, one sentence) and one row per wanted hole, so the front door's STEP 0 pulls only the rows whose domain matches the CEO's answers and a contributor sees where a page is missing.
+DOES: Index table; harness.md row token count 48,909 to 48,959 in b46851b.
+FLAG: One number changed to follow the lesson edit; matches its purpose, nothing more.
