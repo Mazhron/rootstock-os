@@ -164,6 +164,99 @@ def data_lines(name):
         return []
 
 
+def window_list(lines):
+    """overnight_windows.txt lines -> [(start, end or None)] as 'YYYY-MM-DD HH:MM'.
+    ON opens a window, the next OFF (any workstation: the WS1-recorded vacation
+    window covered WS2's run) closes it; an ON with no later OFF runs to now."""
+    out, start = [], None
+    for ln in lines:
+        f = [x.strip() for x in ln.split("|")]
+        if len(f) < 2 or f[0] not in ("ON", "OFF"):
+            continue
+        if f[0] == "ON" and start is None:
+            start = f[1]
+        elif f[0] == "OFF" and start is not None:
+            out.append((start, f[1]))
+            start = None
+    if start is not None:
+        out.append((start, None))
+    return out
+
+
+def count_compactions(lines, windows, since):
+    """Rule 6, pure: (counted, overnight_not_counted, manual_not_counted) over the
+    compact_runs.txt data lines dated >= since ('YYYY-MM-DD'). Counted = an
+    `auto` line not tagged `mode overnight` and, if untagged (an old line), not
+    inside an ON..OFF window. pipe-test lines are dropped without a word."""
+    counted = night = manual = 0
+    for ln in lines:
+        if ln[:10] < since or "pipe-test" in ln:
+            continue
+        f = [x.strip() for x in ln.split("|")]
+        trig = f[3] if len(f) > 3 else ""
+        if trig == "manual":
+            manual += 1
+            continue
+        if trig != "auto":
+            continue
+        tagged = [x for x in f[6:] if x.startswith("mode ")]
+        if tagged:
+            is_night = "mode overnight" in tagged
+        else:
+            t = ln[:16]
+            is_night = any(s <= t and (e is None or t <= e) for s, e in windows)
+        if is_night:
+            night += 1
+        else:
+            counted += 1
+    return counted, night, manual
+
+
+def _selftest():
+    """Rule 6's counting, every date built from today."""
+    fails = 0
+    today = datetime.date.today()
+
+    def at(days_ago, hhmm="12:00"):
+        return "%s %s" % ((today - datetime.timedelta(days=days_ago)).isoformat(), hhmm)
+
+    def line(when, trig, tail=""):
+        return "%s | WS1 | 0.1.0 | %s | ctx ~300k | tasks 4%s" % (when, trig, tail)
+
+    since = (today - datetime.timedelta(days=7)).isoformat()
+    wins = window_list([
+        "ON | %s | WS1 | aaaaaaaa | vacation" % at(5, "10:00"),
+        "OFF | %s | WS2 | bbbbbbbb | " % at(3, "10:00"),
+        "ON | %s | WS1 | cccccccc | still on" % at(1, "08:00")])
+
+    def check(name, got, want):
+        nonlocal fails
+        ok = got == want
+        fails += not ok
+        print(("PASS  " if ok else "FAIL  ") + name + ("" if ok else "  got %r want %r" % (got, want)))
+
+    check("windows: closed one and an ON with no OFF", wins,
+          [(at(5, "10:00"), at(3, "10:00")), (at(1, "08:00"), None)])
+    check("an untagged auto line outside every window counts",
+          count_compactions([line(at(2), "auto")], wins, since), (1, 0, 0))
+    check("an old auto line inside the closed window is overnight, not counted",
+          count_compactions([line(at(4), "auto")], wins, since), (0, 1, 0))
+    check("an old auto line after an ON with no OFF is overnight (runs to now)",
+          count_compactions([line(at(0, "23:00"), "auto")], wins, since), (0, 1, 0))
+    check("a line tagged 'mode overnight' is not counted, windows or none",
+          count_compactions([line(at(2), "auto", " | session 12345678 | mode overnight")], [], since),
+          (0, 1, 0))
+    check("a line tagged 'mode off' counts even inside a window (the tag is exact)",
+          count_compactions([line(at(4), "auto", " | session 12345678 | mode off")], wins, since),
+          (1, 0, 0))
+    check("a manual line is not counted but is reported",
+          count_compactions([line(at(2), "manual")], wins, since), (0, 0, 1))
+    check("a pipe-test line and a line older than 7 days are dropped",
+          count_compactions([line(at(2), "pipe-test"), line(at(9), "auto")], wins, since), (0, 0, 0))
+    print("ledger_trends selftest: %d failed" % fails)
+    return 1 if fails else 0
+
+
 def workstation():
     home = os.path.expanduser("~").lower()
     return "WS2" if "travis" in home else ("WS1" if "owner" in home else "WS?")
@@ -332,14 +425,21 @@ def proposals(th=None):
                            % (model, bad, len(last), pct))
     except OSError:
         pass
-    # 6. compact_runs.txt
+    # 6. compact_runs.txt (IQ-383, the CEO 2026-12-08: only AUTO compactions of work
+    # sessions count; overnight and vacation runs compact on purpose, a manual
+    # /compact is the owner's own choice)
     week = (datetime.date.today() - datetime.timedelta(days=7)).isoformat()
-    comps = [ln for ln in data_lines("compact_runs.txt") if ln[:10] >= week
-             and "pipe-test" not in ln]
-    if len(comps) >= th["compactions_7d"]:
-        out.append("PROPOSE (compact_runs.txt): %d compactions in the last 7 days - "
-                   "sessions run past the gauge; checkpoint at the first ADVISED line."
-                   % len(comps))
+    n_comp, n_night, n_manual = count_compactions(
+        data_lines("compact_runs.txt"), window_list(data_lines("overnight_windows.txt")), week)
+    if n_comp >= th["compactions_7d"]:
+        left = []
+        if n_night:
+            left.append("%d in overnight or vacation runs" % n_night)
+        if n_manual:
+            left.append("%d manual" % n_manual)
+        out.append("PROPOSE (compact_runs.txt): %d auto compactions in the last 7 days - "
+                   "sessions run past the gauge; checkpoint at the first ADVISED line.%s"
+                   % (n_comp, (" (%s not counted)" % " and ".join(left)) if left else ""))
     # 7. readme_audit_runs.txt (the CEO 2026-09-13: the README's third layer)
     # The parity lint (tools/readme_lint.py) catches facts a script can
     # derive; only a four-employee audit catches an answer the wiki holds
@@ -578,6 +678,8 @@ def record(props):
 
 
 def main(argv):
+    if "--selftest" in argv:
+        return _selftest()
     if "--limits" in argv:
         print(limits_table())
         return 0

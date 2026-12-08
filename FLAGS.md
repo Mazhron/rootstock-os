@@ -33,7 +33,7 @@ tools/format_lint.py (the header the SAYS line comes from); skills/flag
 ## The tally (generated - never hand-edit this block)
 
 <!-- tally:start -->
-Updated 2026-12-08 13:40 | items 123 | GREEN 109 | YELLOW 14 | RED 0 | unflagged 0 | stale 0
+Updated 2026-12-08 14:12 | items 123 | GREEN 108 | YELLOW 15 | RED 0 | unflagged 0 | stale 0
 
 | item | flag | state | by | when |
 |---|---|---|---|---|
@@ -59,7 +59,7 @@ Updated 2026-12-08 13:40 | items 123 | GREEN 109 | YELLOW 14 | RED 0 | unflagged
 | SECURITY_METHOD.md | GREEN | ok | sonnet-flag-1126 | 2026-11-26 11:32 |
 | SKILLS.md | GREEN | ok | sonnet-flag-1201 | 2026-12-01 13:42 |
 | SUBAGENT_METHOD.md | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
-| UPGRADES.md | GREEN | ok | sonnet-iq381 | 2026-12-08 13:40 |
+| UPGRADES.md | GREEN | ok | sonnet-iq385 | 2026-12-08 14:12 |
 | WIKI_METHOD.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | WORKED_EXAMPLE.md | GREEN | ok | fable | 2026-10-15 22:06 |
 | WORKFLOW_METHOD.md | GREEN | ok | sonnet-flag-1202b | 2026-12-02 10:33 |
@@ -82,8 +82,8 @@ Updated 2026-12-08 13:40 | items 123 | GREEN 109 | YELLOW 14 | RED 0 | unflagged
 | hooks/lesson_advisor.py | GREEN | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
 | hooks/lesson_guard.py | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | hooks/post_compact.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
-| hooks/pre_compact.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
-| hooks/preserve_guard.py | YELLOW | ok | sonnet-iq381 | 2026-12-08 13:40 |
+| hooks/pre_compact.py | YELLOW | ok | sonnet-iq385 | 2026-12-08 14:12 |
+| hooks/preserve_guard.py | YELLOW | ok | sonnet-iq385 | 2026-12-08 14:12 |
 | hooks/prompt_gauge.py | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:12 |
 | hooks/rootstock_modes.json | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:22 |
 | hooks/session_end.py | YELLOW | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
@@ -117,7 +117,7 @@ Updated 2026-12-08 13:40 | items 123 | GREEN 109 | YELLOW 14 | RED 0 | unflagged
 | reference tools/intent_report.py | GREEN | ok | sonnet-fmt2 | 2026-09-13 11:51 |
 | reference tools/keepwarm.py | GREEN | ok | sonnet-flag-1202b | 2026-12-02 10:33 |
 | reference tools/law_gaps.py | GREEN | ok | fable-manager | 2026-09-29 16:36 |
-| reference tools/ledger_trends.py | GREEN | ok | sonnet-flag-1116b | 2026-11-16 01:14 |
+| reference tools/ledger_trends.py | GREEN | ok | sonnet-iq385 | 2026-12-08 14:12 |
 | reference tools/lesson_ladder.py | YELLOW | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
 | reference tools/lesson_log.py | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:41 |
 | reference tools/merge_ledgers.py | GREEN | ok | fable manager E-2026-11-03-28 follow-up | 2026-11-03 16:50 |
@@ -133,7 +133,7 @@ Updated 2026-12-08 13:40 | items 123 | GREEN 109 | YELLOW 14 | RED 0 | unflagged
 | reference tools/retrieval_eval.py | GREEN | ok | sonnet-flag-1116c | 2026-11-16 01:17 |
 | reference tools/rootstock_update_check.py | GREEN | ok | sonnet-flag-1129f | 2026-11-29 13:01 |
 | reference tools/route_index.py | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:41 |
-| reference tools/run_all.py | GREEN | ok | sonnet-iq375 | 2026-12-08 12:54 |
+| reference tools/run_all.py | GREEN | ok | sonnet-iq385 | 2026-12-08 14:12 |
 | reference tools/scratch_clean.py | GREEN | ok | sonnet-iq381 | 2026-12-08 13:40 |
 | reference tools/security_audit.py | GREEN | ok | fable | 2026-09-29 14:23 |
 | reference tools/segment_ledger.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
@@ -3305,3 +3305,28 @@ FLAG: Matches its purpose, the regex fix is sound. YELLOW for the third library 
 SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
 DOES: The graft log; v1.76 entry and version line describe the floor, the --stray-hours regex fix, the 'on record' message and four library patterns.
 FLAG: Every claim checked against the diff and probes (refused values, six selftest shapes, one negative); the README version line matches. No false statement found.
+
+### 2026-12-08 14:12 | UPGRADES.md | GREEN | sonnet-iq385 | WS1 | cbca4270
+SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
+DOES: Adds the v1.77 graft entry (WHAT, CARRIES, GRAFT, VERIFY, README) and bumps the current-version line; its four claims match the PR diff.
+FLAG: Every CARRIES file is in the diff; the VERIFY lines match the three selftests I ran (all 0 failed). No code, no side effects.
+
+### 2026-12-08 14:12 | hooks/pre_compact.py | YELLOW | sonnet-iq385 | WS1 | a5d79aa9
+SAYS: PreCompact hook that appends one ledger line per compaction (when, workstation, version, manual or auto trigger, context load, unbanked task count) to docs/history/compact_runs.txt, and on an auto trigger tells the manager the session_start hook will re-inject the standup digest right after; also clears diet_guard's RE-READ marks for this session (via forget_session_reads(), imported defensively) since a compaction empties what was "already in context."; with the modes key compact_gate = "on" (THE COMPACTION GATE, 2026-11-29) it refuses every automatic compaction (exit 2) until tools/compact_gate.py --ready names a handoff, then allows it and prints the handoff form as the summary's instructions, and ledgers every request in docs/history/compact_gate_runs.txt.
+DOES: Each compact_runs.txt line now ends with '| session <first 8> | mode overnight|off'; overnight_on reads .claude/compact_gate/overnight.json via compact_gate._read_json inside try/except (absent, bad JSON, a list, an empty file all return False); both write paths pass session8 and the switch state. Writes only the same ledger as before.
+FLAG: Code matches the claim and never fails the compaction (probed absent, '{bad json', '[1,2]', empty file: all False; selftest 0 failed). YELLOW only because the PURPOSE and module docstring still list six ledger fields and say nothing of the two trailing ones; fix the wording in the kit file then re-flag.
+
+### 2026-12-08 14:12 | hooks/preserve_guard.py | YELLOW | sonnet-iq385 | WS1 | b96827fd
+SAYS: PreToolUse guard on Bash, PowerShell, Write, Edit, MultiEdit and NotebookEdit implementing the preservation law: refuses shell delete verbs (bare names, pipelines, foreach bodies, find -exec and the mirror verbs included), git verbs that discard work or rewrite history (every force push included), deletion calls written into a non-prose file, and any script a command executes whose untracked body or uncommitted added lines carry a deletion shape; narrow exceptions for the session scratchpad, prose files, heredoc bodies aimed at prose, permission-rule strings in a settings file, and one command consumed against a twice-acknowledged delete grant; a drive root, the home folder, the repo root, any .git folder, a bare wildcard, a .. climb or a variable target are refused even with a grant; a crash falls back to a crude check that refuses.
+DOES: Third library pattern becomes from X import[ \t]+(?:(\s*[\w\s,]*|[\w \t,]*)scratch_clean: a plain list must stay on one line, a line break only inside a parenthesis. Four selftest cases added. Nothing newly passes that was refused before.
+FLAG: Probes: one-line list, wrapped paren, paren with scratch_clean first, alias before, dotted module, tabs, CRLF paren all refused (True); a later line only mentioning the cleaner passes (the intended fix). Still passing, all unchanged from before the PR: a backslash continuation ('from t import a, \<nl> scratch_clean') and a comment inside the parenthesis ('(  # c' or 'a,  # c'). Selftest 92 checks 0 failed. The PR claim is met; YELLOW carries the pre-existing evasions (the class lacks backslash and #), fix by allowing \ newline and # comments inside the pattern.
+
+### 2026-12-08 14:12 | reference tools/ledger_trends.py | GREEN | sonnet-iq385 | WS1 | ef427086
+SAYS: Reads the tails of the project's history ledgers (usage, tests, wiki links, wiki heat, employee corrections, compactions, README audit, intent claims, corrections, systems audit, open questions, digest size, the run_all loop, the lesson loop, the retrieval evaluation, the grain scan), plus one thing that is not a ledger: the kit clone three folders up or beside the project (`git log -1` there, read-only, and a byte comparison of the project's own kit folder against it, for the push schedule of a project that publishes from such a folder; a receiving project has none and that rule is silent), compares them against tunable thresholds, and prints proposed rule changes, each tagged [DO] (a script, hook or employee carries it out in the reply that reads it) or [ASK] (only the owner can answer); it applies nothing itself and writes one file: a line appended to docs/history/proposal_runs.txt when the set of proposals changed (never with --no-record).
+DOES: Adds window_list and count_compactions, makes rule 6 count only auto lines not tagged 'mode overnight' (untagged old lines not inside an ON..OFF window), names what was left out in the PROPOSE text, and adds --selftest.
+FLAG: Probes: ON with no OFF runs to now; an OFF first is ignored; a second ON is ignored; window edges are inclusive both ends (10:00 start and end count as overnight, 10:01 outside counts); 'mode off' inside a window counts; tag overnight with no window not counted; garbage, blank and 2-field lines dropped; empty input (0,0,0); a missing ledger gives []. Selftest 0 failed. Read-only. Minor: the module docstring's rule list still says '>= N compactions' without the auto/overnight filter.
+
+### 2026-12-08 14:12 | reference tools/run_all.py | GREEN | sonnet-iq385 | WS1 | 6b41b30d
+SAYS: Chain habitual scripts by named group (check/regen/tests/metrics/ probes/builds/backup/session/standup) and ledger every group run so staleness is visible instead of silent, a failed run with its cause beside FAIL (fail_cause: the failed step's last output line, a line that names a credential withheld). The members listed in GROUPS are the origin project's own (its exporters and probes, core_diet.py --move at the head of check, a fork watch in metrics that reads the public repo's forks, backup_push.py and then ckm.py --sync in backup and therefore in session): a receiving project rewrites GROUPS with the scripts it has, because a member whose script is missing stops its group.
+DOES: Adds one entry, tools/ledger_trends.py --selftest, to the check group's selftest list.
+FLAG: One line, in the selftests list beside the other --selftest entries, nothing else changed; the selftest it runs passes (0 failed).

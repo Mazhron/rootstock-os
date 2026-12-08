@@ -47,20 +47,43 @@ except Exception:
 DEFAULT_LEDGER = os.path.join(ROOT, "docs", "history", "compact_runs.txt")
 
 
-def ledger_line(ws, version, trigger, ctx, n, now):
-    """The one data line this hook appends per compaction."""
-    return "%s | %s | %s | %s | %s | tasks %d\n" % (
-        now.strftime("%Y-%m-%d %H:%M"), ws, version, trigger, ctx, n)
+def ledger_line(ws, version, trigger, ctx, n, now, session="unknown", overnight=False):
+    """The one data line this hook appends per compaction. Two TRAILING fields
+    (IQ-383, 2026-12-08): the session's first 8 characters and the mode, so
+    the standup can tell an overnight or vacation test run from a work
+    session; old readers split on ' | ' and read the first six unchanged."""
+    return "%s | %s | %s | %s | %s | tasks %d | session %s | mode %s\n" % (
+        now.strftime("%Y-%m-%d %H:%M"), ws, version, trigger, ctx, n,
+        (session or "unknown")[:8], "overnight" if overnight else "off")
 
 
-def append_ledger(ws, version, trigger, ctx, n, now, ledger=DEFAULT_LEDGER):
+def overnight_on(root=ROOT):
+    """True when the one overnight switch (the one vacation mode uses too) is on."""
+    try:
+        import compact_gate as cg
+        return cg._read_json(os.path.join(root, cg.SWITCH_STATE_REL))[0].get("state") == "on"
+    except Exception:
+        return False   # an unreadable switch is 'off'; the ledger is evidence only
+
+
+def session8(ids):
+    """First 8 characters of the session id, from the ids dict or a bare id."""
+    if not isinstance(ids, dict):
+        ids = {"stdin_session": ids or ""}
+    return ((ids.get("env_session") or ids.get("stdin_session") or "unknown")[:8]) or "unknown"
+
+
+def append_ledger(ws, version, trigger, ctx, n, now, ledger=DEFAULT_LEDGER,
+                  session="unknown", overnight=False):
     new = not os.path.isfile(ledger)
     with open(ledger, "a", encoding="utf-8") as fh:
         if new:
             fh.write("# COMPACT RUNS (PreCompact hook): every harness "
                      "compaction - when | WS | version | manual/auto | "
-                     "context load | unbanked tasks. Read the TAIL.\n")
-        fh.write(ledger_line(ws, version, trigger, ctx, n, now))
+                     "context load | unbanked tasks | session (first 8) | "
+                     "mode overnight/off (the last two from 2026-12-08). "
+                     "Read the TAIL.\n")
+        fh.write(ledger_line(ws, version, trigger, ctx, n, now, session, overnight))
 
 
 DEFAULT_CEILING = 850000
@@ -162,7 +185,8 @@ def gate_main(data):
             pass
     try:
         n = cp.load().get(ws, (0, ""))[0]
-        append_ledger(ws, project_version(), trigger, ctx, n, datetime.datetime.now())
+        append_ledger(ws, project_version(), trigger, ctx, n, datetime.datetime.now(),
+                      session=session8(ids), overnight=overnight_on())
     except Exception:
         pass
     if used_handoff and mpath:
@@ -185,8 +209,13 @@ def main():
     n = cp.load().get(ws, (0, ""))[0]
     load_ = cp.context_load()
     ctx = "ctx ~%dk" % (load_ // 1000) if load_ else "ctx ?"
+    try:
+        import compact_gate as cg
+        sess = session8(cg.env_ids(data.get("session_id")))
+    except Exception:
+        sess = session8(data.get("session_id"))
     append_ledger(ws, project_version(), trigger, ctx, n,
-                  datetime.datetime.now())
+                  datetime.datetime.now(), session=sess, overnight=overnight_on())
     if trigger == "auto":
         emit({"systemMessage": "[hook] auto-compact fired (%s, %d unbanked "
                                "tasks) - the summary is lossy; the standup "
@@ -208,8 +237,37 @@ def _selftest():
     print(("PASS  " if ok else "FAIL  ") + "header line written on a new ledger")
     fails += not ok
     line = ledger_line("WS1", "0.1.0-alpha", "pipe-test", "ctx ~1k", 3, now)
-    ok = len(line.rstrip("\n").split(" | ")) == 6
-    print(("PASS  " if ok else "FAIL  ") + "data line carries the 6 fields")
+    ok = len(line.rstrip("\n").split(" | ")) == 8
+    print(("PASS  " if ok else "FAIL  ") + "data line carries the 6 old fields and the 2 trailing ones")
+    fails += not ok
+    on_f = ledger_line("WS1", "0.1.0", "auto", "ctx ~1k", 3, now,
+                       session="abcdef1234567890", overnight=True).rstrip("\n").split(" | ")
+    ok = on_f[:6] == ["2026-09-13 12:00", "WS1", "0.1.0", "auto", "ctx ~1k", "tasks 3"] \
+        and on_f[6:] == ["session abcdef12", "mode overnight"]
+    print(("PASS  " if ok else "FAIL  ") + "switch on: '| session <first 8> | mode overnight' trails the old six")
+    fails += not ok
+    off_f = ledger_line("WS1", "0.1.0", "auto", "ctx ~1k", 3, now,
+                        session="abcdef1234567890").rstrip("\n").split(" | ")
+    ok = off_f[6:] == ["session abcdef12", "mode off"]
+    print(("PASS  " if ok else "FAIL  ") + "switch off: '| session <first 8> | mode off' trails the old six")
+    fails += not ok
+    ok = session8({"env_session": "", "stdin_session": "1234567890"}) == "12345678" \
+        and session8({"env_session": "", "stdin_session": ""}) == "unknown"
+    print(("PASS  " if ok else "FAIL  ") + "session8 takes the first 8 characters, 'unknown' when no id")
+    fails += not ok
+    # the real switch, read through compact_gate._read_json, on a temp root
+    import compact_gate as _cg
+    sroot = tempfile.mkdtemp()
+    os.makedirs(os.path.join(sroot, ".claude", "compact_gate"))
+    ok = overnight_on(sroot) is False
+    sw = os.path.join(sroot, _cg.SWITCH_STATE_REL)
+    with open(sw, "w", encoding="utf-8") as fh:
+        fh.write('{"state": "on"}')
+    ok = ok and overnight_on(sroot) is True
+    with open(sw, "w", encoding="utf-8") as fh:
+        fh.write('{"state": "off"}')
+    ok = ok and overnight_on(sroot) is False
+    print(("PASS  " if ok else "FAIL  ") + "overnight_on reads the switch file (absent/off False, on True)")
     fails += not ok
 
     # forget_session_reads: guarded import never crashes, and when diet_guard

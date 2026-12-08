@@ -8,7 +8,7 @@ INTENT: an installed Rootstock is an adaptation, not a copy, so the kit must
   never update a project by overwriting its files; this log is the one place
   updates travel as grafts instead.
 
-CURRENT KIT VERSION: **v1.76** (this file is the single source of truth for
+CURRENT KIT VERSION: **v1.77** (this file is the single source of truth for
 the kit's version; entries below are append-only, oldest first).
 
 Search keys: updates, upgrade, graft, version, pull changes, kit update.
@@ -4024,4 +4024,46 @@ not refuse its own file; keep that.
 VERIFY: `python tools/scratch_clean.py --selftest` ends "scratch_clean
 selftest: 0 failed"; `python tools/hooks/preserve_guard.py --selftest`
 ends "0 failed" (some checks print SKIP in the kit's own layout).
+README: README.md (the version line).
+
+### v1.77 - 2026-12-08 - The compaction counter stops blaming work sessions: each compact_runs.txt line says which session and which mode, and the standup counts only auto compactions outside overnight and vacation runs
+WHAT: IN PLAIN WORDS, FOR THE OWNER: the standup proposed "sessions run
+past the gauge" because it counted every compaction in the last 7 days,
+including the ones an overnight or vacation test run makes on purpose
+(39 counted, 1 real, in the project this came from). Now (1) every
+compact_runs.txt line ends with two more fields, `| session <first 8
+characters> | mode overnight` or `mode off`, so a night run is told from a
+work session; the first six fields are unchanged. (2) ledger_trends rule 6
+counts only `auto` lines that are not tagged `mode overnight` and, for old
+lines with no tag, not inside an ON..OFF window of overnight_windows.txt;
+a manual /compact is the owner's own choice and is not counted; the
+PROPOSE text names what it left out; the script gains a --selftest. (3)
+The guard's third library pattern (a from-line that lists the scratch
+cleaner) now keeps a plain name list to one line, a line break allowed only
+inside a parenthesis, so a later line that merely mentions the cleaner no
+longer makes a harmless two-line script refuse (the non-author audit's
+YELLOW on v1.76, a misfire on the safe side). (4) run_all's check group
+runs ledger_trends --selftest.
+CARRIES: hooks/pre_compact.py (ledger_line, overnight_on, session8, both
+write paths, selftest cases); reference tools/ledger_trends.py
+(window_list, count_compactions, rule 6, _selftest, --selftest);
+hooks/preserve_guard.py (the third library pattern, four selftest cases);
+reference tools/run_all.py (ledger_trends --selftest in the check group);
+README.md (the version line). Since v1.75 and v1.76 are not released yet, this
+entry also names what they carry, for the carries gate: LESSONS.md;
+knowledge/MANIFEST.md; knowledge/lessons/harness.md; reference
+tools/scratch_clean.py; skills/brief/EMPLOYEE_RULES.md.
+GRAFT: in the project's pre_compact hook add the two trailing fields to
+the ledger line and pass the session's first 8 characters and the switch's
+state from both write paths (the kit's overnight_on reads the switch file
+tools/compact_gate.py names, `.claude/compact_gate/overnight.json`, state
+"on"). In the project's ledger_trends.py copy window_list and
+count_compactions from the kit, replace rule 6's count with them, and add
+the --selftest. In the project's preserve_guard.py replace the third
+library pattern with the kit's. Add ledger_trends.py --selftest to
+run_all's selftest list.
+VERIFY: `python tools/ledger_trends.py --selftest` ends "ledger_trends
+selftest: 0 failed"; `python tools/hooks/pre_compact.py --selftest` ends
+"pre_compact selftest: 0 failed"; `python tools/hooks/preserve_guard.py
+--selftest` ends "0 failed".
 README: README.md (the version line).
