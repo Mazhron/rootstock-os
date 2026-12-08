@@ -1,8 +1,8 @@
 # Lessons - harness (the one-right-way book, the harness slice)
 THE SOURCE: a lesson is written in this file, under its own `## ` heading. This header, the manifest and the pointer index are refreshed by `python "reference tools/split_knowledge.py"`; no entry is ever rewritten.
 
-PURPOSE: The harness slice of the one-right-way book, 76 entries whose Tags
-  name asks, balance, budget, cache and 62 more:
+PURPOSE: The harness slice of the one-right-way book, 79 entries whose Tags
+  name asks, balance, budget, cache and 66 more:
   each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO
   INSTEAD, in the words of the session that learned it, so a project in
   this domain reads only what applies to it.
@@ -11,7 +11,7 @@ INTENT: Mazhron 2026-10-13 (NS-38 phase 2, the knowledge split): a
   else; the manifest is the search key across files, the Tags and Keys
   lines the search keys inside this one. This domain: Claude Code and the process around it: hooks, ledgers, delegation, git, the kit.
 
-Search keys: lessons harness, asks, balance, budget, cache, checkpoint, communication, context gauge, copies, the one right way, knowledge split.
+Search keys: lessons harness, asks, balance, budget, cache, checkpoint, communication, compaction, context gauge, the one right way, knowledge split.
 See also: knowledge/MANIFEST.md (every knowledge file, one row each);
   LESSONS.md (the lesson law, the entry shape, the pointer index);
   WORKFLOW_METHOD.md (the steps; a lesson is the judgment).
@@ -2766,3 +2766,97 @@ group, so nobody has to remember.
   and deletes nothing; only `--apply` deletes.
 
 See also: reference tools/scratch_clean.py; hooks/preserve_guard.py (EXEMPT_SCRIPTS); skills/brief/EMPLOYEE_RULES.md rule 4; UPGRADES.md v1.75.
+
+## Copy a kit's exact bytes on Windows (git archive and checkout both apply core.autocrlf, the Infiniquarry install, 2026-11-30)
+Tags: lessons, kit, install, git | `git archive` is not "the bytes git publishes" when core.autocrlf is true; set autocrlf false in the kit clone and copy from its working tree
+Keys: copy the kit, exact bytes, git archive, crlf, autocrlf, line endings, checksums fail, sha256sums mismatch, anchor not found, patch anchor
+
+THE ONE RIGHT WAY: in the project's kit clone set core.autocrlf to false
+(the clone's own config, not the global one), then `git rm --cached -r -q .`
+and `git reset -q --hard <tag>`; the working tree is now LF, SHA256SUMS
+holds on disk, and every copy, diff and patch anchor is taken from that clone.
+
+- TRIED: verifying the clone's SHA256SUMS on the working tree. FAILED
+  BECAUSE: all 124 lines mismatched; the machine's global autocrlf=true had
+  checked out CRLF. DO INSTEAD: verify against `git show <tag>:<path>`
+  (0 bad), then fix the clone as above.
+- TRIED: `git archive <tag> | tar -x` as "the exact released bytes" for the
+  copy. FAILED BECAUSE: git archive applies the same autocrlf conversion;
+  the copies were CRLF and the installer's LF anchors found nothing (it
+  stopped on its first multi-line anchor). DO INSTEAD: copy from the LF
+  clone; the assert-replace installer then ran clean on the first try.
+- NUANCE: rootstock_update_check.py reads UPGRADES.md from the clone;
+  normalizing CRLF to LF there too keeps a clone on another machine with
+  autocrlf still on verifiable.
+See also: the lesson "Checksums are hashed from the bytes git publishes, never from the working copy"; 0 - READ ME FIRST.md STEP 1; the lesson "Install Rootstock into a new project from a sibling install's patch map"
+
+## A replace that adds a trailing comment takes the whole line as its anchor (the version reader that lost its .read(), 2026-11-30)
+Tags: lessons, scripts, install, patching | an anchor that ends mid-expression puts the comment in front of the rest of the line; anchor on the full line or append the comment after the line's end
+Keys: assert replace, patch script, add a comment, trailing comment, anchor ends mid line, installer patch, read inside comment, hook broke
+
+THE ONE RIGHT WAY: when a replacement adds a `# comment`, the anchor is the
+whole line (up to its newline), so the comment lands after everything the
+line still does; then run the selftest of every caller, not only the file.
+
+- TRIED: anchoring `open(os.path.join(ROOT, "project.godot"), encoding="utf-8")`
+  in hooks/_hooklib.py and appending a comment (a receiving project moving
+  the version file to game/). FAILED BECAUSE: the original line went on with
+  `.read()`, which ended up inside the comment; txt became a file object and
+  re.search would raise TypeError in pre_compact and session_end (the except
+  caught only OSError). Every selftest passed because none calls
+  project_version. DO INSTEAD: the whole-line anchor; a read-only purpose
+  audit employee caught it by reading the diff against the kit.
+- NUANCE: after an install, a read-only audit of every patched kit thing
+  (diff against the kit original, flag each) is the check that finds what
+  the selftests do not exercise.
+See also: the lesson "A selftest that calls the functions has not run the command line"; the lesson "Install Rootstock into a new project from a sibling install's patch map"; CONTRIBUTING.md "THE PURPOSE AUDIT"
+
+## An unattended run that stops working to wait for the auto-compaction stalls for hours (the compaction only comes when the context fills, 2026-12-04)
+Tags: lessons, harness, compaction, unattended, overnight | a vacation run stopped dispatching at the gauge's 10% and waited; idle compaction was off, the gauge counted against 925k while the harness compacted near 966k, and quiet wakes grew the context a few thousand tokens each: about seven hours with no build and no compaction
+Keys: auto compact, auto-compact, auto compaction, didn't auto-compact, waiting for the compaction, unattended run, vacation mode stalled, overnight run stalled, context full, memory full, stop dispatching, gauge 925k, still running no updates
+
+THE ONE RIGHT WAY: an unattended run never stops working to wait for a
+compaction. With idle compaction off, the harness compacts only when the
+context reaches its trigger, and a session that only answers its wakes
+grows a few thousand tokens per wake, so the wait runs for hours. Near
+the limit it keeps working in small pieces (one small employee at a
+time, diff-only reports), keeps the handoff written and the gate marked
+(`python tools/compact_gate.py --ready --handoff <file>`), and lets the
+compaction come with the work. The gauge's percent is read against the
+real trigger: the kit's checkpoint.py COMPACT_BUDGET is 925,000, and the
+harness compacted a 1M-context session at about 966,000 (the gate's own
+ledger line).
+
+- TRIED (2026-12-04, a vacation run in one of the owner's projects): at
+  about 860k (the gauge's "7% left") the run's rule "stop dispatching
+  near 10%" stopped the build, and the run only answered its wakes.
+  FAILED BECAUSE: the trigger was about 100k away; the context rose about
+  54k in six hours; the gauge read "1% left" with about 50k still to go;
+  and the run declined the owner's written "Please continue building.
+  Don't worry about your checkpoint or context window" as too little
+  room. DO INSTEAD: the way above; the owner's order to keep working
+  outranks the gauge rule.
+- TRIED (the same run's first diagnosis): "the harness compacts only when
+  full" was written down as the cause. FAILED BECAUSE: auto-compaction was
+  on and had fired in the same session that morning, and the gate was not
+  the blocker (past its 850,000 ceiling any automatic compaction is
+  allowed, and a ready mark stood). DO INSTEAD: read the gate ledger
+  (docs/history/compact_gate_runs.txt) and the PostCompact ledger
+  (compact_summaries.txt) first: every compaction the harness asks for
+  leaves a gate line with its verdict.
+- NUANCE (the wake itself, from the CronCreate tool's own terms): a cron
+  job lives only in its session, nothing on disk, and is gone when the
+  session ends; it fires only while the session is idle, so one
+  unanswered permission prompt stops every wake; a recurring job may run
+  up to half its period late and expires after 7 days. A run's silence is
+  therefore checked from outside the run (the owner's channel, the last
+  push time), never by its own wake.
+- NUANCE (open, 2026-12-05): the same run went silent about when it
+  should have reached the trigger. Not yet confirmed which of three: the
+  compaction ran at the edge and failed (the trigger sits about 3% under
+  the hard limit, and one wake that reads a long result can overshoot
+  it); the session or the machine stopped (sleep, an update restart, a
+  closed editor); or a prompt waited for a click. The gate ledger on the
+  machine that ran it tells the first.
+
+See also: reference tools/checkpoint.py (COMPACT_BUDGET); reference tools/compact_gate.py and hooks/pre_compact.py (the gate and its ceiling); skills/overnight/SKILL.md; the lesson "A checkpoint reply is one final message carrying the summary, and every reply states the context percent".
