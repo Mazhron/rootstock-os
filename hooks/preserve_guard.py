@@ -179,6 +179,20 @@ GIT = [
     (r"\bgit\s+(?P<verb>filter-branch|filter-repo|prune|prune-packed)\b", "erases history"),
 ]
 WRITE_TOOLS = ("Write", "Edit", "MultiEdit", "NotebookEdit")
+# THE ONE EXCEPTION (kit v1.75; the owner: "Any files/folders you create to use your
+# tools should be deleted over time when no longer used or useful"; "I agree with your
+# narrow exception"): the scratch cleaner, which deletes only inside Claude Code's own
+# temp folder (scratch_root()) and a claude_scratch folder at a local drive's top, and
+# refuses every other path itself. It is the one script that may hold deletion code.
+EXEMPT_SCRIPTS = ("tools/scratch_clean.py",)
+
+
+def is_exempt_script(path):
+    p = os.path.abspath(path).replace("\\", "/").lower()
+    root = ROOT.replace("\\", "/").lower().rstrip("/")
+    return any(p == root + "/" + e for e in EXEMPT_SCRIPTS)
+
+
 # Documentation is not a script: a law written down names the verbs it
 # bans (the guard refused its own tooling.md row on first contact).
 PROSE_EXT = (".md", ".txt", ".rst", ".csv", ".html")
@@ -372,6 +386,8 @@ def script_body_to_scan(path):
 def executed_script_reason(cmd, cwd, grant, consume):
     """Deny reason if the command executes a script that deletes, else None."""
     for sp in executed_scripts(cmd, cwd):
+        if is_exempt_script(sp):
+            continue  # THE ONE EXCEPTION: the scratch cleaner
         found = scan_text(script_body_to_scan(sp))
         if not found:
             continue
@@ -455,6 +471,8 @@ def evaluate(data, grant=None, consume=True):
         target = tin.get("file_path") or tin.get("notebook_path") or "?"
         if target.lower().endswith(PROSE_EXT):
             return None  # prose cannot run; the law is about scripts
+        if is_exempt_script(target):
+            return None  # THE ONE EXCEPTION: the scratch cleaner
         if tool == "Write":
             texts = [tin.get("content") or ""]
         elif tool == "Edit":
@@ -539,6 +557,12 @@ def selftest():
           run("Bash", command="bash <<'EOF'\nrm -rf docs/x\nEOF") is not None)
     check("Write with os.remove is refused",
           run("Write", file_path="tools/x.py", content="import os\nos.remove(p)\n") is not None)
+    check("THE ONE EXCEPTION: the scratch cleaner may hold deletion code",
+          run("Write", file_path=os.path.join(ROOT, "tools", "scratch_clean.py"),
+              content="import shutil\nshutil." + "rmtree(p)\n") is None)
+    check("the exception is that one file only (a sibling is still refused)",
+          run("Write", file_path=os.path.join(ROOT, "tools", "scratch_clean2.py"),
+              content="import shutil\nshutil." + "rmtree(p)\n") is not None)
     check("Write with shutil.rmtree is refused",
           run("Write", file_path="tools/x.py", content="shutil.rmtree(d)") is not None)
     check("Write with Path.unlink is refused",

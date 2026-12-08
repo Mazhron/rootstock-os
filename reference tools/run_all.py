@@ -37,7 +37,10 @@ too: changed only to add or fix):
            + the Claude Knowledge Matrix sync (ckm.py --sync --quiet, kit v1.71;
            it runs after the mirror push, so a failed mirror push stops the
            group before it)
-  session  = regen + check + metrics + backup (the typical pre-push chain)
+  clean    the scratch cleaner (scratch_clean.py --apply --quiet, kit v1.75): deletes
+           only Claude Code's own temp leftovers, ledgered; it is the one script the
+           preserve guard lets hold deletion code
+  session  = regen + check + metrics + backup + clean (the typical pre-push chain)
 
 Each child script keeps its own ledger (REPORTING_METHOD.md); this runner
 just chains them, prints each one's tail, and stops on the first failure.
@@ -116,10 +119,12 @@ GROUPS = {
     "builds":  [["tools/make_builds.py"]],
     "backup":  [["tools/backup_push.py"],   # THE LOCAL MIRROR (the CEO 2026-09-20): J:\Claude Project Backups
                 ["tools/ckm.py", "--sync", "--quiet"]],   # THE CLAUDE KNOWLEDGE MATRIX (kit v1.71): pull the other machines' entries, push this one's; one line and exit 0 when the machine has no CKM
+    # THE SCRATCH CLEANER (kit v1.75): Claude Code's own temp leftovers (old scratch, stale build folders, stray claude_scratch folders)
+    "clean":   [["tools/scratch_clean.py", "--apply", "--quiet"]],
     "standup": [["tools/standup.py"]],
 }
-GROUPS["session"] = GROUPS["regen"] + GROUPS["check"] + GROUPS["metrics"] + GROUPS["backup"]
-COMPOSITES = {"session": ("regen", "check", "metrics", "backup")}
+GROUPS["session"] = GROUPS["regen"] + GROUPS["check"] + GROUPS["metrics"] + GROUPS["backup"] + GROUPS["clean"]
+COMPOSITES = {"session": ("regen", "check", "metrics", "backup", "clean")}
 
 
 def which_ws():

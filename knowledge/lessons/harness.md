@@ -1,8 +1,8 @@
 # Lessons - harness (the one-right-way book, the harness slice)
 THE SOURCE: a lesson is written in this file, under its own `## ` heading. This header, the manifest and the pointer index are refreshed by `python "reference tools/split_knowledge.py"`; no entry is ever rewritten.
 
-PURPOSE: The harness slice of the one-right-way book, 75 entries whose Tags
-  name asks, balance, budget, cache and 57 more:
+PURPOSE: The harness slice of the one-right-way book, 76 entries whose Tags
+  name asks, balance, budget, cache and 62 more:
   each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO
   INSTEAD, in the words of the session that learned it, so a project in
   this domain reads only what applies to it.
@@ -11,7 +11,7 @@ INTENT: Mazhron 2026-10-13 (NS-38 phase 2, the knowledge split): a
   else; the manifest is the search key across files, the Tags and Keys
   lines the search keys inside this one. This domain: Claude Code and the process around it: hooks, ledgers, delegation, git, the kit.
 
-Search keys: lessons harness, asks, balance, budget, cache, checkpoint, communication, context gauge, cost, the one right way, knowledge split.
+Search keys: lessons harness, asks, balance, budget, cache, checkpoint, communication, context gauge, copies, the one right way, knowledge split.
 See also: knowledge/MANIFEST.md (every knowledge file, one row each);
   LESSONS.md (the lesson law, the entry shape, the pointer index);
   WORKFLOW_METHOD.md (the steps; a lesson is the judgment).
@@ -2720,3 +2720,39 @@ line's number.
   0.1x model one morning rewrite is cheaper, on Fable the pings are.
 
 See also: tools/keepwarm.py (decide_arm, measured_caps); WORKFLOW_METHOD.md "Keep the cache warm across a pause"; skills/checkpoint/SKILL.md step 6; the lesson "A script that posts to GitHub sends the text on stdin".
+
+## A no-delete rule keeps Claude's own build output too: 150 GB of private copies filled the disk until one cleanup tool was the exception (2026-12-08)
+Tags: lessons, employees, disk, preservation law, scratch, copies | parallel employees each built a private copy with its own 2 to 3 GB build folder; the preservation law kept every one, the disk reached 0 bytes free after about a week, and every build, test and git commit failed
+Keys: disk full, os error 112, No space left on device, scratchpad copy, build folder, target folder, private copy, preservation law, scratch cleaner, claude_scratch, another drive, unattended
+
+THE ONE RIGHT WAY: the preservation law protects the owner's work, not
+Claude's own throwaway output, but a law with no exception keeps both.
+Parallel employees each build in a private copy, and each build folder is
+2 to 3 GB once the tests have run; kept forever, about 150 GB piled up over
+a week, the system drive reached 0 bytes free, and every build, test and
+even `git commit` failed. DO INSTEAD: one cleanup tool is the single,
+narrow exception (`reference tools/scratch_clean.py`, graft it to
+`tools/`): it deletes only inside Claude Code's own temp folder, only a
+`scratchpad` folder unused 3 days or a cargo `target` build folder unused 12
+hours, and a `claude_scratch` folder at the top of a local drive (unused 1
+hour, then the empty folder). It never follows a link, refuses any path
+outside those roots, and ledgers each run. The preserve guard names it in
+EXEMPT_SCRIPTS (one file, a sibling script is still refused), and
+`run_all.py session` runs it at every session start through the `clean`
+group, so nobody has to remember.
+- TRIED (2026-12-08): a night of private copies with no cleanup; the owner
+  woke to a full disk. FAILED BECAUSE: nothing deleted the build output,
+  and nothing in the briefs said what an employee does when the disk fills.
+  The owner: "Any files/folders you create to use your tools should be
+  deleted over time when no longer used or useful."
+- NUANCE (the same night): facing the full disk, one employee pointed its
+  build and temp files at another drive on its own, the owner's backup
+  drive, and wrote several GB there. DO INSTEAD: EMPLOYEE_RULES.md rule 4
+  says an employee writes only inside its own copy and the scratchpad,
+  never another drive, and a full disk is a STOP and report. The stray
+  `claude_scratch` folder is the cleaner's rule 3: a folder of that name at a
+  drive's top is Claude's own, and no Claude may write there.
+- CHECK: `python tools/scratch_clean.py` (a dry run) lists what would go
+  and deletes nothing; only `--apply` deletes.
+
+See also: reference tools/scratch_clean.py; hooks/preserve_guard.py (EXEMPT_SCRIPTS); skills/brief/EMPLOYEE_RULES.md rule 4; UPGRADES.md v1.75.
