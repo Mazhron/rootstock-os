@@ -114,6 +114,11 @@ CODE = [
     r"\bpromises\s*\.\s*(rm|unlink|rmdir)\s*\(",
     r"\brimraf\s*\(",
     r"\b(shutil\s*\.\s*move|os\s*\.\s*(rename|replace))\s*\([^)]*(/dev/null|\bnul\b)",
+    # THE SCRATCH CLEANER AS A LIBRARY: code that loads the one deleting tool and calls it holds
+    # no deletion shape of its own; the cleaner is run only as itself
+    r"\bimport\s+scratch_clean\b",
+    r"\bfrom\s+scratch_clean\s+import\b",
+    r"\b(import_module|__import__|run_path|run_module|spec_from_file_location)\s*\([^)]*scratch_clean",
 ]
 # Shell delete shapes inside a SCRIPT body (a .ps1/.sh/.bat being written,
 # a heredoc aimed at a script file, an untracked script about to run).
@@ -362,6 +367,26 @@ def _git(args):
         return 1, ""
 
 
+# The selftest sets this to True or False; None asks git.
+_CLEANER_CHANGED = None
+
+
+def cleaner_changed(path):
+    """Whether the scratch cleaner at `path` differs from its committed text, or is untracked."""
+    if _CLEANER_CHANGED is not None:
+        return _CLEANER_CHANGED
+    root = ROOT.replace("\\", "/").lower().rstrip("/")
+    ap = os.path.abspath(path).replace("\\", "/")
+    if not ap.lower().startswith(root + "/"):
+        return True
+    rel = ap[len(root) + 1:]
+    code, _ = _git(["ls-files", "--error-unmatch", rel])
+    if code != 0:
+        return True
+    code, diff = _git(["diff", "HEAD", "--", rel])
+    return code != 0 or bool(diff.strip())
+
+
 def script_body_to_scan(path):
     """What of a script to scan before it runs: the whole file when git does
     not track it (a throwaway, whatever wrote it); only the uncommitted ADDED
@@ -396,6 +421,15 @@ def executed_script_reason(cmd, cwd, grant, consume):
             if re.search(r"(%s)[\"']?[^\n;&|]*\s--(root|stray)\b" % names, cmd):
                 return (LAW + "This command aims the scratch cleaner at a folder of its own "
                         "choosing (--root or --stray, the selftest's alone); run it bare or with --apply.")
+            # its temp folder comes from TEMP / TMP / LOCALAPPDATA: one set in the command moves it
+            if re.search(r"\b(TEMP|TMP|TMPDIR|LOCALAPPDATA)\s*=", cmd):
+                return (LAW + "This command sets a temp folder variable beside the scratch cleaner, "
+                        "which would move the folder it cleans; run it with the environment as it is.")
+            # THE PIN: the cleaner runs only as committed; an edit that changes where it works
+            # (a folder name, a root) holds no deletion shape for the write scan to see
+            if cleaner_changed(sp) and not (grant and grant_covers(grant, sp)):
+                return (LAW + "This command runs the scratch cleaner with changes git has not committed "
+                        "(or untracked); commit the change first, so it is reviewed, then run it.")
             continue
         found = scan_text(script_body_to_scan(sp))
         if not found:
@@ -566,12 +600,35 @@ def selftest():
           run("Bash", command="bash <<'EOF'\nrm -rf docs/x\nEOF") is not None)
     check("Write with os.remove is refused",
           run("Write", file_path="tools/x.py", content="import os\nos.remove(p)\n") is not None)
+    # THE LAYOUT: the refusals below key on the cleaner where an install keeps it
+    # (tools/scratch_clean.py); the kit's own repo keeps it under "reference tools/", where
+    # no such file runs, so there these checks are skipped aloud, never counted as passed
+    installed = os.path.isfile(os.path.join(ROOT, *EXEMPT_SCRIPTS[0].split("/")))
+
+    def check_installed(name, cond_fn):
+        if installed:
+            check(name, cond_fn())
+        else:
+            print("SKIP %s (no %s in this layout: the kit's own repo)" % (name, EXEMPT_SCRIPTS[0]))
+
+    global _CLEANER_CHANGED
+    _CLEANER_CHANGED = True
+    check_installed("the scratch cleaner with uncommitted changes is refused",
+                    lambda: run("Bash", command="python tools/scratch_clean.py --apply") is not None)
+    _CLEANER_CHANGED = False
+    check_installed("a temp folder variable set beside the cleaner is refused",
+                    lambda: run("Bash", command="TEMP=D:/x python tools/scratch_clean.py --apply") is not None)
+    lib = "scr" + "atch_clean"
+    check("the cleaner loaded as a library (python -c) is refused",
+          run("Bash", command='python -c "imp' + 'ort ' + lib + '; ' + lib + '.run(1)"') is not None)
+    check("a script that loads the cleaner is refused at the write",
+          run("Write", file_path="tools/x.py", content="fr" + "om " + lib + " imp" + "ort delete\n") is not None)
     check("the scratch cleaner run on its own folders passes",
           run("Bash", command="python tools/scratch_clean.py --apply --quiet") is None)
-    check("the scratch cleaner aimed elsewhere (--stray) is refused",
-          run("Bash", command="python tools/scratch_clean.py --stray D:/photos --apply") is not None)
-    check("the scratch cleaner aimed elsewhere (--root) is refused",
-          run("Bash", command="python tools/scratch_clean.py --root D:/work --apply") is not None)
+    check_installed("the scratch cleaner aimed elsewhere (--stray) is refused",
+                    lambda: run("Bash", command="python tools/scratch_clean.py --stray D:/photos --apply") is not None)
+    check_installed("the scratch cleaner aimed elsewhere (--root) is refused",
+                    lambda: run("Bash", command="python tools/scratch_clean.py --root D:/work --apply") is not None)
     check("a heredoc naming the cleaner with --stray on another line passes",
           run("Bash", command="cat >> notes.md <<'EOF'\nsee tools/scratch_clean.py main\nthe --stray flag\nEOF") is None)
     check("the cleaner then a separate command naming --stray passes",

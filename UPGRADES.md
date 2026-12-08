@@ -3909,15 +3909,21 @@ the empty folder (the owner, of build files left on the backup drive:
 "Yes, this needs to be done with the same scratch cleaner we made"). It
 never follows a link, takes only a folder named claude_scratch as a
 stray folder, refuses --root and --stray from the command line (its
-selftest's alone) and every path outside those roots, and
-ledgers each run in docs/history/scratch_clean_runs.txt. It runs at every
+selftest's alone), and its delete refuses any root that is not its own
+(allowed_root: Claude Code's temp folder, a claude_scratch folder at a
+drive's top, or the selftest's own temp folder) whoever calls it, so a
+caller that loads the module gets no wider reach. The guard also treats
+loading the cleaner as a library as a deletion shape, refuses a temp
+folder variable set beside it, and runs it only as committed (the pin).
+It ledgers each run in docs/history/scratch_clean_runs.txt. It runs at every
 session start through run_all's `clean` group (part of `session`). The
 employee rules gain the other half: an employee writes only inside its
 own copy and the scratchpad, never another drive, and a full disk is a
 STOP and report.
 CARRIES: reference tools/scratch_clean.py (new, with --selftest);
 hooks/preserve_guard.py (EXEMPT_SCRIPTS and is_exempt_script, the
-executed-script exemption with its argument refusal, six selftest checks); reference tools/run_all.py (the `clean`
+executed-script exemption with its argument refusal, the library shapes,
+the temp variable refusal and the pin, ten selftest checks); reference tools/run_all.py (the `clean`
 group, joined to `session`); skills/brief/EMPLOYEE_RULES.md (rule 4, the
 write-only-inside line); knowledge/lessons/harness.md (one new entry: a
 no-delete rule keeps Claude's own build output too); LESSONS.md and
@@ -3931,14 +3937,29 @@ absolute path equals ROOT plus an EXEMPT_SCRIPTS entry, case folded,
 slashes forward); at the head of the loop in executed_script_reason,
 for the exempt script, refuse the command outright when --root or
 --stray follows the script in that same command (a tracked script's
-committed body is never rescanned), else `continue`. The write-tool
-branch is NOT exempted: the cleaner's own writes are scanned like any
-script's, so new deletion code in it needs a grant. Add the selftest
-checks: run bare it passes; aimed with --stray or --root it is refused;
-a heredoc naming both on different lines passes; new deletion code
-written into it is refused; a sibling script is still refused. (The
-first cut exempted any arguments and every write; the purpose audit
-flagged both RED before the merge.) In the project's tools/run_all.py add
+committed body is never rescanned), refuse it when TEMP, TMP, TMPDIR or
+LOCALAPPDATA is set in the same command, and refuse it when git shows the
+cleaner changed or untracked (the pin: `cleaner_changed`, which asks
+`git ls-files` and `git diff HEAD`; a delete grant covering the script
+lifts it), else `continue`. Add to the deletion-shape list the library
+shapes: a plain import statement or a from-import naming the cleaner
+module, and an import_module, __import__, run_path, run_module or
+spec_from_file_location call naming it (copy the three patterns from the
+kit's hooks/preserve_guard.py). In the cleaner itself graft `allowed_root`
+and the `_TEST_ROOTS` set, and make `delete` return False for a root that
+`allowed_root` does not accept. The write-tool branch is NOT exempted: the
+cleaner's own writes are scanned like any script's for deletion shapes,
+and the pin covers the edits that hold none (a changed folder name or
+root). Add the selftest checks: run bare it passes; aimed with --stray or
+--root it is refused; a heredoc naming both on different lines passes;
+new deletion code written into it is refused; a sibling script is still
+refused; changed since commit, a temp variable beside it, and loading it
+as a library (a command and a written script) are refused. (The first
+cut exempted any arguments and every write; the purpose audit flagged
+both RED before the merge, and a second audit flagged the library and
+non-deletion edit holes RED again.) The scan sees the cleaner's text only
+for deletion shapes and the pin only for the committed file: nothing here
+checks a path in a command that does not name the cleaner. In the project's tools/run_all.py add
 the group `"clean": [["tools/scratch_clean.py", "--apply", "--quiet"]]`
 and append it to the `session` group and to COMPOSITES["session"]. An
 unedited .claude/skills/brief/EMPLOYEE_RULES.md takes the kit's file; an

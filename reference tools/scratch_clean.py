@@ -87,6 +87,23 @@ def inside(root, p):
     return q.startswith(r + os.sep) and q != r
 
 
+# Roots the selftest makes (its own temp folder); nothing else ever adds one.
+_TEST_ROOTS = set()
+
+
+def allowed_root(root):
+    """Whether `root` is one the cleaner may work inside, whoever calls it: Claude Code's temp
+    folder, a claude_scratch folder at a drive's top, or the selftest's own temp folder (a caller
+    that imported the module could otherwise pass any root to delete or run)."""
+    r = os.path.normcase(os.path.realpath(root)).rstrip("\\/")
+    if r == os.path.normcase(os.path.realpath(temp_root())).rstrip("\\/"):
+        return True
+    head, name = os.path.split(r)
+    if name == STRAY_NAME and os.path.splitdrive(head)[1] in ("\\", "/"):
+        return True
+    return any(r == t or r.startswith(t + os.sep) for t in _TEST_ROOTS)
+
+
 def newest(p, depth=3):
     """The newest modification time of folder p and its folders `depth` levels down."""
     best = 0.0
@@ -164,8 +181,9 @@ def _writable_retry(func, path, *_):
 
 
 def delete(root, p):
-    """Delete folder (or stray file) p whole; False (untouched) for a link or anything outside root."""
-    if is_link(p) or not inside(root, p):
+    """Delete folder (or stray file) p whole; False (untouched) for a link, anything outside root,
+    or a root that is not the cleaner's own (allowed_root)."""
+    if is_link(p) or not inside(root, p) or not allowed_root(root):
         return False
     if os.path.isfile(p):
         _writable_retry(os.remove, p)
@@ -273,7 +291,12 @@ def selftest():
                 os.utime(os.path.join(dp, f), (t, t))
             os.utime(dp, (t, t))
 
+    with tempfile.TemporaryDirectory() as other:
+        make(os.path.join(other, "x"), ["y.txt"])
+        check(delete(other, os.path.join(other, "x")) is False and os.path.isfile(os.path.join(other, "x", "y.txt")),
+              "a root that is not the cleaner's own is refused, whoever calls delete")
     with tempfile.TemporaryDirectory() as tmp:
+        _TEST_ROOTS.add(os.path.normcase(os.path.realpath(tmp)).rstrip("\\/"))
         root = os.path.join(tmp, "claude")
         old = os.path.join(root, "h1", "sess-old", "scratchpad")
         make(os.path.join(old, "job-1", "core", "target", "debug", "deps"), ["a.rlib"])

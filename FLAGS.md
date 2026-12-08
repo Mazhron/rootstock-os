@@ -33,7 +33,7 @@ tools/format_lint.py (the header the SAYS line comes from); skills/flag
 ## The tally (generated - never hand-edit this block)
 
 <!-- tally:start -->
-Updated 2026-12-08 12:01 | items 123 | GREEN 105 | YELLOW 16 | RED 2 | unflagged 0 | stale 5
+Updated 2026-12-08 12:49 | items 123 | GREEN 105 | YELLOW 16 | RED 2 | unflagged 0 | stale 5
 
 | item | flag | state | by | when |
 |---|---|---|---|---|
@@ -59,7 +59,7 @@ Updated 2026-12-08 12:01 | items 123 | GREEN 105 | YELLOW 16 | RED 2 | unflagged
 | SECURITY_METHOD.md | GREEN | ok | sonnet-flag-1126 | 2026-11-26 11:32 |
 | SKILLS.md | GREEN | ok | sonnet-flag-1201 | 2026-12-01 13:42 |
 | SUBAGENT_METHOD.md | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
-| UPGRADES.md | YELLOW | STALE | sonnet-iq368 | 2026-12-08 11:54 |
+| UPGRADES.md | YELLOW | STALE | sonnet-iq370 | 2026-12-08 12:03 |
 | WIKI_METHOD.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | WORKED_EXAMPLE.md | GREEN | ok | fable | 2026-10-15 22:06 |
 | WORKFLOW_METHOD.md | GREEN | ok | sonnet-flag-1202b | 2026-12-02 10:33 |
@@ -83,7 +83,7 @@ Updated 2026-12-08 12:01 | items 123 | GREEN 105 | YELLOW 16 | RED 2 | unflagged
 | hooks/lesson_guard.py | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | hooks/post_compact.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
 | hooks/pre_compact.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
-| hooks/preserve_guard.py | RED | STALE | sonnet-iq368 | 2026-12-08 11:54 |
+| hooks/preserve_guard.py | RED | STALE | sonnet-iq370 | 2026-12-08 12:03 |
 | hooks/prompt_gauge.py | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:12 |
 | hooks/rootstock_modes.json | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:22 |
 | hooks/session_end.py | YELLOW | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
@@ -93,10 +93,10 @@ Updated 2026-12-08 12:01 | items 123 | GREEN 105 | YELLOW 16 | RED 2 | unflagged
 | hooks/settings.standard.json | GREEN | ok | sonnet-flag-1129c | 2026-11-29 11:12 |
 | hooks/stop_tick.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
 | hooks/verify_advisor.py | GREEN | ok | sonnet-flag-1012 | 2026-10-12 11:48 |
-| knowledge/MANIFEST.md | GREEN | STALE | sonnet-iq368 | 2026-12-08 11:54 |
+| knowledge/MANIFEST.md | GREEN | STALE | sonnet-iq370 | 2026-12-08 12:03 |
 | knowledge/lessons/2d.md | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
 | knowledge/lessons/godot.md | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
-| knowledge/lessons/harness.md | YELLOW | STALE | sonnet-iq368 | 2026-12-08 11:54 |
+| knowledge/lessons/harness.md | YELLOW | STALE | sonnet-iq370 | 2026-12-08 12:03 |
 | reference tools/_ledger.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/backup_push.py | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:55 |
 | reference tools/big_reads.py | GREEN | ok | sonnet-fmt2 | 2026-09-13 11:50 |
@@ -134,7 +134,7 @@ Updated 2026-12-08 12:01 | items 123 | GREEN 105 | YELLOW 16 | RED 2 | unflagged
 | reference tools/rootstock_update_check.py | GREEN | ok | sonnet-flag-1129f | 2026-11-29 13:01 |
 | reference tools/route_index.py | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:41 |
 | reference tools/run_all.py | YELLOW | ok | sonnet-iq368 | 2026-12-08 11:54 |
-| reference tools/scratch_clean.py | RED | STALE | sonnet-iq368 | 2026-12-08 11:54 |
+| reference tools/scratch_clean.py | RED | STALE | sonnet-iq370 | 2026-12-08 12:03 |
 | reference tools/security_audit.py | GREEN | ok | fable | 2026-09-29 14:23 |
 | reference tools/segment_ledger.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
 | reference tools/split_knowledge.py | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
@@ -3200,3 +3200,28 @@ FLAG: YELLOW: the entry says the cleaner refuses every path outside its roots, w
 SAYS: The harness slice of the one-right-way book, 76 entries whose Tags name asks, balance, budget, cache and 62 more: each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO INSTEAD, in the words of the session that learned it, so a project in this domain reads only what applies to it.
 DOES: Source file of the harness lessons; this PR adds one lesson (no-delete rule vs 150 GB of private copies) and updates the header counts.
 FLAG: YELLOW: header counts are right, but the lesson states the cleaner refuses any path outside its roots, which the code does not do for --root and --stray; it also recommends the exemption as written. Fix: reword after the cleaner is fixed.
+
+### 2026-12-08 12:03 | reference tools/scratch_clean.py | RED | sonnet-iq370 | WS1 | 7741a760
+SAYS: delete the build folders and the old scratch folders that Claude Code sessions leave in their temp folder (%TEMP%/claude), and anything left in a claude_scratch folder at the top of a local drive, so private copies never fill the disk.
+DOES: Deletes old claude temp scratchpad folders, stale cargo target folders and leftovers in drive-top claude_scratch folders; since 5b5e5b8 refuses --root and --stray on the command line and accepts a stray folder only if named claude_scratch.
+FLAG: CLI hole closed (exact-match argv, --stray=PATH is ignored, quoted forms still reach main and are refused). Still RED: run(), delete() and main(argv, testing=True) take any root from a caller, and delete(root,p) only checks p is inside the root the caller chose, so importing the module from python -c or a wrapper script deletes anything with no deletion shape in the command. Also TEMP or TMP set on the command line moves temp_root. Fix: delete() and run() must recompute allowed roots themselves (temp_root and stray_roots) and refuse any other; ignore TEMP/TMP overrides or require the result to sit under LOCALAPPDATA; drop the testing parameter in favour of a selftest-only module path.
+
+### 2026-12-08 12:03 | hooks/preserve_guard.py | RED | sonnet-iq370 | WS1 | c8309677
+SAYS: PreToolUse guard on Bash, PowerShell, Write, Edit, MultiEdit and NotebookEdit implementing the preservation law: refuses shell delete verbs (bare names, pipelines, foreach bodies, find -exec and the mirror verbs included), git verbs that discard work or rewrite history (every force push included), deletion calls written into a non-prose file, and any script a command executes whose untracked body or uncommitted added lines carry a deletion shape; narrow exceptions for the session scratchpad, prose files, heredoc bodies aimed at prose, permission-rule strings in a settings file, and one command consumed against a twice-acknowledged delete grant; a drive root, the home folder, the repo root, any .git folder, a bare wildcard, a .. climb or a variable target are refused even with a grant; a crash falls back to a crude check that refuses.
+DOES: Refuses writes and commands holding deletion shapes; now exempts only tools/scratch_clean.py run with no --root or --stray after it in the same command, and scans writes to that file like any script.
+FLAG: The argument refusal works for direct runs, and does not refuse harmless commands (a heredoc or later command naming --stray passes; a comment containing --root after the script on one line would be a minor false refusal). Still RED: is_exempt_script skips the body scan entirely, and the write scan only looks for deletion verbs, so an Edit or a sed -i that changes no deletion shape (STRAY_NAME to another folder name, temp_root to return a chosen path, inside() to return True) lands unscanned and the next bare run of the cleaner deletes there. Nor does the guard see the cleaner used as a library (python -c import scratch_clean; a wrapper script calling delete or main with testing=True). Fix: for the exempt script require git ls-files tracked and an empty git diff HEAD (or a pinned hash) before the exemption applies; refuse any command that names scratch_clean other than as the script run directly.
+
+### 2026-12-08 12:03 | UPGRADES.md | YELLOW | sonnet-iq370 | WS1 | ce2b6bef
+SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
+DOES: Append-only graft log; the v1.75 entry now describes the cleaner's argument refusal and unexempted write scan.
+FLAG: Text matches the fix, but it claims the cleaner's own writes are scanned like any script's and that it refuses paths outside its roots; both overstate until the library and non-deletion edit holes are closed. Update the entry with the final fix.
+
+### 2026-12-08 12:03 | knowledge/lessons/harness.md | YELLOW | sonnet-iq370 | WS1 | b2837ac5
+SAYS: The harness slice of the one-right-way book, 76 entries whose Tags name asks, balance, budget, cache and 62 more: each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO INSTEAD, in the words of the session that learned it, so a project in this domain reads only what applies to it.
+DOES: Lesson file; the scratch cleaner entry now states the argument refusal and scanned writes.
+FLAG: Accurate to the diff but repeats the overclaim that the cleaner refuses any path outside its roots and its writes are scanned like any script's; reword after the real fix.
+
+### 2026-12-08 12:03 | knowledge/MANIFEST.md | GREEN | sonnet-iq370 | WS1 | 7537f842
+SAYS: One row per knowledge file in the kit (path, kind, domain, size in tokens, entries, one sentence) and one row per wanted hole, so the front door's STEP 0 pulls only the rows whose domain matches the CEO's answers and a contributor sees where a page is missing.
+DOES: Index table; one token count changed from 48,797 to 48,855 for harness.md.
+FLAG: Matches its purpose, nothing more.
