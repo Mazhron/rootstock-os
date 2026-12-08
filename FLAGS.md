@@ -33,7 +33,7 @@ tools/format_lint.py (the header the SAYS line comes from); skills/flag
 ## The tally (generated - never hand-edit this block)
 
 <!-- tally:start -->
-Updated 2026-12-08 13:01 | items 123 | GREEN 108 | YELLOW 15 | RED 0 | unflagged 0 | stale 0
+Updated 2026-12-08 13:40 | items 123 | GREEN 109 | YELLOW 14 | RED 0 | unflagged 0 | stale 0
 
 | item | flag | state | by | when |
 |---|---|---|---|---|
@@ -59,7 +59,7 @@ Updated 2026-12-08 13:01 | items 123 | GREEN 108 | YELLOW 15 | RED 0 | unflagged
 | SECURITY_METHOD.md | GREEN | ok | sonnet-flag-1126 | 2026-11-26 11:32 |
 | SKILLS.md | GREEN | ok | sonnet-flag-1201 | 2026-12-01 13:42 |
 | SUBAGENT_METHOD.md | GREEN | ok | sonnet-flag-1116 | 2026-11-16 00:58 |
-| UPGRADES.md | GREEN | ok | sonnet-iq376 | 2026-12-08 13:01 |
+| UPGRADES.md | GREEN | ok | sonnet-iq381 | 2026-12-08 13:40 |
 | WIKI_METHOD.md | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | WORKED_EXAMPLE.md | GREEN | ok | fable | 2026-10-15 22:06 |
 | WORKFLOW_METHOD.md | GREEN | ok | sonnet-flag-1202b | 2026-12-02 10:33 |
@@ -83,7 +83,7 @@ Updated 2026-12-08 13:01 | items 123 | GREEN 108 | YELLOW 15 | RED 0 | unflagged
 | hooks/lesson_guard.py | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:39 |
 | hooks/post_compact.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
 | hooks/pre_compact.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
-| hooks/preserve_guard.py | YELLOW | ok | sonnet-iq376 | 2026-12-08 13:01 |
+| hooks/preserve_guard.py | YELLOW | ok | sonnet-iq381 | 2026-12-08 13:40 |
 | hooks/prompt_gauge.py | GREEN | ok | sonnet-flag-1130a | 2026-11-30 00:12 |
 | hooks/rootstock_modes.json | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:22 |
 | hooks/session_end.py | YELLOW | ok | sonnet E-2026-11-03-28 | 2026-11-03 16:49 |
@@ -134,7 +134,7 @@ Updated 2026-12-08 13:01 | items 123 | GREEN 108 | YELLOW 15 | RED 0 | unflagged
 | reference tools/rootstock_update_check.py | GREEN | ok | sonnet-flag-1129f | 2026-11-29 13:01 |
 | reference tools/route_index.py | GREEN | ok | sonnet-flag-1130b | 2026-11-30 10:41 |
 | reference tools/run_all.py | GREEN | ok | sonnet-iq375 | 2026-12-08 12:54 |
-| reference tools/scratch_clean.py | YELLOW | ok | sonnet-iq376 | 2026-12-08 13:01 |
+| reference tools/scratch_clean.py | GREEN | ok | sonnet-iq381 | 2026-12-08 13:40 |
 | reference tools/security_audit.py | GREEN | ok | fable | 2026-09-29 14:23 |
 | reference tools/segment_ledger.py | GREEN | ok | sonnet-flag-1129b | 2026-11-29 02:25 |
 | reference tools/split_knowledge.py | GREEN | ok | sonnet-flag-1129 | 2026-11-29 00:53 |
@@ -3290,3 +3290,18 @@ FLAG: b46851b rewords exactly the three overclaims iq375 named; the lesson now m
 SAYS: One row per knowledge file in the kit (path, kind, domain, size in tokens, entries, one sentence) and one row per wanted hole, so the front door's STEP 0 pulls only the rows whose domain matches the CEO's answers and a contributor sees where a page is missing.
 DOES: Index table; harness.md row token count 48,909 to 48,959 in b46851b.
 FLAG: One number changed to follow the lesson edit; matches its purpose, nothing more.
+
+### 2026-12-08 13:40 | reference tools/scratch_clean.py | GREEN | sonnet-iq381 | WS1 | 0aca1c8a
+SAYS: delete the build folders and the old scratch folders that Claude Code sessions leave in their temp folder (%TEMP%/claude), and anything left in a claude_scratch folder at the top of a local drive, so private copies never fill the disk.
+DOES: Deletes old scratch and build folders, dry run by default; v1.76 adds a floor: --days, --build-hours and --stray-hours must each parse to a number of at least 1 (and not nan) or main prints a refusal and returns 2 before run() is reached; --root and --stray stay refused from the command line.
+FLAG: Probed: 0, +0, 0.99, 1e-9, -1, nan, a word and a missing value are refused; inf, infinity and 1e309 pass but mean nothing is old enough, so they delete nothing; a repeated flag uses the first value (same as run); --days=0 is not parsed and silently falls back to the default 3, which is safe. Selftest 0 failed. Nit only: --days=0 could print an unknown-flag note.
+
+### 2026-12-08 13:40 | hooks/preserve_guard.py | YELLOW | sonnet-iq381 | WS1 | 532fbc54
+SAYS: PreToolUse guard on Bash, PowerShell, Write, Edit, MultiEdit and NotebookEdit implementing the preservation law: refuses shell delete verbs (bare names, pipelines, foreach bodies, find -exec and the mirror verbs included), git verbs that discard work or rewrite history (every force push included), deletion calls written into a non-prose file, and any script a command executes whose untracked body or uncommitted added lines carry a deletion shape; narrow exceptions for the session scratchpad, prose files, heredoc bodies aimed at prose, permission-rule strings in a settings file, and one command consumed against a twice-acknowledged delete grant; a drive root, the home folder, the repo root, any .git folder, a bare wildcard, a .. climb or a variable target are refused even with a grant; a crash falls back to a crude check that refuses.
+DOES: Refuses deletion shapes and now also (a) reads --stray-hours as its own flag via (?![\w-]) while still refusing --root/--stray in every spelling probed (=, quotes, tabs, bare), (b) refuses four more shapes of loading the cleaner as a library, (c) says 'on record' in the pin message.
+FLAG: Matches its purpose, the regex fix is sound. YELLOW for the third library pattern: [\w\s,]* spans newlines, so a from-line import followed on a later line by the bare word scratch_clean (even prose or a variable) is refused, and it misses a backslash continued list; both are rare and the misfire is safe-side. Fix later by limiting the span to one line or a parenthesis. Selftest 88 checks 0 failed.
+
+### 2026-12-08 13:40 | UPGRADES.md | GREEN | sonnet-iq381 | WS1 | fd8250a4
+SAYS: The append only graft log: every kit concept update, recorded as WHAT it is, which kit files CARRY it, how to GRAFT it onto an installed project's own files, and which README section it touched, so installs update by concept rather than by overwriting a project's customized files.
+DOES: The graft log; v1.76 entry and version line describe the floor, the --stray-hours regex fix, the 'on record' message and four library patterns.
+FLAG: Every claim checked against the diff and probes (refused values, six selftest shapes, one negative); the README version line matches. No false statement found.

@@ -123,8 +123,12 @@ CODE = [
     r"\b(shutil\s*\.\s*move|os\s*\.\s*(rename|replace))\s*\([^)]*(/dev/null|\bnul\b)",
     # THE SCRATCH CLEANER AS A LIBRARY: code that loads the one deleting tool and calls it holds
     # no deletion shape of its own; the cleaner is run only as itself
-    r"\bimport\s+scratch_clean\b",
-    r"\bfrom\s+scratch_clean\s+import\b",
+    # (2026-12-08: the package shapes too - the cleaner named through its tools package, by a
+    # from-line that lists it, or as one name in a comma list of modules)
+    r"\bimport\s+(\w+\.)*scratch_clean\b",
+    r"\bfrom\s+(\w+\.)*scratch_clean\s+import\b",
+    r"\bfrom\s+[\w.]+\s+import\s+\(?[\w\s,]*\bscratch_clean\b",
+    r"\bimport\s+[\w.]+(\s+as\s+\w+)?(\s*,\s*[\w.]+(\s+as\s+\w+)?)*\s*,\s*(\w+\.)*scratch_clean\b",
     r"\b(import_module|__import__|run_path|run_module|spec_from_file_location)\s*\([^)]*scratch_clean",
 ]
 # Shell delete shapes inside a SCRIPT body (a .ps1/.sh/.bat being written,
@@ -425,7 +429,7 @@ def executed_script_reason(cmd, cwd, grant, consume):
             # the flag in the same command as the script (a heredoc or a later command that
             # only mentions it is not aimed at anything)
             names = "|".join(re.escape(os.path.basename(e)) for e in EXEMPT_SCRIPTS)
-            if re.search(r"(%s)[\"']?[^\n;&|]*\s--(root|stray)\b" % names, cmd):
+            if re.search(r"(%s)[\"']?[^\n;&|]*\s--(root|stray)(?![\w-])" % names, cmd):
                 return (LAW + "This command aims the scratch cleaner at a folder of its own "
                         "choosing (--root or --stray, the selftest's alone); run it bare or with --apply.")
             # its temp folder comes from TEMP / TMP / LOCALAPPDATA: one set in the command moves it
@@ -437,7 +441,7 @@ def executed_script_reason(cmd, cwd, grant, consume):
             # (a folder name, a root) holds no deletion shape for the write scan to see
             if cleaner_changed(sp) and not (grant and grant_covers(grant, sp)):
                 return (LAW + "This command runs the scratch cleaner with changes git has not committed "
-                        "(or untracked); commit the change first, so it is reviewed, then run it.")
+                        "(or untracked); commit the change first, so it is on record, then run it.")
             continue
         found = scan_text(script_body_to_scan(sp))
         if not found:
@@ -631,6 +635,17 @@ def selftest():
           run("Bash", command='python -c "imp' + 'ort ' + lib + '; ' + lib + '.run(1)"') is not None)
     check("a script that loads the cleaner is refused at the write",
           run("Write", file_path="tools/x.py", content="fr" + "om " + lib + " imp" + "ort delete\n") is not None)
+    # the package shapes (2026-12-08): each one loads the same file
+    imp, frm = "imp" + "ort ", "fr" + "om "
+    for shape in (imp + "tools." + lib, frm + "tools." + lib + " " + imp + "delete",
+                  frm + "tools " + imp + lib, frm + "tools " + imp + "(os,\n    " + lib + ")",
+                  imp + "os, tools." + lib, imp + "os as o, " + lib + " as sc"):
+        check("a script that loads the cleaner (%s) is refused at the write" % shape.replace("\n", " "),
+              run("Write", file_path="tools/x.py", content=shape + "\n") is not None)
+    check("a module of a longer name (%s) is not the cleaner" % (imp + lib + "_notes"),
+          run("Write", file_path="tools/x.py", content=imp + lib + "_notes\n") is None)
+    check_installed("the cleaner with an age flag (--stray-hours, --days) passes",
+                    lambda: run("Bash", command="python tools/scratch_clean.py --apply --stray-hours 2 --days 4") is None)
     check("the scratch cleaner run on its own folders passes",
           run("Bash", command="python tools/scratch_clean.py --apply --quiet") is None)
     check_installed("the scratch cleaner aimed elsewhere (--stray) is refused",
