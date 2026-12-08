@@ -127,7 +127,8 @@ CODE = [
     # from-line that lists it, or as one name in a comma list of modules)
     r"\bimport\s+(\w+\.)*scratch_clean\b",
     r"\bfrom\s+(\w+\.)*scratch_clean\s+import\b",
-    r"\bfrom\s+[\w.]+\s+import\s+\(?[\w\s,]*\bscratch_clean\b",
+    # (IQ-383: the plain list stays on ONE line; a line break is allowed only inside a parenthesis)
+    r"\bfrom\s+[\w.]+\s+import[ \t]+(?:\(\s*[\w\s,]*|[\w \t,]*)\bscratch_clean\b",
     r"\bimport\s+[\w.]+(\s+as\s+\w+)?(\s*,\s*[\w.]+(\s+as\s+\w+)?)*\s*,\s*(\w+\.)*scratch_clean\b",
     r"\b(import_module|__import__|run_path|run_module|spec_from_file_location)\s*\([^)]*scratch_clean",
 ]
@@ -642,6 +643,18 @@ def selftest():
                   imp + "os, tools." + lib, imp + "os as o, " + lib + " as sc"):
         check("a script that loads the cleaner (%s) is refused at the write" % shape.replace("\n", " "),
               run("Write", file_path="tools/x.py", content=shape + "\n") is not None)
+    # IQ-383 (IQ-381's YELLOW): the plain from-import list may not reach a later line
+    check("a one-line from-import list that names the cleaner is refused",
+          run("Write", file_path="tools/x.py", content=frm + "tools " + imp + "a, " + lib + "\n") is not None)
+    check("a wrapped (parenthesis) from-import that names the cleaner is refused",
+          run("Write", file_path="tools/x.py",
+              content=frm + "tools " + imp + "(\n    a,\n    " + lib + ",\n)\n") is not None)
+    check("a plain from-import of other names, a LATER line only mentioning the cleaner, passes",
+          run("Write", file_path="tools/x.py",
+              content=frm + "tools " + imp + "a, b\nprint('see " + lib + " notes')\n") is None)
+    check("a wrapped from-import of other names, a later line mentioning the cleaner, passes",
+          run("Write", file_path="tools/x.py",
+              content=frm + "tools " + imp + "(\n    a,\n    b,\n)\nx = '" + lib + "'\n") is None)
     check("a module of a longer name (%s) is not the cleaner" % (imp + lib + "_notes"),
           run("Write", file_path="tools/x.py", content=imp + lib + "_notes\n") is None)
     check_installed("the cleaner with an age flag (--stray-hours, --days) passes",
