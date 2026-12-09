@@ -216,6 +216,22 @@ def effort_now(data, env=None):
     return lvl.strip().lower()
 
 
+def ready_line(ready, load_):
+    """THE READY LINE (2026-12-09, the owner: "if you'r at 349/367, it could
+    take hours before it fills, right? So, what are some solutions to fix
+    that?"): the harness compacts only at its window's trigger, the window is
+    read once when the session starts (lowered to 100k mid-session
+    2026-12-09: no ask in 5 rounds), and no hook, tool or cron can type
+    /compact. So once the handoff is marked ready past the 80% line, a person
+    at the keyboard ends the wait by typing /compact; an unattended run keeps
+    building. Pure."""
+    if not ready or load_ is None or cp.context_remaining(load_) >= 0.80:
+        return None
+    return ("COMPACT READY: the handoff is marked ready - if the CEO is at the keyboard, the "
+            "reply asks the CEO to type /compact now (the harness otherwise waits until the "
+            "context reaches its trigger); unattended, keep building")
+
+
 def gauge_lines(n, load_):
     """The checkpoint + context lines the live hook prints, as a list."""
     lines = []
@@ -263,6 +279,14 @@ def main():
     n = cp.load().get(ws, (0, ""))[0]
     load_ = cp.context_load()
     lines = gauge_lines(n, load_)
+    try:
+        import compact_gate as cg
+        _m, _p = cg.find_marker(cg.env_ids(data.get("session_id")), cp.ROOT)
+        _rl = ready_line(cg.is_ready(_m, cp.ROOT), load_)
+        if _rl:
+            lines.append(_rl)
+    except Exception:  # noqa: BLE001 - the gauge never fails a prompt
+        pass
     if lines:
         print("[HOOK prompt_gauge] " + " | ".join(lines)
               + " (relay to the CEO verbatim)")
@@ -468,6 +492,14 @@ def _selftest():
           and len(rows[1].split(" | ")) == 5 and rows[1].endswith("| abcdef12")
           and "idle 61 min" in rows[1] and "ctx ~100k" in rows[1])
     print(("PASS  " if ok else "FAIL  ") + "the ledger line has five fields, header first (throwaway folder)")
+    fails += not ok
+    # THE READY LINE (2026-12-09): a ready handoff past the 80% line asks for /compact
+    ok = (ready_line(True, int(cp.COMPACT_BUDGET * 0.9)) is not None
+          and "/compact now" in ready_line(True, int(cp.COMPACT_BUDGET * 0.9))
+          and ready_line(False, int(cp.COMPACT_BUDGET * 0.9)) is None
+          and ready_line(True, int(cp.COMPACT_BUDGET * 0.1)) is None
+          and ready_line(True, None) is None)
+    print(("PASS  " if ok else "FAIL  ") + "ready line: only a ready handoff past the 80% line asks for /compact")
     fails += not ok
     print("prompt_gauge selftest: %d failed" % fails)
     return 1 if fails else 0

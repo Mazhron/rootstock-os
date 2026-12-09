@@ -435,7 +435,37 @@ def overnight_switch(root, on, label, ids, ws, floor=DEFAULT_FLOOR, now=None):
     return "\n".join(out)
 
 
-def overnight_status(root=ROOT):
+ENV_WINDOW_KEYS = ("CLAUDE_CODE_AUTO_COMPACT_WINDOW", "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE")
+
+
+def env_overrides(root=ROOT, env=None, user_settings=None):
+    """THE ENV TRAP (2026-12-09, the Claude Code docs, model-config "Set the
+    auto-compact window"): CLAUDE_CODE_AUTO_COMPACT_WINDOW overrides /autocompact
+    and every autoCompactWindow setting, the floor too; CLAUDE_AUTOCOMPACT_PCT_OVERRIDE
+    moves the trigger to that percent of the window. Either one, in the process
+    environment or in any settings file's "env" block, makes the floor's numbers
+    wrong. [(name, value, where)]. Never raises."""
+    env = os.environ if env is None else env
+    if user_settings is None:
+        user_settings = os.path.join(os.path.expanduser("~"), ".claude", "settings.json")
+    out = []
+    for k in ENV_WINDOW_KEYS:
+        if env.get(k):
+            out.append((k, env.get(k), "the environment"))
+    for p in (os.path.join(root, ".claude", "settings.json"),
+              os.path.join(root, ".claude", "settings.local.json"), user_settings):
+        try:
+            d, _ = _read_json(p)
+            e = d.get("env") if isinstance(d, dict) else None
+        except Exception:  # noqa: BLE001
+            e = None
+        for k in ENV_WINDOW_KEYS:
+            if isinstance(e, dict) and e.get(k) not in (None, ""):
+                out.append((k, str(e.get(k)), rel(p, root)))
+    return out
+
+
+def overnight_status(root=ROOT, env=None, user_settings=None):
     md = read_modes(root)
     d, state = _read_json(os.path.join(root, ".claude", "settings.local.json"))
     last = last_window_line(root)
@@ -448,6 +478,12 @@ def overnight_status(root=ROOT):
     if on != last.startswith("ON | ") or (on and floor is None):
         out.append("  UNEVEN : the three do not agree; run --overnight on or --overnight off "
                    "to put them in step.")
+    for k, v, where in (env_overrides(root, env, user_settings) if on else []):
+        out.append("  ENV    : %s=%s in %s %s; remove it, or the floor's numbers are wrong "
+                   "(the window is read when the session starts)." % (
+                       k, v, where, "beats every autoCompactWindow, the floor too"
+                       if k == "CLAUDE_CODE_AUTO_COMPACT_WINDOW" else
+                       "moves the trigger to that percent of the window"))
     return "\n".join(out)
 
 
@@ -744,6 +780,11 @@ def _selftest():
           and ld == {"idleCompaction": False, "autoCompactWindow": 300000} and len(wl) == 1
           and "OVERNIGHT is ON" in overnight_status(sw) and "UNEVEN" not in overnight_status(sw),
           "overnight on: gate on in place, floor written, one window line, a second on adds none")
+    _none = os.path.join(sw, "no-user-settings.json")
+    check("ENV    : CLAUDE_CODE_AUTO_COMPACT_WINDOW=1000000 in the environment"
+          in overnight_status(sw, {"CLAUDE_CODE_AUTO_COMPACT_WINDOW": "1000000"}, _none)
+          and "ENV " not in overnight_status(sw, {}, _none),
+          "status names an env window that beats every setting (the env trap)")
     overnight_switch(sw, False, "", ids, "WS1", 250000, t0)
     overnight_switch(sw, False, "", ids, "WS1", 250000, t0)
     mt = open(mp, encoding="utf-8").read()

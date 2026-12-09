@@ -1,8 +1,8 @@
 # Lessons - harness (the one-right-way book, the harness slice)
 THE SOURCE: a lesson is written in this file, under its own `## ` heading. This header, the manifest and the pointer index are refreshed by `python "reference tools/split_knowledge.py"`; no entry is ever rewritten.
 
-PURPOSE: The harness slice of the one-right-way book, 79 entries whose Tags
-  name asks, balance, budget, cache and 66 more:
+PURPOSE: The harness slice of the one-right-way book, 80 entries whose Tags
+  name asks, balance, budget, cache and 67 more:
   each is THE ONE RIGHT WAY first, then TRIED / FAILED BECAUSE / DO
   INSTEAD, in the words of the session that learned it, so a project in
   this domain reads only what applies to it.
@@ -2860,3 +2860,24 @@ ledger line).
   machine that ran it tells the first.
 
 See also: reference tools/checkpoint.py (COMPACT_BUDGET); reference tools/compact_gate.py and hooks/pre_compact.py (the gate and its ceiling); skills/overnight/SKILL.md; the lesson "A checkpoint reply is one final message carrying the summary, and every reply states the context percent".
+
+## A ready handoff only ends the wait when the harness is already asking: the compaction window must sit below where handoffs are marked (349k of 367k, 2026-12-09)
+Tags: lessons, harness, compaction, overnight, unattended, floor | a handoff marked ready near 340k under a 400k window (trigger ~367k) waited while a chatting session filled the gap slowly; the owner: "if you'r at 349/367, it could take hours before it fills, right? So, what are some solutions to fix that?"
+Keys: compaction, /compact, compact now, ready handoff, floor, autoCompactWindow, trigger, waits for the compaction, idle compaction, CLAUDE_CODE_AUTO_COMPACT_WINDOW, CLAUDE_AUTOCOMPACT_PCT_OVERRIDE, mid-session window, 400k, 250k
+
+THE ONE RIGHT WAY: once the context passes the trigger (the window less about 33k), Claude Code asks for a compaction on every round. The kit's PreCompact gate (reference tools/compact_gate.py) refuses each ask until a handoff is marked ready, so the compaction comes at the first round after the ready mark. That holds only when the window (the overnight floor) sits BELOW the context where handoffs get marked. A window above the marks makes every ready handoff wait while work fills the gap. Three doors, in order:
+- The owner at the keyboard: hooks/prompt_gauge.py prints COMPACT READY once a ready mark stands past the 80% line, and the reply asks the owner to type /compact (a manual compaction passes the gate at once).
+- Unattended: keep building, so work fills the gap; never wait.
+- The next run: a window below the marks (the kit default 250,000 compacted 39 times near the floor in one run, 2026-12-05/06). It takes effect only when a session starts.
+DO INSTEAD of waiting: the doors above.
+
+THE EVIDENCE (one project's gate ledger, 2026-12-05): 8 asks refused from 09:53 to 09:58, then a compaction 19 seconds after the ready mark, at ~237k.
+
+- TRIED (2026-12-09 14:18): to see whether the harness re-reads the window mid-session, autoCompactWindow was lowered to 100000 in settings.local.json (plain and per model) with the context near 90k and no ready mark. FAILED BECAUSE: no ask came in about 15 seconds and 5 rounds; the window is read when the session starts, like the hook list. A design where "--ready lowers the window and PostCompact restores it" cannot work.
+- NUANCE (the Claude Code docs, read 2026-12-09):
+  - No hook, tool, cron or scheduled prompt can type /compact.
+  - CLAUDE_CODE_AUTO_COMPACT_WINDOW (a token count, at least 100000) beats /autocompact and every autoCompactWindow setting, a floor too. `compact_gate.py --overnight status` names it on an ENV line, from the environment or any settings file's "env" block.
+  - CLAUDE_AUTOCOMPACT_PCT_OVERRIDE (1 to 100) moves the trigger to that percent of the window.
+  - Idle compaction ("idleCompaction", CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS, default 200000) compacts a session that sits idle past that size; the kit turns it off by default. Whether it passes through the PreCompact gate is unproven: test it before relying on it.
+
+See also: reference tools/compact_gate.py env_overrides; hooks/prompt_gauge.py ready_line; the lesson "An unattended run that stops working to wait for the auto-compaction stalls for hours"; CKM WS1-20261209-142201-a-ready-handoff-only-ends-the-wait-when
