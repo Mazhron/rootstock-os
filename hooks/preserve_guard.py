@@ -128,8 +128,11 @@ CODE = [
     r"\bimport\s+(\w+\.)*scratch_clean\b",
     r"\bfrom\s+(\w+\.)*scratch_clean\s+import\b",
     # (IQ-383: the plain list stays on ONE line; a line break is allowed only inside a parenthesis)
-    r"\bfrom\s+[\w.]+\s+import[ \t]+(?:\(\s*[\w\s,]*|[\w \t,]*)\bscratch_clean\b",
-    r"\bimport\s+[\w.]+(\s+as\s+\w+)?(\s*,\s*[\w.]+(\s+as\s+\w+)?)*\s*,\s*(\w+\.)*scratch_clean\b",
+    # (2026-12-09, the second audit's YELLOW, kit v1.78: a backslash line continuation in the plain list and the
+    # comma list, and a # comment inside the parenthesis, load the cleaner too; a comment that itself
+    # names the cleaner inside the parenthesis refuses, on the safe side)
+    r"\bfrom\s+[\w.]+\s+import[ \t]+(?:\((?:[\w\s,]|#[^\n]*)*|(?:[\w \t,]|\\\r?\n)*)\bscratch_clean\b",
+    r"\bimport\s+[\w.]+(\s+as\s+\w+)?((?:\s|\\)*,(?:\s|\\)*[\w.]+(\s+as\s+\w+)?)*(?:\s|\\)*,(?:\s|\\)*(\w+\.)*scratch_clean\b",
     r"\b(import_module|__import__|run_path|run_module|spec_from_file_location)\s*\([^)]*scratch_clean",
 ]
 # Shell delete shapes inside a SCRIPT body (a .ps1/.sh/.bat being written,
@@ -649,6 +652,16 @@ def selftest():
     check("a wrapped (parenthesis) from-import that names the cleaner is refused",
           run("Write", file_path="tools/x.py",
               content=frm + "tools " + imp + "(\n    a,\n    " + lib + ",\n)\n") is not None)
+    # 2026-12-09 (the second audit's YELLOW, kit v1.78): a backslash continuation and a comment in the parenthesis
+    check("a from-import list continued by a backslash onto the cleaner is refused",
+          run("Write", file_path="tools/x.py", content=frm + "tools " + imp + "a, \\\n    " + lib + "\n") is not None)
+    check("a wrapped from-import with a comment line before the cleaner is refused",
+          run("Write", file_path="tools/x.py",
+              content=frm + "tools " + imp + "(\n    a,  # the helpers\n    " + lib + ",\n)\n") is not None)
+    check("an import comma list continued by a backslash onto the cleaner is refused",
+          run("Write", file_path="tools/x.py", content=imp + "os, \\\n    tools." + lib + "\n") is not None)
+    check("a from-import list continued by a backslash onto other names passes",
+          run("Write", file_path="tools/x.py", content=frm + "tools " + imp + "a, \\\n    b\nx = '" + lib + "'\n") is None)
     check("a plain from-import of other names, a LATER line only mentioning the cleaner, passes",
           run("Write", file_path="tools/x.py",
               content=frm + "tools " + imp + "a, b\nprint('see " + lib + " notes')\n") is None)

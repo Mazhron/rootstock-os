@@ -1,7 +1,8 @@
 """PreCompact hook: ledger every compaction (Tier 1, #4).
 
 Appends one line to docs/history/compact_runs.txt - when, which WS,
-version, manual/auto, context load, unbanked task count - so we can see
+version, manual/auto, context load, unbanked task count, then the session
+(first 8) and the overnight mode as two trailing fields - so we can see
 how often the lossy summary fires versus our lossless checkpoints. The
 SessionStart hook re-injects the standup digest right after, which is the
 real recovery; this hook only keeps the receipt.
@@ -11,7 +12,8 @@ never the real one).
 
 PURPOSE: PreCompact hook that appends one ledger line per compaction (when,
   workstation, version, manual or auto trigger, context load, unbanked task
-  count) to docs/history/compact_runs.txt, and on an auto trigger tells the
+  count, then the session and the mode trailing: eight fields) to
+  docs/history/compact_runs.txt, and on an auto trigger tells the
   manager the session_start hook will re-inject the standup digest right
   after; also clears diet_guard's RE-READ marks for this session (via
   forget_session_reads(), imported defensively) since a compaction empties
