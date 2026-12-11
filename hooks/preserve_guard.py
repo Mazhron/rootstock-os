@@ -228,15 +228,39 @@ def _norm(p):
     return p
 
 
-def scratch_root():
+def scratch_roots():
+    """Claude Code's temp folder: CLAUDE_CODE_TMPDIR's first when this machine sets it (Claude
+    Code's setting that moves the folder), then the system temp folder's, where the sessions
+    from before the move keep their scratch."""
+    out = []
+    moved = os.environ.get("CLAUDE_CODE_TMPDIR")
+    if moved:
+        out.append(moved.replace("\\", "/").lower().rstrip("/") + "/claude")
     for var in ("TEMP", "TMP", "LOCALAPPDATA"):
         base = os.environ.get(var)
         if base:
             base = base.replace("\\", "/").lower().rstrip("/")
             if var == "LOCALAPPDATA":
                 base += "/temp"
-            return base + "/claude"
-    return "/tmp/claude"
+            out.append(base + "/claude")
+            break
+    else:
+        out.append("/tmp/claude")
+    # Claude Code moves TEMP and TMP along with CLAUDE_CODE_TMPDIR, so the loop above names the
+    # moved folder twice and loses the system one; the system folder is named from LOCALAPPDATA,
+    # as scratch_clean.system_root() does.
+    la = os.environ.get("LOCALAPPDATA")
+    if la:
+        out.append(la.replace("\\", "/").lower().rstrip("/") + "/temp/claude")
+    seen = []
+    for r in out:
+        if r not in seen:
+            seen.append(r)
+    return seen
+
+
+def scratch_root():
+    return scratch_roots()[0]
 
 
 def never_reason(paths):
@@ -437,7 +461,7 @@ def executed_script_reason(cmd, cwd, grant, consume):
                 return (LAW + "This command aims the scratch cleaner at a folder of its own "
                         "choosing (--root or --stray, the selftest's alone); run it bare or with --apply.")
             # its temp folder comes from TEMP / TMP / LOCALAPPDATA: one set in the command moves it
-            if re.search(r"\b(TEMP|TMP|TMPDIR|LOCALAPPDATA)\s*=", cmd):
+            if re.search(r"\b(TEMP|TMP|TMPDIR|LOCALAPPDATA|CLAUDE_CODE_TMPDIR)\s*=", cmd):
                 return (LAW + "This command sets a temp folder variable beside the scratch cleaner, "
                         "which would move the folder it cleans; run it with the environment as it is.")
             # THE PIN: an uncommitted edit of the cleaner cannot run (a commit is a record in git
@@ -518,8 +542,8 @@ def evaluate(data, grant=None, consume=True):
         if nv:
             return (LAW + "This command targets %s - no grant covers that shape. "
                     "It will not run." % nv)
-        sr = scratch_root()
-        if paths and all(p.startswith(sr + "/") for p in paths):
+        srs = scratch_roots()
+        if paths and all(any(p.startswith(sr + "/") for sr in srs) for p in paths):
             return None  # the session's own scratch junk
         if grant and grant_covers(grant, cmd):
             if consume:
@@ -634,6 +658,25 @@ def selftest():
     _CLEANER_CHANGED = False
     check_installed("a temp folder variable set beside the cleaner is refused",
                     lambda: run("Bash", command="TEMP=D:/x python tools/scratch_clean.py --apply") is not None)
+    check_installed("Claude Code's temp setting set beside the cleaner is refused",
+                    lambda: run("Bash", command="CLAUDE_CODE_TMPDIR=D:/x python tools/scratch_clean.py --apply") is not None)
+    _was = os.environ.get("CLAUDE_CODE_TMPDIR")
+    os.environ["CLAUDE_CODE_TMPDIR"] = "J:\\ClaudeTemp"
+    try:
+        _srs = scratch_roots()
+        check("the moved temp folder comes first, the system one stays",
+              _srs[0] == "j:/claudetemp/claude" and len(_srs) >= 2 and scratch_root() == _srs[0])
+        _la = os.environ.get("LOCALAPPDATA")
+        if _la:
+            check("the system temp folder is named from LOCALAPPDATA even when TEMP moved too",
+                  _la.replace("\\", "/").lower().rstrip("/") + "/temp/claude" in _srs)
+        check("a remove inside the moved temp folder passes as the session's own scratch",
+              run("Bash", command="r" + "m -r" + "f J:/ClaudeTemp/claude/s/123/scratchpad/old") is None)
+    finally:
+        if _was is None:
+            os.environ.pop("CLAUDE_CODE_TMPDIR", None)
+        else:
+            os.environ["CLAUDE_CODE_TMPDIR"] = _was
     lib = "scr" + "atch_clean"
     check("the cleaner loaded as a library (python -c) is refused",
           run("Bash", command='python -c "imp' + 'ort ' + lib + '; ' + lib + '.run(1)"') is not None)

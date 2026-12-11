@@ -203,6 +203,14 @@ def main():
     data = read_input()
     if data.get("stop_hook_active"):
         sys.exit(0)
+    # THE RUN'S SCRATCH SWEEP: while this project is inside an overnight or vacation run (the
+    # compact gate switched on), one cleaner run an hour at most, detached (compact_gate.sweep_if_due).
+    try:
+        import compact_gate as _cg
+        if _cg.read_modes(cp.ROOT).get("compact_gate") == "on":
+            _cg.sweep_if_due(cp.ROOT)
+    except Exception:  # noqa: BLE001 - a hook never crashes the turn
+        pass
 
     ws = cp.which_ws()
     fp = cp.work_fingerprint()

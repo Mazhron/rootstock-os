@@ -41,6 +41,7 @@ import glob
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 
@@ -336,6 +337,77 @@ def last_window_line(root=ROOT):
         return ""
 
 
+# ------------------------------------------------- the run's scratch sweep
+# THE RUN'S SCRATCH SWEEP: scratch piles up on the system drive during an unattended
+# run, so the scratch cleaner runs itself every hour or so while overnight or vacation mode
+# is on, and once when it is turned off. The Stop hook calls sweep_if_due() while this
+# machine is inside a run; the switch calls spawn_sweep() once at OFF. The cleaner runs as
+# its own process (preserve_guard refuses an in-process import of it), detached and
+# windowless, so neither the hook nor the switch waits on a big delete. In a run a copy's
+# build folder goes after 2 hours unused (the cleaner's default is 12, which let a night's
+# build folders outlive the night); at OFF the run is over, so 1 hour, the cleaner's floor.
+# The folder in use is always newer.
+SWEEP_EVERY_MIN = 60
+SWEEP_BUILD_HOURS = 2
+SWEEP_OFF_BUILD_HOURS = 1
+SCRATCH_LEDGER_REL = os.path.join("docs", "history", "scratch_clean_runs.txt")
+SWEEP_MARK_REL = os.path.join(GATE_DIR_REL, "sweep_spawned.txt")
+
+
+def last_sweep_time(root=ROOT):
+    """The later of the cleaner's last --apply ledger line and the last spawn
+    mark (a sweep still deleting has written no ledger line yet), or None."""
+    times = []
+    try:
+        with open(os.path.join(root, SCRATCH_LEDGER_REL), encoding="utf-8") as fh:
+            applied = [ln for ln in fh if " | apply | " in ln]
+        if applied:
+            times.append(_parse_stamp(applied[-1].split(" | ")[0].strip() + ":00"))
+    except OSError:
+        pass
+    try:
+        with open(os.path.join(root, SWEEP_MARK_REL), encoding="utf-8") as fh:
+            times.append(_parse_stamp(fh.read().strip()))
+    except OSError:
+        pass
+    times = [t for t in times if t]
+    return max(times) if times else None
+
+
+def sweep_due(root=ROOT, now=None, every_min=SWEEP_EVERY_MIN):
+    last = last_sweep_time(root)
+    return last is None or ((now or _now()) - last).total_seconds() >= every_min * 60
+
+
+def spawn_sweep(root=ROOT, build_hours=SWEEP_BUILD_HOURS, now=None):
+    """Start the cleaner detached (--apply --quiet --build-hours N); True when
+    started. A root with no tools/scratch_clean.py (a selftest's) starts nothing."""
+    script = os.path.join(root, "tools", "scratch_clean.py")
+    if not os.path.isfile(script):
+        return False
+    flags = 0
+    if os.name == "nt":   # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW
+        flags = 0x00000008 | 0x00000200 | 0x08000000
+    try:
+        subprocess.Popen([sys.executable, script, "--apply", "--quiet", "--build-hours", str(build_hours)],
+                         cwd=root, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL, creationflags=flags, close_fds=True)
+    except Exception:  # noqa: BLE001 - a sweep never breaks the hook or the switch
+        return False
+    try:
+        os.makedirs(os.path.join(root, GATE_DIR_REL), exist_ok=True)
+        with open(os.path.join(root, SWEEP_MARK_REL), "w", encoding="utf-8") as fh:
+            fh.write(_stamp(now))
+    except OSError:
+        pass
+    return True
+
+
+def sweep_if_due(root=ROOT, now=None):
+    """The Stop hook's call inside a run: one sweep an hour at most."""
+    return spawn_sweep(root, SWEEP_BUILD_HOURS, now) if sweep_due(root, now) else False
+
+
 # ------------------------------------------------- the one overnight switch
 # THE OVERNIGHT SWITCH (Mazhron 2026-11-29: "I don't want this on all the
 # time, I prefer having a human in the loop and /clear while I'm here. It's
@@ -430,6 +502,9 @@ def overnight_switch(root, on, label, ids, ws, floor=DEFAULT_FLOOR, now=None):
                    "not load the floor); after each finished task write a handoff and run "
                    "--ready --handoff <file>; in the morning run --overnight off.")
     else:
+        if spawn_sweep(root, SWEEP_OFF_BUILD_HOURS, now):
+            out.append("  sweep  : the scratch cleaner started (build folders unused %d h go; "
+                       "its line lands in %s)" % (SWEEP_OFF_BUILD_HOURS, SCRATCH_LEDGER_REL.replace(os.sep, "/")))
         out.append("  NEXT   : read docs/history/compact_gate_runs.txt (every request and its "
                    "verdict) and run python tools/segment_ledger.py --compare.")
     return "\n".join(out)
@@ -760,6 +835,23 @@ def _selftest():
     overnight(tmp, False, "demo", ids, "WS1", t0)
     ol = open(os.path.join(tmp, OVERNIGHT_REL), encoding="utf-8").read().splitlines()
     check(line.startswith("ON | ") and len(ol) == 2 and ol[1].startswith("OFF | "), "--overnight appends ON and OFF lines")
+    # the run's scratch sweep: once an hour at most, a spawn mark counts
+    sroot = tempfile.mkdtemp(prefix="compact_gate_sweep_")
+    check(sweep_due(sroot, t0) and last_sweep_time(sroot) is None, "sweep: due when the cleaner never ran")
+    os.makedirs(os.path.join(sroot, "docs", "history"))
+    with open(os.path.join(sroot, SCRATCH_LEDGER_REL), "w", encoding="utf-8") as fh:
+        fh.write("# when | mode\n%s | apply | 0 | 0 | 0.0 | 0 | stray 0\n"
+                 % (t0 - datetime.timedelta(minutes=30)).strftime("%Y-%m-%d %H:%M"))
+    check(not sweep_due(sroot, t0), "sweep: not due 30 minutes after an apply line")
+    check(sweep_due(sroot, t0 + datetime.timedelta(minutes=31)), "sweep: due an hour after the apply line")
+    check(spawn_sweep(sroot, SWEEP_BUILD_HOURS, t0) is False
+          and not os.path.exists(os.path.join(sroot, SWEEP_MARK_REL)), "sweep: a root with no cleaner starts nothing")
+    os.makedirs(os.path.join(sroot, GATE_DIR_REL))
+    with open(os.path.join(sroot, SWEEP_MARK_REL), "w", encoding="utf-8") as fh:
+        fh.write(_stamp(t0 + datetime.timedelta(minutes=40)))
+    check(not sweep_due(sroot, t0 + datetime.timedelta(minutes=61)),
+          "sweep: a spawn mark newer than the ledger holds the next sweep off")
+    check(not sweep_if_due(sroot, t0 + datetime.timedelta(minutes=61)), "sweep_if_due: nothing when not due")
     # the one switch: gate, floor and window together, and all three put back
     sw = tempfile.mkdtemp(prefix="compact_gate_switch_")
     os.makedirs(os.path.join(sw, ".claude"))
